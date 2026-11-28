@@ -1,0 +1,1314 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Training Lab Film</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=IBM+Plex+Mono:wght@400;500&amp;family=Hanken+Grotesk:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: dark;
+  /* ink: the theatre. paper: warm projector white. tungsten: the one accent. teal: the shadow grade. */
+  --ink:#070707;
+  --ink-2:#0F1010;
+  --ink-3:#161818;
+  --paper:#EDE5D5;          /* 16.6:1 on ink */
+  --paper-2:#B8AF9F;        /* 9.1:1 on ink: secondary copy */
+  --paper-3:#8C8476;        /* 5.4:1 on ink: metadata only */
+  --tungsten:#E9B76B;       /* 11.2:1 on ink */
+  --tungsten-hi:#F4CC8E;
+  --teal:#1C3A3D;           /* shadow tone, never text */
+  --teal-soft:#8FB4AE;      /* 8.8:1 on ink */
+  --cut:#F2907A;            /* error text, 8.2:1 on ink */
+  --rule:rgba(237,229,213,.14);
+  --rule-strong:rgba(237,229,213,.34);
+  --scrim:rgba(7,7,7,.74);
+  --scrim-soft:rgba(7,7,7,.42);
+  --scrim-0:rgba(7,7,7,0);
+  --scrim-deep:rgba(7,7,7,.95);
+  --grade-shadow:rgba(28,58,61,.62);
+  --grade-high:rgba(233,183,107,.30);
+  --leak:rgba(233,150,80,.22);
+  --grade:contrast(1.08) saturate(.78) sepia(.16) brightness(.86);
+
+  --f-display:"Instrument Serif","Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --f-body:"Hanken Grotesk","Helvetica Neue",Helvetica,Arial,sans-serif;
+
+  --gx:max(16px, env(safe-area-inset-left, 0px));
+  --gxr:max(16px, env(safe-area-inset-right, 0px));
+  --head:56px;
+  --bar:76px;
+  --ease-out:cubic-bezier(.16,1,.3,1);
+}
+@media (min-width:768px){
+  :root{
+    --gx:max(24px, 4vw, env(safe-area-inset-left, 0px));
+    --gxr:max(24px, 4vw, env(safe-area-inset-right, 0px));
+    --head:64px;
+  }
+}
+
+html{background:var(--ink);scrollbar-color:var(--paper-3) var(--ink);-webkit-text-size-adjust:100%;scrollbar-gutter:stable}
+html.lock{overflow:hidden}
+body{margin:0;background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:clip}
+*,*::before,*::after{box-sizing:border-box}
+::selection{background:var(--tungsten);color:var(--ink)}
+::-webkit-scrollbar{width:10px}
+::-webkit-scrollbar-track{background:var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--ink-3);border:2px solid var(--ink);border-radius:6px}
+::-webkit-scrollbar-thumb:hover{background:var(--paper-3)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration-color:var(--tungsten);text-underline-offset:.22em;text-decoration-thickness:1px}
+a:hover{color:var(--tungsten-hi)}
+:focus-visible{outline:2px solid var(--tungsten);outline-offset:3px;border-radius:1px}
+h1,h2,h3,p,dl,dd,ol,ul,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+.vh{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap}
+.skip{position:fixed;left:var(--gx);top:8px;z-index:60;padding:10px 14px;background:var(--tungsten);color:var(--ink);font:500 14px/1 var(--f-mono);transform:translateY(-200%)}
+.skip:focus{transform:none}
+
+/* ---------- grain, cut ---------- */
+.grain{position:fixed;inset:-10%;z-index:40;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:no-preference){
+  .grain{animation:grain 1s steps(6) infinite}
+  @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+}
+
+/* a dip to black for long in-page jumps, so the reader never watches every pinned scene strobe past */
+.cut{position:fixed;inset:0;z-index:50;background:var(--ink);opacity:0;pointer-events:none}
+.scene:focus{outline:none}
+
+/* ---------- HUD ---------- */
+.hud{position:fixed;left:0;right:0;top:env(safe-area-inset-top, 0px);z-index:30;height:var(--head);
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding-left:var(--gx);padding-right:var(--gxr);background:var(--ink)}
+.brand{font:italic 400 22px/1 var(--f-display);text-decoration:none;color:var(--paper);white-space:nowrap}
+.brand:hover{color:var(--tungsten-hi)}
+.hud-meta{display:none;font:400 12px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:var(--paper-3)}
+@media (min-width:900px){.hud-meta{display:block}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6em;min-height:48px;padding:0 22px;
+  background:var(--tungsten);color:var(--ink);border:1px solid var(--tungsten);border-radius:2px;
+  font:600 15px/1 var(--f-body);letter-spacing:.01em;text-decoration:none;cursor:pointer;white-space:nowrap;
+  transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out),color .2s var(--ease-out)}
+.btn svg{width:16px;height:16px;flex:none;transition:transform .25s var(--ease-out)}
+.btn:hover{background:var(--paper);border-color:var(--paper);color:var(--ink)}
+.btn:hover svg{transform:translateX(3px)}
+.btn:active{background:var(--tungsten-hi)}
+.btn--sm{min-height:44px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.6;cursor:progress}
+
+.tc{position:fixed;left:var(--gx);bottom:max(12px, env(safe-area-inset-bottom, 0px));z-index:30;display:none;align-items:center;gap:10px;
+  padding:8px 10px;background:var(--ink);font:400 11px/1 var(--f-mono);letter-spacing:.06em;color:var(--paper-2);
+  font-variant-numeric:tabular-nums;text-transform:uppercase;pointer-events:none}
+.js .tc{display:flex}
+.tc-rec{width:7px;height:7px;border-radius:50%;background:var(--tungsten);flex:none}
+.tc-time{color:var(--paper)}
+.tc-ch{color:var(--tungsten);min-width:9ch}
+.tc-bar{width:64px;height:1px;background:var(--rule-strong);position:relative;overflow:hidden}
+.tc-bar i{position:absolute;inset:0;background:var(--tungsten);transform-origin:left;transform:scaleX(0)}
+.wide-only{display:none}
+@media (min-width:768px){.wide-only{display:inline}}
+/* phones: the readout rides under the header as a strip, so it never sits on copy */
+@media (max-width:767px){
+  .tc{left:0;right:0;bottom:auto;top:calc(env(safe-area-inset-top, 0px) + var(--head));padding:6px var(--gxr) 6px var(--gx);justify-content:flex-start;border-bottom:1px solid var(--rule)}
+  .tc-bar{flex:1;width:auto}
+  .open .stage{padding-top:calc(var(--head) + 26px)}
+}
+
+main{position:relative;z-index:1}
+
+/* ---------- shared frame ---------- */
+.frame{position:relative;overflow:hidden;aspect-ratio:4/5;background:var(--ink-2);isolation:isolate}
+@media (min-width:768px){.frame{aspect-ratio:2.39/1}}
+.frame .shot{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--fx,50%) var(--fy,50%);filter:var(--grade)}
+.frame::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:
+    radial-gradient(120% 90% at 50% 45%, var(--scrim-0) 55%, var(--scrim) 100%),
+    radial-gradient(60% 70% at 100% 10%, var(--leak), var(--scrim-0) 70%),
+    linear-gradient(180deg, var(--grade-high), var(--scrim-0) 45%, var(--grade-shadow));
+  mix-blend-mode:normal}
+.frame.gl-ready{background:transparent}
+.frame.gl-ready .shot{visibility:hidden}
+.frame .glc{position:absolute;inset:0;z-index:1;width:100%;height:100%;display:block;pointer-events:none}
+.frame.gl-ready::after{display:none}
+/* hero still: when scripts can run, it waits for the film's burn-in instead of flashing up first and being hidden.
+   JS shows it at once whenever there is no burn-in (no WebGL, reduced motion); if no script ever runs, it fades up anyway. */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference){
+  .frame-hero .shot{opacity:0;animation:hero-still .6s 2.5s forwards}
+}
+@keyframes hero-still{to{opacity:1}}
+.frame.await-gl .shot{opacity:0;animation:none}
+.still-on .frame-hero .shot{opacity:1;animation:none}
+.frame .shot{transition:opacity .6s var(--ease-out)}
+.bar{position:absolute;left:0;right:0;height:50.5%;z-index:3;background:var(--ink);transform:scaleY(0);pointer-events:none}
+.bar-t{top:0;transform-origin:50% 0}
+.bar-b{bottom:0;transform-origin:50% 100%}
+.shade{position:absolute;inset:0;z-index:2;background:var(--ink);opacity:0;pointer-events:none}
+.scrim{position:absolute;inset:0;z-index:2;pointer-events:none;
+  background:linear-gradient(0deg, var(--scrim) 0%, var(--scrim-soft) 34%, var(--scrim-0) 62%)}
+.slate{position:absolute;left:16px;top:14px;z-index:4;font:400 11px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--paper-2);
+  font-variant-numeric:tabular-nums;display:flex;gap:12px}
+.slate b{font-weight:500;color:var(--tungsten)}
+@media (min-width:768px){.slate{left:22px;top:18px;font-size:12px}}
+
+/* type */
+.card-h{font:italic 400 clamp(2.6rem, 7vw, 6rem)/.98 var(--f-display);letter-spacing:-.01em;text-wrap:balance;color:var(--paper)}
+.card-num{color:var(--tungsten);font-style:italic;margin-right:.28em}
+.lede{font:400 clamp(17px, 1.5vw, 20px)/1.5 var(--f-body);color:var(--paper-2);max-width:46ch;text-wrap:pretty}
+.sub{font:400 clamp(15px, 1.25vw, 18px)/1.55 var(--f-mono);color:var(--paper);max-width:52ch;text-wrap:balance}
+.sub span{background:var(--scrim);padding:.18em .55em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.meta{font:400 12px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--paper-3)}
+
+/* ---------- scenes: base flow (no JS, reduced motion, no WebGL, and all phones) ---------- */
+.scene{position:relative;padding-left:var(--gx);padding-right:var(--gxr)}
+.stage{position:relative}
+
+/* cold open */
+.open .stage{padding-top:calc(var(--head) + 12px);padding-bottom:28px;display:flex;flex-direction:column;justify-content:center}
+.open{padding-left:0;padding-right:0}
+.open .wrap{position:relative}
+.open-copy,.slate-row,.open-card{padding-left:var(--gx);padding-right:var(--gxr)}
+.open-copy{position:relative;z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.open-copy h1{font:italic 400 clamp(3rem, 8vw, 6rem)/.92 var(--f-display);letter-spacing:-.015em;margin-top:-.62em;text-wrap:balance}
+.open-copy .tag{font:500 clamp(18px, 1.7vw, 22px)/1.4 var(--f-body);color:var(--paper);max-width:40ch}
+.open-copy .btn{margin-top:6px}
+.slate-row{display:flex;justify-content:flex-end;align-items:center;gap:16px;margin-top:22px}
+.slate-row .cue{display:inline-flex;align-items:center;gap:8px}
+.slate-row svg{width:12px;height:12px}
+.open-card{padding-block:72px 40px;align-self:stretch}
+.open-card .card-h{max-width:16ch}
+.open-card .lede{max-width:52ch}
+.open-card .card-h{font-size:clamp(2.4rem, 5.6vw, 4.75rem)}
+.open-card p{margin-top:22px}
+
+@media (min-width:768px){
+  .open .stage{min-height:var(--stage-h, 100svh);padding-top:var(--bar);padding-bottom:var(--bar);align-items:center}
+  .open .wrap{width:min(100%, calc((var(--stage-h, 100svh) - 2 * var(--bar)) * 2.39));margin-inline:auto}
+  .open-copy{position:absolute;left:var(--gx);bottom:clamp(22px, 7%, 64px);max-width:min(640px, 70%);padding:0}
+  .frame-hero .slate{left:var(--gx)}
+  .open-copy h1{margin-top:0}
+  .slate-row{position:absolute;left:0;right:0;bottom:0;height:var(--bar);margin:0}
+  .open .stage{width:100%}
+  .open-card{padding-top:96px}
+}
+
+/* chapters */
+.chapter{padding-top:88px}
+.chapter .card{margin-bottom:26px}
+.chapter .wrap{display:grid;gap:18px}
+.chapter .subs{display:grid;gap:10px;order:2}
+.chapter .frame-b{order:3}
+.chapter .frame-a{order:1}
+.chapter .subs .sub span{background:transparent;padding:0}
+@media (min-width:768px){
+  .chapter{padding-top:128px}
+  .chapter .wrap{grid-template-columns:5fr 7fr;gap:28px 40px;align-items:center}
+  .chapter .frame-a{grid-column:1 / -1}
+  .chapter .frame-b{grid-column:1}
+  .chapter .subs{grid-column:2;order:3;gap:14px}
+  .chapter .wrap--solo .subs{grid-column:1 / -1}
+}
+
+/* approach */
+.approach{padding-top:120px}
+.approach .intertitle{display:grid;gap:22px;max-width:1100px;margin-bottom:40px}
+.approach .intertitle .lede{max-width:52ch}
+.approach .frame .sub{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);z-index:4;width:max-content;max-width:88%;text-align:center}
+@media (min-width:768px){.approach{padding-top:136px}.approach .intertitle{grid-template-columns:1.25fr 1fr;align-items:end;gap:48px}}
+
+/* services, credits roll */
+.credits{padding-top:120px}
+.credits-h{max-width:16ch;margin-bottom:56px}
+.roll{display:grid;gap:0;border-top:1px solid var(--rule)}
+.roll-row{display:grid;gap:8px;padding:26px 0;border-bottom:1px solid var(--rule)}
+.roll-row dt{font:italic 400 clamp(28px, 3vw, 40px)/1.08 var(--f-display);color:var(--paper)}
+.roll-row dd{font:400 17px/1.6 var(--f-body);color:var(--paper-2);max-width:48ch;text-wrap:pretty}
+.credits .after{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:64px}
+@media (min-width:768px){
+  .credits{padding-top:176px}
+  .roll-row{grid-template-columns:1fr 1fr;gap:56px;padding:34px 0;align-items:baseline}
+  .roll-row dt{text-align:right}
+}
+
+/* dailies: the film's contact sheet */
+.dailies{padding-top:120px}
+.dailies .intertitle{display:grid;gap:22px;max-width:1100px;margin-bottom:40px}
+.dailies .intertitle .lede{max-width:46ch}
+.sheet{position:relative;margin-inline:calc(-1 * var(--gx)) calc(-1 * var(--gxr));padding:34px 0 30px;background-color:var(--ink-2);
+  background-image:repeating-linear-gradient(90deg, var(--ink) 0 9px, var(--scrim-0) 9px 24px),repeating-linear-gradient(90deg, var(--ink) 0 9px, var(--scrim-0) 9px 24px);
+  background-size:100% 7px,100% 7px;background-position:6px 12px,6px calc(100% - 12px);background-repeat:repeat-x}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:min(76%, 320px);gap:12px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;
+  padding-inline:var(--gx) var(--gxr);scroll-padding-inline:var(--gx);scrollbar-width:thin;scrollbar-color:var(--paper-3) var(--ink-2)}
+.still{scroll-snap-align:start;min-width:0}
+.still-a{display:grid;gap:8px;text-decoration:none;color:inherit;border-radius:1px}
+.still-a:focus-visible{outline-offset:4px}
+.still-edge{display:flex;justify-content:space-between;gap:10px;font:400 11px/1.2 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--paper-3);font-variant-numeric:tabular-nums}
+.still-edge b{font-weight:500;color:var(--tungsten)}
+.still-edge span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.still-pic{position:relative;display:block;aspect-ratio:3/2;overflow:hidden;background:var(--ink-3)}
+.still-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--px,50%) var(--py,50%);filter:var(--grade)}
+.still-cap{font:400 15px/1.45 var(--f-body);color:var(--paper-2);text-wrap:pretty}
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .still-pic img{transition:filter .5s var(--ease-out),transform .7s var(--ease-out)}
+  .still-a:hover .still-pic img{filter:none;transform:scale(1.03)}
+}
+.still-a:hover .still-cap{color:var(--paper)}
+.sheet-foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px 24px;margin-top:22px}
+.sheet-hint{display:inline-flex;align-items:center;gap:8px}
+.sheet-hint svg{width:14px;height:12px}
+.ig{display:inline-flex;align-items:center;gap:.5em;min-height:44px;font:500 16px/1.3 var(--f-body);color:var(--paper)}
+.ig svg{width:14px;height:14px;flex:none}
+@media (min-width:768px){
+  .dailies{padding-top:176px}
+  .dailies .intertitle{grid-template-columns:1.25fr 1fr;align-items:end;gap:48px}
+  .sheet{margin-inline:0;padding:38px 22px 34px}
+  .strip{grid-auto-flow:row;grid-template-columns:repeat(2, minmax(0, 1fr));gap:30px 18px;overflow:visible;padding:0;scroll-snap-type:none}
+  .sheet-hint{display:none}
+}
+@media (min-width:1100px){.strip{grid-template-columns:repeat(4, minmax(0, 1fr))}}
+
+/* the loupe: one still, large */
+.loupe{width:100%;max-width:none;height:100%;max-height:none;margin:0;padding:0;border:0;background:var(--scrim-deep);color:var(--paper);overscroll-behavior:contain}
+.loupe::backdrop{background:var(--scrim-0)}
+.loupe-in{display:grid;grid-template-rows:auto minmax(0, 1fr) auto;gap:16px;height:100%;
+  padding:max(14px, env(safe-area-inset-top, 0px)) var(--gxr) max(14px, env(safe-area-inset-bottom, 0px)) var(--gx)}
+.loupe-top,.loupe-nav{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.loupe-fig{display:grid;grid-template-rows:minmax(0, 1fr) auto;gap:14px;min-height:0;justify-items:center}
+.loupe-fig img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;align-self:center;filter:var(--grade)}
+.loupe-fig figcaption{display:grid;gap:4px;justify-items:center;text-align:center;max-width:60ch}
+.loupe-kind{font:400 12px/1.3 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--tungsten)}
+.loupe-txt{font:italic 400 clamp(22px, 2.2vw, 30px)/1.2 var(--f-display);color:var(--paper)}
+.lbtn{display:inline-flex;align-items:center;gap:.6em;min-height:44px;padding:0 16px;background:var(--ink);color:var(--paper);border:1px solid var(--rule-strong);border-radius:2px;
+  font:500 13px/1 var(--f-mono);letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:border-color .2s var(--ease-out),color .2s var(--ease-out)}
+.lbtn:hover{border-color:var(--tungsten);color:var(--tungsten-hi)}
+.lbtn svg{width:14px;height:14px;flex:none}
+
+/* coach */
+.coach{padding-top:120px}
+.coach .wrap{position:relative}
+.coach-title{display:grid;gap:14px;margin-top:-1.1em;position:relative;z-index:5}
+.coach-title .card-h{font-size:clamp(2.6rem, 6vw, 5.25rem)}
+.endcredits{padding-block:56px 0;max-width:760px}
+.ec-h{margin-bottom:22px}
+.ec-list{display:grid;border-top:1px solid var(--rule)}
+.ec-line{display:grid;grid-template-columns:7.5em 1fr;gap:16px;align-items:baseline;padding:16px 0;border-bottom:1px solid var(--rule)}
+.ec-line dt{font:400 12px/1.4 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--paper-3)}
+.ec-line dd{font:italic 400 clamp(24px, 2.4vw, 34px)/1.15 var(--f-display);color:var(--paper)}
+@media (min-width:768px){
+  .coach{padding-top:176px}
+  .coach-title{position:absolute;left:clamp(24px, 4.5%, 72px);bottom:clamp(22px, 8%, 64px);margin:0;max-width:62%}
+  .endcredits{margin-inline:auto}
+}
+
+/* final card: booking */
+.final{padding-top:112px;padding-bottom:96px}
+.final-in{position:relative;display:grid;gap:48px;padding-block:56px;border-top:1px solid var(--rule-strong);border-bottom:1px solid var(--rule-strong);
+  background:radial-gradient(80% 120% at 0% 0%, var(--grade-shadow), var(--scrim-0) 60%)}
+.final-in > *{min-width:0}
+.final .card-h{font-size:clamp(2.75rem, 6.4vw, 5.5rem)}
+.final .lede{margin-top:20px}
+.steps{margin-top:34px;display:grid;gap:0;border-top:1px solid var(--rule)}
+.steps li{display:grid;grid-template-columns:2em 1fr;gap:12px;padding:14px 0;border-bottom:1px solid var(--rule);align-items:baseline}
+.steps .n{font:400 12px/1 var(--f-mono);letter-spacing:.08em;color:var(--tungsten);font-variant-numeric:tabular-nums}
+@media (min-width:960px){.final-in{grid-template-columns:1fr 1.05fr;gap:72px;padding:72px 0}}
+
+/* form */
+.form{display:grid;gap:22px}
+.form[hidden]{display:none}
+.field{display:grid;gap:8px;min-width:0}
+.label{font:500 12px/1.2 var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--paper-2)}
+.label .opt{color:var(--paper-3);text-transform:none;letter-spacing:.02em}
+.input{width:100%;min-height:50px;padding:12px 14px;background:var(--ink-2);color:var(--paper);border:1px solid var(--rule-strong);border-radius:2px;
+  font:400 17px/1.4 var(--f-body);caret-color:var(--tungsten);transition:border-color .2s var(--ease-out),background-color .2s var(--ease-out)}
+.input::placeholder{color:var(--paper-3)}
+.input:hover{border-color:var(--paper-3)}
+.input:focus{outline:none;border-color:var(--tungsten);background:var(--ink-3)}
+.input:focus-visible{outline:2px solid var(--tungsten);outline-offset:2px}
+textarea.input{min-height:112px;resize:vertical}
+.input[aria-invalid="true"]{border-color:var(--cut)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+legend{padding:0;margin-bottom:8px}
+.choices{display:grid;grid-template-columns:1fr;gap:8px}
+@media (min-width:520px){.choices{grid-template-columns:1fr 1fr}}
+.choice{position:relative;display:flex;align-items:center;gap:12px;min-height:50px;padding:10px 14px;border:1px solid var(--rule-strong);border-radius:2px;cursor:pointer;
+  font:400 16px/1.3 var(--f-body);color:var(--paper);transition:border-color .2s var(--ease-out),background-color .2s var(--ease-out)}
+.choice:hover{border-color:var(--paper-3)}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice .dot{width:16px;height:16px;border:1px solid var(--paper-3);border-radius:50%;flex:none;display:grid;place-items:center}
+.choice .dot::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--tungsten);transform:scale(0);transition:transform .2s var(--ease-out)}
+.choice:has(input:checked){border-color:var(--tungsten);background:var(--ink-2)}
+.choice:has(input:checked) .dot{border-color:var(--tungsten)}
+.choice:has(input:checked) .dot::after{transform:scale(1)}
+.choice:has(input:focus-visible){outline:2px solid var(--tungsten);outline-offset:2px}
+fieldset[aria-invalid="true"] .choice{border-color:var(--cut)}
+.err{font:400 14px/1.4 var(--f-body);color:var(--cut);min-height:0}
+.err:empty{display:none}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:4px}
+.form-foot .meta{color:var(--teal-soft);letter-spacing:.01em;text-transform:none;font-size:13px}
+.done{display:grid;gap:16px;align-content:start;padding:28px;border:1px solid var(--tungsten);border-radius:2px;background:var(--ink-2)}
+.done[hidden]{display:none}
+.done h3{font:italic 400 clamp(2rem, 3.4vw, 3rem)/1.05 var(--f-display);color:var(--paper)}
+.done p{color:var(--paper-2);max-width:44ch}
+.done .meta{color:var(--tungsten)}
+.done .mock{font:400 13px/1.4 var(--f-mono);color:var(--paper-3)}
+
+/* footer, end credits */
+.foot{padding:72px var(--gxr) calc(88px + env(safe-area-inset-bottom, 0px)) var(--gx);border-top:1px solid var(--rule)}
+.foot-in{display:grid;gap:40px}
+.foot-in > *{min-width:0}
+.foot .brand{font-size:36px}
+.foot p{color:var(--paper-2);font-size:15px}
+.foot .meta{margin-bottom:12px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:14px}
+.foot-links a{display:inline-flex;align-items:center;min-height:44px}
+.pc{font-size:14px;line-height:1.55;color:var(--paper-2)}
+.pc li{padding:7px 0;border-bottom:1px solid var(--rule)}
+.pc a{color:var(--paper)}
+@media (min-width:900px){.foot-in{grid-template-columns:1fr 1.4fr;gap:72px}}
+
+/* ---------- CINEMA MODE: WebGL + motion allowed, tablet and desktop. Built by JS only. ---------- */
+@media (min-width:768px){
+  .cine .open-card{position:absolute;left:0;right:0;top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;pointer-events:none;z-index:6;padding-block:0;margin-inline:auto;max-width:calc(980px + var(--gx) + var(--gxr));text-align:left}
+
+  .cine .chapter{padding-top:0}
+  .cine .chapter .stage,.cine .coach .stage{height:var(--stage-h, 100svh);min-height:560px;display:grid;place-items:center}
+  .cine .chapter .wrap{display:block;position:relative;width:min(100%, calc((var(--stage-h, 100svh) - 2 * var(--bar)) * 2.39))}
+  .cine .chapter .frame-b{position:absolute;left:0;top:0;width:100%;opacity:0;z-index:1}
+  .cine .chapter .frame-a{z-index:0}
+  .cine .chapter .gl-mix .frame-b,.cine .chapter .wrap.gl-mix .frame-b{opacity:0!important;visibility:hidden}
+  .cine .chapter .card{position:absolute;inset:0;z-index:6;display:flex;align-items:center;margin:0;pointer-events:none;
+    padding-left:max(var(--gx), calc((100% - min(100%, calc((var(--stage-h, 100svh) - 2 * var(--bar)) * 2.39))) / 2 + 4%))}
+  .cine .chapter .subs{position:absolute;left:4%;right:4%;bottom:8%;z-index:5;display:grid;justify-items:center;text-align:center}
+  .cine .chapter .subs .sub{grid-area:1 / 1}
+  .cine .chapter .subs .sub span{background:var(--scrim);padding:.18em .55em}
+
+  .cine .coach{padding-top:0}
+  .cine .coach .wrap{width:min(100%, calc((var(--stage-h, 100svh) - 2 * var(--bar)) * 2.39))}
+  .cine .coach .endcredits{position:absolute;inset:0;z-index:6;display:grid;align-content:center;justify-items:center;padding:0;max-width:none;pointer-events:none}
+  .cine .coach .endcredits > *{width:min(640px, 86%)}
+  .cine .coach .ec-h{text-align:center}
+}
+</style>
+
+<a class="skip" href="#book">Skip to booking</a>
+<div class="grain" aria-hidden="true"></div>
+<div class="cut" aria-hidden="true"></div>
+
+<header class="hud">
+  <a class="brand" href="#open">The Training Lab</a>
+  <span class="hud-meta">1-on-1 coaching / Chennai</span>
+  <a class="btn btn--sm" href="#book">Book a free assessment</a>
+</header>
+
+<div class="tc" aria-hidden="true">
+  <span class="tc-rec"></span>
+  <span class="tc-time">TL 00:00:00:00</span>
+  <span>/</span>
+  <span class="tc-ch">Cold open</span>
+  <span class="tc-bar"><i></i></span>
+</div>
+
+<main id="film">
+
+  <!-- COLD OPEN -->
+  <section class="scene open" id="open" data-chapter="Cold open" aria-labelledby="open-h">
+    <div class="stage">
+      <div class="wrap">
+        <figure class="frame frame-hero" data-gl="hero" style="--fx:42%;--fy:58%" data-fx=".42" data-fy=".58">
+          <picture>
+            <source media="(max-width: 767px)" srcset="assets/photo-f116285194-phone.jpg">
+            <img class="shot" src="assets/photo-f116285194-1920.jpg"
+              srcset="assets/photo-f116285194-960.jpg 960w, assets/photo-f116285194-1280.jpg 1280w, assets/photo-f116285194-1920.jpg 1920w"
+              sizes="100vw" width="1920" height="1282" fetchpriority="high" decoding="async"
+              alt="An athlete grips a loaded barbell at the start of a deadlift on a gym floor">
+          </picture>
+          <span class="scrim"></span>
+          <span class="shade"></span>
+          <span class="slate" aria-hidden="true"><b>Sc 00</b><span>Cold open</span><span class="wide-only">2.39 : 1</span></span>
+        </figure>
+        <div class="open-copy">
+          <h1 id="open-h">The Training Lab</h1>
+          <p class="tag">1-on-1 coaching for athletes. Chennai.</p>
+          <a class="btn" href="#book">Book a free assessment
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></a>
+        </div>
+      </div>
+      <div class="slate-row meta" aria-hidden="true">
+        <span class="cue">Scroll to roll film
+          <svg viewBox="0 0 12 12" fill="none"><path d="M6 1v9M2 6.5 6 10.5l4-4" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      </div>
+      <div class="open-card">
+        <h2 class="card-h">The comeback, in three chapters.</h2>
+        <p class="lede">Rehab after ACL surgery is strength work, done 1-on-1, from the first session after a reconstruction until the knee is ready for your sport again.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER I -->
+  <section class="scene chapter" id="ch-1" data-chapter="Ch I" aria-labelledby="ch-1-h">
+    <div class="stage">
+      <div class="card">
+        <h2 class="card-h" id="ch-1-h"><span class="card-num" aria-hidden="true">I</span><span class="vh">Stage 1: </span>Assess the knee</h2>
+      </div>
+      <div class="wrap">
+        <figure class="frame frame-a" data-gl="a" data-b="shot-1b" style="--fx:55%;--fy:50%" data-fx=".55" data-fy=".5">
+          <img class="shot" src="assets/photo-f160466935.jpg"
+            srcset="assets/photo-f160466935-960.jpg 960w, assets/photo-f160466935.jpg 1280w" sizes="(min-width: 768px) 92vw, 100vw"
+            width="1280" height="853" loading="lazy" decoding="async"
+            alt="A clinician holds an athlete's knee with both hands during an isokinetic knee test">
+          <span class="bar bar-t"></span><span class="bar bar-b"></span>
+          <span class="slate" aria-hidden="true"><b>Ch I</b><span>Assess the knee</span></span>
+        </figure>
+        <figure class="frame frame-b" data-gl="b" style="--fx:62%;--fy:45%" data-fx=".62" data-fy=".45">
+          <img class="shot" id="shot-1b" src="assets/photo-f196497377.jpg"
+            srcset="assets/photo-f196497377-960.jpg 960w, assets/photo-f196497377.jpg 1280w" sizes="(min-width: 768px) 92vw, 100vw"
+            width="1280" height="854" loading="lazy" decoding="async"
+            alt="An athlete lies on a treatment bed with electrode pads on the knee during a rehab session">
+        </figure>
+        <div class="subs">
+          <p class="sub"><span>First, how the knee moves and what it tolerates.</span></p>
+          <p class="sub"><span>Then what your surgeon has cleared. The plan starts there.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER II -->
+  <section class="scene chapter" id="ch-2" data-chapter="Ch II" aria-labelledby="ch-2-h">
+    <div class="stage">
+      <div class="card">
+        <h2 class="card-h" id="ch-2-h"><span class="card-num" aria-hidden="true">II</span><span class="vh">Stage 2: </span>Rebuild leg strength</h2>
+      </div>
+      <div class="wrap">
+        <figure class="frame frame-a" data-gl="a" data-b="shot-2b" style="--fx:60%;--fy:45%" data-fx=".6" data-fy=".45">
+          <img class="shot" src="assets/photo-f199655365.jpg"
+            srcset="assets/photo-f199655365-960.jpg 960w, assets/photo-f199655365.jpg 1280w" sizes="(min-width: 768px) 92vw, 100vw"
+            width="1280" height="852" loading="lazy" decoding="async"
+            alt="An athlete holds a dumbbell beside a weight bench in a small home gym">
+          <span class="bar bar-t"></span><span class="bar bar-b"></span>
+          <span class="slate" aria-hidden="true"><b>Ch II</b><span>Rebuild leg strength</span></span>
+        </figure>
+        <figure class="frame frame-b" data-gl="b" style="--fx:55%;--fy:40%" data-fx=".55" data-fy=".4">
+          <img class="shot" id="shot-2b" src="assets/photo-f196605076.jpg"
+            srcset="assets/photo-f196605076-960.jpg 960w, assets/photo-f196605076.jpg 1280w" sizes="(min-width: 768px) 92vw, 100vw"
+            width="1280" height="852" loading="lazy" decoding="async"
+            alt="Close-up of an athlete on a mat pressing a dumbbell during a leg workout">
+        </figure>
+        <div class="subs">
+          <p class="sub"><span>The load rises week by week.</span></p>
+          <p class="sub"><span>Only as far as the knee allows.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CHAPTER III -->
+  <section class="scene chapter" id="ch-3" data-chapter="Ch III" aria-labelledby="ch-3-h">
+    <div class="stage">
+      <div class="card">
+        <h2 class="card-h" id="ch-3-h"><span class="card-num" aria-hidden="true">III</span><span class="vh">Stage 3: </span>Return to running and sport</h2>
+      </div>
+      <div class="wrap wrap--solo">
+        <figure class="frame frame-a" data-gl="a" style="--fx:50%;--fy:55%" data-fx=".5" data-fy=".55">
+          <img class="shot" src="assets/photo-f42538742.jpg"
+            srcset="assets/photo-f42538742-960.jpg 960w, assets/photo-f42538742.jpg 1280w" sizes="(min-width: 768px) 92vw, 100vw"
+            width="1280" height="918" loading="lazy" decoding="async"
+            alt="A starting block set on a red running track between white lane lines">
+          <span class="bar bar-t"></span><span class="bar bar-b"></span>
+          <span class="slate" aria-hidden="true"><b>Ch III</b><span>Return to running and sport</span></span>
+        </figure>
+        <div class="subs">
+          <p class="sub"><span>Running, jumping and changing direction come back in order.</span></p>
+          <p class="sub"><span>The last sessions are your sport's own drills.</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APPROACH -->
+  <section class="scene approach" id="approach" data-chapter="Approach" aria-labelledby="approach-h">
+    <div class="intertitle">
+      <h2 class="card-h" id="approach-h">Every session, one athlete, one coach.</h2>
+      <p class="lede">No group classes and no shared gym floor. Each session is you and your coach, working from a plan set for you.</p>
+    </div>
+    <div class="wrap">
+      <figure class="frame" data-gl="solo" style="--fx:30%;--fy:55%" data-fx=".3" data-fy=".55">
+        <img class="shot" src="assets/photo-f193413095.jpg"
+          srcset="assets/photo-f193413095-960.jpg 960w, assets/photo-f193413095.jpg 1280w" sizes="(min-width: 768px) 92vw, 100vw"
+          width="1280" height="852" loading="lazy" decoding="async"
+          alt="Close-up of a gloved hand gripping a gym machine handle before a set">
+        <p class="sub" aria-hidden="true"><span>A plan set for you.</span></p>
+      </figure>
+    </div>
+  </section>
+
+  <!-- SERVICES as credits -->
+  <section class="scene credits" id="services" data-chapter="Services" aria-labelledby="services-h">
+    <h2 class="card-h credits-h" id="services-h">Four kinds of coaching, all 1-on-1.</h2>
+    <dl class="roll">
+      <div class="roll-row"><dt>Strength &amp; conditioning</dt><dd>Speed, power and strength, planned around your season and your match days.</dd></div>
+      <div class="roll-row"><dt>Rehab after ACL surgery</dt><dd>Strength work after a reconstruction, until the knee is ready for your sport again.</dd></div>
+      <div class="roll-row"><dt>Injury rehab</dt><dd>The same 1-on-1 sessions after other sports injuries and operations.</dd></div>
+      <div class="roll-row"><dt>1-on-1 personal training</dt><dd>For anyone who wants a coach's full attention, athlete or not.</dd></div>
+    </dl>
+    <div class="after">
+      <a class="btn" href="#book">Book a free assessment
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></a>
+      <span class="meta">The first session is a free assessment</span>
+    </div>
+  </section>
+
+  <!-- DAILIES: gallery as a contact sheet -->
+  <section class="scene dailies" id="gallery" data-chapter="Dailies" aria-labelledby="gallery-h">
+    <div class="intertitle">
+      <h2 class="card-h" id="gallery-h">Inside the sessions.</h2>
+      <p class="lede">Stills from strength work and rehab, one athlete at a time.</p>
+    </div>
+    <div class="sheet">
+      <ol class="strip" aria-label="Contact sheet, 8 stills">
+        <li class="still"><a class="still-a" href="assets/photo-f198930137-960.jpg" data-w="960" data-h="1438" data-kind="Strength &amp; conditioning" data-cap="Numbers in chalk on the gym board.">
+          <span class="still-edge" aria-hidden="true"><b>01</b><span>Strength &amp; conditioning</span></span>
+          <span class="still-pic"><img src="assets/photo-f198930137-500.jpg" width="500" height="749" loading="lazy" decoding="async" style="--px:50%;--py:46%" alt="A hand writes numbers in chalk on a black board in the gym"></span>
+          <span class="still-cap">Numbers in chalk on the gym board.</span></a></li>
+        <li class="still"><a class="still-a" href="assets/photo-f141590465-top.jpg" data-w="480" data-h="600" data-kind="Strength &amp; conditioning" data-cap="A back squat with a loaded bar.">
+          <span class="still-edge" aria-hidden="true"><b>02</b><span>Strength &amp; conditioning</span></span>
+          <span class="still-pic"><img src="assets/photo-f141590465-top.jpg" width="480" height="600" loading="lazy" decoding="async" style="--px:50%;--py:18%" alt="A woman holds a barbell across her shoulders for a squat, seen from behind"></span>
+          <span class="still-cap">A back squat with a loaded bar.</span></a></li>
+        <li class="still"><a class="still-a" href="assets/photo-f160466935.jpg" data-w="1280" data-h="853" data-kind="Rehab after ACL surgery" data-cap="Testing the knee on an isokinetic machine.">
+          <span class="still-edge" aria-hidden="true"><b>03</b><span>Rehab after ACL surgery</span></span>
+          <span class="still-pic"><img src="assets/photo-f160466935-960.jpg" width="960" height="640" loading="lazy" decoding="async" style="--px:55%;--py:50%" alt="A clinician holds an athlete's knee with both hands during an isokinetic knee test"></span>
+          <span class="still-cap">Testing the knee on an isokinetic machine.</span></a></li>
+        <li class="still"><a class="still-a" href="assets/photo-f196497377.jpg" data-w="1280" data-h="854" data-kind="Injury rehab" data-cap="Electrode pads on the knee during treatment.">
+          <span class="still-edge" aria-hidden="true"><b>04</b><span>Injury rehab</span></span>
+          <span class="still-pic"><img src="assets/photo-f196497377-960.jpg" width="960" height="641" loading="lazy" decoding="async" style="--px:62%;--py:45%" alt="An athlete lies on a treatment bed with electrode pads on the knee during a rehab session"></span>
+          <span class="still-cap">Electrode pads on the knee during treatment.</span></a></li>
+        <li class="still"><a class="still-a" href="assets/photo-f196605076.jpg" data-w="1280" data-h="852" data-kind="Strength &amp; conditioning" data-cap="Leg work with a dumbbell, on the mat.">
+          <span class="still-edge" aria-hidden="true"><b>05</b><span>Strength &amp; conditioning</span></span>
+          <span class="still-pic"><img src="assets/photo-f196605076-960.jpg" width="960" height="639" loading="lazy" decoding="async" style="--px:55%;--py:40%" alt="Close-up of an athlete on a mat pressing a dumbbell during a leg workout"></span>
+          <span class="still-cap">Leg work with a dumbbell, on the mat.</span></a></li>
+        <li class="still"><a class="still-a" href="assets/photo-f116285194-low.jpg" data-w="870" data-h="580" data-kind="Strength &amp; conditioning" data-cap="Hands on the bar and feet set for a deadlift.">
+          <span class="still-edge" aria-hidden="true"><b>06</b><span>Strength &amp; conditioning</span></span>
+          <span class="still-pic"><img src="assets/photo-f116285194-low.jpg" width="870" height="580" loading="lazy" decoding="async" style="--px:50%;--py:50%" alt="Close-up of an athlete's hands on a loaded barbell and feet set on the gym floor at the start of a deadlift"></span>
+          <span class="still-cap">Hands on the bar and feet set for a deadlift.</span></a></li>
+        <li class="still"><a class="still-a" href="assets/photo-f199655365.jpg" data-w="1280" data-h="852" data-kind="1-on-1 personal training" data-cap="Dumbbells beside a bench in a small home gym.">
+          <span class="still-edge" aria-hidden="true"><b>07</b><span>1-on-1 personal training</span></span>
+          <span class="still-pic"><img src="assets/photo-f199655365-960.jpg" width="960" height="639" loading="lazy" decoding="async" style="--px:60%;--py:45%" alt="An athlete holds a dumbbell beside a weight bench in a small home gym"></span>
+          <span class="still-cap">Dumbbells beside a bench in a small home gym.</span></a></li>
+        <li class="still"><a class="still-a" href="assets/photo-f42538742.jpg" data-w="1280" data-h="918" data-kind="Rehab after ACL surgery" data-cap="A starting block on a running track.">
+          <span class="still-edge" aria-hidden="true"><b>08</b><span>Rehab after ACL surgery</span></span>
+          <span class="still-pic"><img src="assets/photo-f42538742-960.jpg" width="960" height="688" loading="lazy" decoding="async" style="--px:50%;--py:55%" alt="A starting block set on a red running track between white lane lines"></span>
+          <span class="still-cap">A starting block on a running track.</span></a></li>
+      </ol>
+    </div>
+    <div class="sheet-foot">
+      <span class="meta sheet-hint" aria-hidden="true">Swipe the strip
+        <svg viewBox="0 0 14 12" fill="none"><path d="M1 6h11M8 2l4 4-4 4" stroke="currentColor" stroke-width="1.2"/></svg></span>
+      <a class="ig" href="https://www.instagram.com/thetraininglab.in/" rel="noopener" target="_blank">More on Instagram @thetraininglab.in
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M4 12 12 4M6 4h6v6" stroke="currentColor" stroke-width="1.5"/></svg></a>
+    </div>
+  </section>
+
+  <!-- COACH -->
+  <section class="scene coach" id="coach" data-chapter="Coach" aria-labelledby="coach-h">
+    <div class="stage">
+      <div class="wrap">
+        <figure class="frame" data-gl="solo" style="--fx:40%;--fy:50%" data-fx=".4" data-fy=".5">
+          <img class="shot" src="assets/photo-f192511304.jpg"
+            srcset="assets/photo-f192511304-960.jpg 960w, assets/photo-f192511304.jpg 1280w" sizes="(min-width: 768px) 92vw, 100vw"
+            width="1280" height="854" loading="lazy" decoding="async"
+            alt="A coach writes notes on a clipboard during a training session in a busy gym">
+          <span class="scrim"></span>
+          <span class="shade"></span>
+        </figure>
+        <div class="coach-title">
+          <h2 class="card-h" id="coach-h">One coach, every session.</h2>
+          <p class="lede">The coach who assesses you is the coach who trains you.</p>
+        </div>
+      </div>
+      <div class="endcredits">
+        <p class="meta ec-h">The coach's past strength and conditioning work</p>
+        <dl class="ec-list">
+          <div class="ec-line"><dt>Cricket</dt><dd>Chennai Super Kings</dd></div>
+          <div class="ec-line"><dt>Squash</dt><dd>Indian Squash Academy</dd></div>
+          <div class="ec-line"><dt>Cricket</dt><dd>Tamil Nadu Cricket Association (TNCA)</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CARD: BOOKING -->
+  <section class="scene final" id="book" data-chapter="Booking" aria-labelledby="book-h">
+    <div class="final-in">
+      <div>
+        <h2 class="card-h" id="book-h">Your first session is free.</h2>
+        <p class="lede">It is the assessment. Tell us what you want coaching for and we will set a time with you.</p>
+        <ol class="steps">
+          <li><span class="n">1</span><span>Send the form.</span></li>
+          <li><span class="n">2</span><span>We write back by email to set a time.</span></li>
+          <li><span class="n">3</span><span>Your first session is the free assessment.</span></li>
+        </ol>
+      </div>
+
+      <div>
+        <form class="form" id="bk-form" novalidate>
+          <div class="field">
+            <label class="label" for="bk-name">Name</label>
+            <input class="input" id="bk-name" name="name" type="text" autocomplete="name" required aria-describedby="bk-name-err">
+            <p class="err" id="bk-name-err" aria-live="polite"></p>
+          </div>
+          <div class="field">
+            <label class="label" for="bk-email">Email</label>
+            <input class="input" id="bk-email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="bk-email-err" placeholder="name@example.com">
+            <p class="err" id="bk-email-err" aria-live="polite"></p>
+          </div>
+          <fieldset class="field" id="bk-for" aria-describedby="bk-for-err">
+            <legend class="label">Coaching for</legend>
+            <div class="choices">
+              <label class="choice" for="bk-for-sc"><input type="radio" id="bk-for-sc" name="coaching" value="Strength & conditioning" required><span class="dot"></span>Strength &amp; conditioning</label>
+              <label class="choice" for="bk-for-acl"><input type="radio" id="bk-for-acl" name="coaching" value="ACL rehab"><span class="dot"></span>ACL rehab</label>
+              <label class="choice" for="bk-for-inj"><input type="radio" id="bk-for-inj" name="coaching" value="Other injury rehab"><span class="dot"></span>Other injury rehab</label>
+              <label class="choice" for="bk-for-pt"><input type="radio" id="bk-for-pt" name="coaching" value="Personal training"><span class="dot"></span>Personal training</label>
+            </div>
+            <p class="err" id="bk-for-err" aria-live="polite"></p>
+          </fieldset>
+          <div class="field">
+            <label class="label" for="bk-note">Your sport or your injury <span class="opt">(optional)</span></label>
+            <textarea class="input" id="bk-note" name="note" rows="4"></textarea>
+          </div>
+          <div class="form-foot">
+            <button class="btn" type="submit" id="bk-submit">Book a free assessment
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+            <span class="meta">No payment. We reply by email.</span>
+          </div>
+        </form>
+        <div class="done" id="bk-done" hidden tabindex="-1" role="status">
+          <p class="meta">Request received</p>
+          <h3 id="bk-done-h">Thank you.</h3>
+          <p id="bk-done-p">We will write back by email to set a time. Your first session is the free assessment.</p>
+          <p class="mock">Mockup: no message was sent.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<dialog class="loupe" id="loupe" aria-labelledby="loupe-n">
+  <div class="loupe-in">
+    <div class="loupe-top">
+      <p class="meta" id="loupe-n">Frame 01 of 08</p>
+      <button class="lbtn" type="button" data-close>Close
+        <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    </div>
+    <figure class="loupe-fig">
+      <img id="loupe-img" src="data:," alt="">
+      <figcaption><span class="loupe-kind" id="loupe-kind"></span><span class="loupe-txt" id="loupe-txt"></span></figcaption>
+    </figure>
+    <div class="loupe-nav">
+      <button class="lbtn" type="button" id="loupe-prev"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M14 8H3M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.5"/></svg>Previous</button>
+      <button class="lbtn" type="button" id="loupe-next">Next<svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    </div>
+  </div>
+</dialog>
+
+<footer class="foot" data-chapter="Credits">
+  <div class="foot-in">
+    <div>
+      <a class="brand" href="#open">The Training Lab</a>
+      <p>1-on-1 coaching for athletes. Chennai, India.</p>
+      <div class="foot-links">
+        <a href="https://www.instagram.com/thetraininglab.in/" rel="noopener" target="_blank">Instagram @thetraininglab.in</a>
+        <a href="#book">Book a free assessment</a>
+      </div>
+    </div>
+    <div>
+      <p class="meta">Photographs via Wikimedia Commons:</p>
+      <ul class="pc">
+        <li><a href="https://commons.wikimedia.org/wiki/File:Fit_young_man_doing_deadlift_exercise_in_gym.jpg" rel="noopener" target="_blank">Deadlift in a gym</a>, Nenad Stojkovic, CC BY 2.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Woman_doing_squat_workout_in_gym_with_barbell,_back_view.jpg" rel="noopener" target="_blank">Back squat with a barbell</a>, Nenad Stojkovic, CC BY 2.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Hand_writing_on_black_chalk_board_in_the_gym._Holding_small_chalk.jpg" rel="noopener" target="_blank">Chalk on a gym board</a>, Shixart1985, CC BY 2.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Dr._Jesus_Olmo_Isokinetic_ACL_Injury.jpg" rel="noopener" target="_blank">Isokinetic knee test</a>, Riccardo Pisi, CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Athlete_undergoing_knee_treatment_during_rehabilitation_session_in_clinic.jpg" rel="noopener" target="_blank">Knee treatment in a rehab clinic</a>, Shixart1985, CC BY 2.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Strength_training_and_fitness_workout_in_a_home_gym_setting_with_dumbbells_and_exercise_gear.jpg" rel="noopener" target="_blank">Home gym with dumbbells</a>, Shixart1985, CC BY 2.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Strength_training_session_in_a_gym_focusing_on_leg_workouts_with_dumbbells_closeup.jpg" rel="noopener" target="_blank">Leg workout with dumbbells</a>, Shixart1985, CC BY 2.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Starting_block.JPG" rel="noopener" target="_blank">Starting block</a>, Santeri Viinamäki, CC BY-SA 4.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:Fitness_enthusiast_prepares_for_strength_training_workout_in_modern_gym_environment_closeup.jpg" rel="noopener" target="_blank">Grip before a set</a>, Shixart1985, CC BY 2.0</li>
+        <li><a href="https://commons.wikimedia.org/wiki/File:A_coach_is_focused_on_documenting_an_athlete%27s_performance_on_a_clipboard_during_a_training_session_in_a_busy_gym.jpg" rel="noopener" target="_blank">Coach with a clipboard</a>, Shixart1985, CC BY 2.0</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  root.classList.add('js');
+
+  /* ---------- mode: cinema (WebGL 2 + GSAP + motion allowed) or stills ---------- */
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var gl2 = false;
+  try {
+    var probe = document.createElement('canvas').getContext('webgl2');
+    gl2 = !!probe;
+    if (probe) { var lose = probe.getExtension('WEBGL_lose_context'); if (lose) lose.loseContext(); }
+  } catch (e) { gl2 = false; }
+  var cine = !reduce && gl2 && !!window.gsap && !!window.ScrollTrigger;
+  if (cine) root.classList.add('cine'); else root.classList.add('still-on');
+
+  var frames = Array.prototype.map.call(document.querySelectorAll('[data-gl]'), function (el) {
+    return { el: el, role: el.getAttribute('data-gl'), state: { push: 0, mix: 0, reveal: el.getAttribute('data-gl') === 'hero' ? 0 : 1 } };
+  });
+  var FILM = window.FILM = { cine: cine, pinMode: false, frames: frames };
+  function frameOf(el) { for (var i = 0; i < frames.length; i++) if (frames[i].el === el) return frames[i]; return null; }
+
+  /* ---------- timecode readout ---------- */
+  var tcTime = document.querySelector('.tc-time'), tcCh = document.querySelector('.tc-ch'), tcBar = document.querySelector('.tc-bar i');
+  var marks = Array.prototype.slice.call(document.querySelectorAll('[data-chapter]'));
+  var RUNTIME = 240; /* seconds of "film" mapped to the full scroll */
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  var tcQueued = false;
+  function tcUpdate() {
+    tcQueued = false;
+    var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    var p = Math.min(1, Math.max(0, window.scrollY / max));
+    var s = p * RUNTIME, f = Math.floor((s % 1) * 24);
+    tcTime.textContent = 'TL ' + pad(Math.floor(s / 3600)) + ':' + pad(Math.floor(s / 60) % 60) + ':' + pad(Math.floor(s) % 60) + ':' + pad(f);
+    tcBar.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+    var mid = window.innerHeight * 0.5, label = marks[0].getAttribute('data-chapter');
+    for (var i = 0; i < marks.length; i++) { if (marks[i].getBoundingClientRect().top <= mid) label = marks[i].getAttribute('data-chapter'); }
+    if (tcCh.textContent !== label) tcCh.textContent = label;
+  }
+  window.addEventListener('scroll', function () { if (!tcQueued) { tcQueued = true; requestAnimationFrame(tcUpdate); } }, { passive: true });
+  window.addEventListener('resize', tcUpdate);
+  tcUpdate();
+
+  /* ---------- booking form ---------- */
+  var form = document.getElementById('bk-form');
+  var done = document.getElementById('bk-done');
+  var nameEl = document.getElementById('bk-name'), emailEl = document.getElementById('bk-email'), forSet = document.getElementById('bk-for');
+  function setErr(el, errId, msg) {
+    var e = document.getElementById(errId);
+    e.textContent = msg || '';
+    if (msg) el.setAttribute('aria-invalid', 'true'); else el.removeAttribute('aria-invalid');
+  }
+  function checkName() { var ok = nameEl.value.trim().length > 0; setErr(nameEl, 'bk-name-err', ok ? '' : 'Enter your name so we know who to write to.'); return ok; }
+  function checkEmail() {
+    var v = emailEl.value.trim();
+    var msg = !v ? 'Enter your email. This is where we reply.' : (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v) ? '' : 'That email looks incomplete. Use the form name@example.com.');
+    setErr(emailEl, 'bk-email-err', msg); return !msg;
+  }
+  function checkFor() { var ok = !!form.querySelector('input[name="coaching"]:checked'); setErr(forSet, 'bk-for-err', ok ? '' : 'Choose what you want coaching for.'); return ok; }
+  nameEl.addEventListener('blur', function () { if (nameEl.hasAttribute('aria-invalid')) checkName(); });
+  nameEl.addEventListener('input', function () { if (nameEl.hasAttribute('aria-invalid')) checkName(); });
+  emailEl.addEventListener('input', function () { if (emailEl.hasAttribute('aria-invalid')) checkEmail(); });
+  forSet.addEventListener('change', function () { if (forSet.hasAttribute('aria-invalid')) checkFor(); });
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var a = checkName(), b = checkEmail(), c = checkFor();
+    if (!(a && b && c)) {
+      var first = !a ? nameEl : (!b ? emailEl : form.querySelector('input[name="coaching"]'));
+      first.focus();
+      return;
+    }
+    var chosen = form.querySelector('input[name="coaching"]:checked').value;
+    document.getElementById('bk-done-h').textContent = 'Thank you, ' + nameEl.value.trim().split(/\s+/)[0] + '.';
+    document.getElementById('bk-done-p').textContent = 'We will write to ' + emailEl.value.trim() + ' to set a time for your free assessment (' + chosen + ').';
+    form.hidden = true;
+    done.hidden = false;
+    done.focus({ preventScroll: true });
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  });
+
+  /* ---------- dailies: the loupe ---------- */
+  var loupe = document.getElementById('loupe');
+  var stills = Array.prototype.slice.call(document.querySelectorAll('.still-a'));
+  if (loupe && typeof loupe.showModal === 'function' && stills.length) {
+    var lImg = document.getElementById('loupe-img'), lN = document.getElementById('loupe-n'),
+        lKind = document.getElementById('loupe-kind'), lTxt = document.getElementById('loupe-txt');
+    var cur = 0, opener = null, want = 0;
+    var showStill = function (i) {
+      cur = (i + stills.length) % stills.length;
+      var a = stills[cur], token = ++want, pre = new Image();
+      lN.textContent = 'Frame ' + pad(cur + 1) + ' of ' + pad(stills.length);
+      lKind.textContent = a.getAttribute('data-kind');
+      lTxt.textContent = a.getAttribute('data-cap');
+      pre.src = a.getAttribute('href');
+      /* swap only once decoded, with its real size set, so the old still never stretches to the new shape */
+      (pre.decode ? pre.decode() : Promise.resolve()).catch(function () {}).then(function () {
+        if (token !== want) return;
+        lImg.width = +a.getAttribute('data-w'); lImg.height = +a.getAttribute('data-h');
+        lImg.src = pre.src; lImg.alt = a.querySelector('img').alt;
+      });
+    };
+    stills.forEach(function (a, i) {
+      a.setAttribute('aria-haspopup', 'dialog');
+      a.addEventListener('click', function (ev) {
+        if (ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+        ev.preventDefault();
+        opener = a;
+        showStill(i);
+        root.classList.add('lock');
+        loupe.showModal();
+      });
+    });
+    document.getElementById('loupe-prev').addEventListener('click', function () { showStill(cur - 1); });
+    document.getElementById('loupe-next').addEventListener('click', function () { showStill(cur + 1); });
+    loupe.addEventListener('keydown', function (ev) {
+      if (ev.key === 'ArrowLeft') { ev.preventDefault(); showStill(cur - 1); }
+      else if (ev.key === 'ArrowRight') { ev.preventDefault(); showStill(cur + 1); }
+    });
+    loupe.addEventListener('click', function (ev) {
+      var t = ev.target;
+      if (t === loupe || t.classList.contains('loupe-in') || t.classList.contains('loupe-fig') || (t.closest && t.closest('[data-close]'))) loupe.close();
+    });
+    var sx = null;
+    loupe.addEventListener('touchstart', function (ev) { sx = ev.touches[0].clientX; }, { passive: true });
+    loupe.addEventListener('touchend', function (ev) {
+      if (sx === null) return;
+      var dx = ev.changedTouches[0].clientX - sx; sx = null;
+      if (Math.abs(dx) > 50) showStill(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+    loupe.addEventListener('close', function () {
+      root.classList.remove('lock');
+      if (opener) opener.focus({ preventScroll: true });
+    });
+  }
+
+  /* ---------- in-page links ----------
+     No CSS smooth scrolling: it would also animate ScrollTrigger's own scroll restores. Short trips glide,
+     long trips (across pinned scenes) cut through black so the film does not strobe past. Reduced motion: native jump. */
+  var cutEl = document.querySelector('.cut');
+  var trip = null;
+  function cancelTrip() { if (trip) { cancelAnimationFrame(trip); trip = null; } }
+  ['wheel', 'touchstart', 'keydown'].forEach(function (t) { window.addEventListener(t, cancelTrip, { passive: true }); });
+  function settleScenes() {
+    if (!window.ScrollTrigger) return;
+    window.ScrollTrigger.update();
+    window.ScrollTrigger.getAll().forEach(function (st) { var tw = st.getTween && st.getTween(); if (tw) tw.progress(1); });
+  }
+  function arrive(target, hash) {
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    if (location.hash !== hash) history.pushState(null, '', hash);
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href^="#"]');
+    if (!a || ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+    var hash = a.getAttribute('href'), target = hash.length > 1 && document.getElementById(hash.slice(1));
+    if (!target || reduce) return;
+    ev.preventDefault();
+    cancelTrip();
+    var from = window.scrollY, to = Math.max(0, Math.min(target.getBoundingClientRect().top + from, document.documentElement.scrollHeight - window.innerHeight));
+    if (Math.abs(to - from) > window.innerHeight * 2.5 && cutEl.animate) {
+      cutEl.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 200, easing: 'ease-in', fill: 'forwards' }).finished.then(function () {
+        window.scrollTo({ top: to, behavior: 'instant' });
+        settleScenes();
+        arrive(target, hash);
+        requestAnimationFrame(function () { cutEl.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 320, easing: 'ease-out', fill: 'forwards' }); });
+      });
+      return;
+    }
+    var t0 = performance.now(), dur = Math.min(700, 300 + Math.abs(to - from) * 0.2);
+    (function step(now) {
+      var k = Math.min(1, (now - t0) / dur), e = k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      window.scrollTo({ top: from + (to - from) * e, behavior: 'instant' });
+      if (k < 1) trip = requestAnimationFrame(step); else { trip = null; arrive(target, hash); }
+    })(t0);
+  });
+
+  if (!cine) return;
+
+  /* ---------- cinema mode ---------- */
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ ignoreMobileResize: true });
+  /* pinned stages are sized from innerHeight, the same number ScrollTrigger measures pin lengths with */
+  function stageH() { root.style.setProperty('--stage-h', window.innerHeight + 'px'); }
+  stageH();
+  ScrollTrigger.addEventListener('refreshInit', stageH);
+
+  var hero = frameOf(document.querySelector('.frame-hero'));
+  if (parseFloat(getComputedStyle(hero.el.querySelector('.shot')).opacity) > 0.05) {
+    root.classList.add('still-on');   /* scripts arrived late and the still already faded up: keep it, burn in over it */
+  } else {
+    hero.el.classList.add('await-gl');
+    /* if the burn-in has not started by now, show the graded still; the film then burns in over it, never via black */
+    setTimeout(function () { if (!FILM.heroStarted) { hero.el.classList.remove('await-gl'); root.classList.add('still-on'); } }, 1300);
+  }
+  /* load every frame image now so textures are ready before their scene */
+  Array.prototype.forEach.call(document.querySelectorAll('.frame img[loading="lazy"]'), function (img) { img.loading = 'eager'; });
+
+  /* opening titles: the one timed sequence, done in ~1.2 s */
+  gsap.from('.open-copy > *', { y: 22, autoAlpha: 0, filter: 'blur(8px)', duration: 0.9, stagger: 0.12, ease: 'expo.out', delay: 0.1, clearProps: 'filter' });
+
+  function pushThrough(f) {
+    gsap.to(f.state, { push: 1, ease: 'none', scrollTrigger: { trigger: f.el, start: 'top bottom', end: 'bottom top', scrub: true } });
+  }
+
+  var mm = gsap.matchMedia();
+  mm.add({ pin: '(min-width: 768px)', flow: '(max-width: 767px)' }, function (ctx) {
+    var pin = ctx.conditions.pin;
+    FILM.pinMode = pin;
+
+    if (!pin) {
+      frames.forEach(pushThrough);
+      return function () { FILM.pinMode = false; };
+    }
+
+    /* Cold open: slow push-in, titles lift away, the frame dims, the intro card lands */
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#open', start: 'top top', end: '+=110%', pin: true, anticipatePin: 1, scrub: 0.5 } })
+      .to(hero.state, { push: 1, duration: 3 }, 0)
+      .to('#open .open-copy', { autoAlpha: 0, y: -48, filter: 'blur(6px)', duration: 0.9, ease: 'power1.in' }, 0.35)
+      .to('#open .slate-row', { autoAlpha: 0, duration: 0.5 }, 0.35)
+      .to('#open .shade', { opacity: 0.8, duration: 1.1 }, 0.85)
+      .fromTo('#open .open-card', { autoAlpha: 0, y: 36 }, { autoAlpha: 1, y: 0, duration: 0.9, ease: 'power2.out' }, 1.35)
+      .to({}, { duration: 0.5 });
+
+    /* Chapters: title card on black, letterbox bars open, subtitles run, one cut by film burn */
+    Array.prototype.forEach.call(document.querySelectorAll('.chapter'), function (sec) {
+      var A = frameOf(sec.querySelector('.frame-a'));
+      var bFrame = sec.querySelector('.frame-b');
+      var bars = sec.querySelectorAll('.bar');
+      var card = sec.querySelector('.card');
+      var slate = sec.querySelector('.slate');
+      var subs = Array.prototype.slice.call(sec.querySelectorAll('.sub'));
+      gsap.set(bars, { scaleY: 1 });
+      gsap.set(subs, { autoAlpha: 0 });
+      gsap.set(slate, { autoAlpha: 0 });
+      var tl = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: sec, start: 'top top', end: '+=180%', pin: true, anticipatePin: 1, scrub: 0.5 } });
+      tl.to(A.state, { push: 1, duration: 6 }, 0)
+        .to(card, { autoAlpha: 0, scale: 0.96, filter: 'blur(10px)', duration: 0.8, ease: 'power1.in' }, 0.45)
+        .to(bars, { scaleY: 0, duration: 1.3, ease: 'power2.inOut' }, 0.6)
+        .to(slate, { autoAlpha: 1, duration: 0.4 }, 1.6);
+      var t = 2.0;
+      subs.forEach(function (s, i) {
+        tl.to(s, { autoAlpha: 1, duration: 0.3 }, t);
+        if (i < subs.length - 1) tl.to(s, { autoAlpha: 0, duration: 0.3 }, t + 1.3);
+        t += 1.6;
+      });
+      if (bFrame) {
+        tl.to(A.state, { mix: 1, duration: 1.0, ease: 'power1.inOut' }, 2.9)
+          .to(bFrame, { opacity: 1, duration: 1.0 }, 2.9);
+      }
+      tl.to({}, { duration: 0.8 }, t - 0.4);
+    });
+
+    /* Approach frame: push-in while it crosses the screen */
+    pushThrough(frameOf(document.querySelector('#approach .frame')));
+
+    /* Services: the credits roll a little faster than the page, like a crawl, always at full contrast */
+    gsap.fromTo('.roll', { y: 50 }, { y: -30, ease: 'none', scrollTrigger: { trigger: '.roll', start: 'top bottom', end: 'bottom top', scrub: true } });
+
+    /* Coach: title holds, then the frame dims under the end credits */
+    var C = frameOf(document.querySelector('#coach .frame'));
+    gsap.set('#coach .endcredits > *', { autoAlpha: 0, y: 18 });
+    gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: { trigger: '#coach', start: 'top top', end: '+=150%', pin: true, anticipatePin: 1, scrub: 0.5 } })
+      .to(C.state, { push: 1, duration: 4 }, 0)
+      .to('#coach .coach-title', { autoAlpha: 0, y: -30, duration: 0.8, ease: 'power1.in' }, 0.9)
+      .to('#coach .shade', { opacity: 0.82, duration: 1 }, 1.0)
+      .to('#coach .endcredits > *', { autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.25, ease: 'power2.out' }, 1.6)
+      .to({}, { duration: 0.6 });
+
+    return function () { FILM.pinMode = false; };
+  });
+
+  /* one refresh once the webfonts have reflowed the copy. ScrollTrigger refreshes itself on load only if the reader
+     has not scrolled yet; a forced refresh on load could move pins under someone already reading. */
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ScrollTrigger.refresh(); tcUpdate(); });
+  window.addEventListener('load', tcUpdate);
+})();
+</script>
+
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.186.0/build/three.module.js" } }
+</script>
+<script type="module">
+import * as THREE from 'three';
+
+const FILM = window.FILM;
+
+function srgbVec(token) {
+  const hex = getComputedStyle(document.documentElement).getPropertyValue(token).trim().replace('#', '');
+  return new THREE.Vector3(parseInt(hex.slice(0, 2), 16) / 255, parseInt(hex.slice(2, 4), 16) / 255, parseInt(hex.slice(4, 6), 16) / 255);
+}
+
+const vertexShader = /* glsl */`
+  varying vec2 vUv;
+  void main() { vUv = uv; gl_Position = vec4(position.xy, 0.0, 1.0); }
+`;
+
+const fragmentShader = /* glsl */`
+  uniform sampler2D uA;
+  uniform sampler2D uB;
+  uniform vec2 uPlane;
+  uniform vec2 uSizeA;
+  uniform vec2 uSizeB;
+  uniform vec2 uFocA;
+  uniform vec2 uFocB;
+  uniform float uHasB;
+  uniform float uTime;
+  uniform float uVel;
+  uniform float uPush;
+  uniform float uMix;
+  uniform float uReveal;
+  uniform float uSeed;
+  uniform float uDpr;
+  uniform vec3 uTeal;
+  uniform vec3 uAmber;
+  varying vec2 vUv;
+
+  float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+  float noise(vec2 p) {
+    vec2 i = floor(p), f = fract(p);
+    vec2 u = f * f * (3.0 - 2.0 * f);
+    return mix(mix(hash(i), hash(i + vec2(1.0, 0.0)), u.x), mix(hash(i + vec2(0.0, 1.0)), hash(i + vec2(1.0, 1.0)), u.x), u.y);
+  }
+  float fbm(vec2 p) { float v = 0.0, a = 0.5; for (int i = 0; i < 4; i++) { v += a * noise(p); p *= 2.03; a *= 0.5; } return v; }
+
+  vec2 cover(vec2 uv, vec2 img, vec2 foc, float zoom) {
+    float rp = uPlane.x / uPlane.y, ri = img.x / img.y;
+    vec2 s = rp > ri ? vec2(1.0, ri / rp) : vec2(rp / ri, 1.0);
+    s /= zoom;
+    return uv * s + foc * (1.0 - s);
+  }
+  vec3 sampleCA(sampler2D t, vec2 uv, vec2 d) {
+    return vec3(texture(t, uv + d).r, texture(t, uv).g, texture(t, uv - d).b);
+  }
+
+  void main() {
+    float aspect = uPlane.x / uPlane.y;
+    vec2 c = vUv - 0.5;
+    float zoom = 1.0 + 0.085 * uPush;
+    /* gate weave: a hair of vertical drift, more when the reel is moving fast */
+    vec2 weave = vec2(0.0, (hash(vec2(floor(uTime * 12.0), uSeed)) - 0.5) * (0.0008 + uVel * 0.003));
+    vec2 ca = c * (0.0016 + uVel * 0.014);
+
+    vec3 col = sampleCA(uA, cover(vUv, uSizeA, uFocA, zoom) + weave, ca);
+
+    if (uHasB > 0.5 && uMix > 0.001) {
+      vec3 colB = sampleCA(uB, cover(vUv, uSizeB, uFocB, zoom) + weave, ca);
+      float n = fbm(vec2(vUv.x * aspect, vUv.y) * 2.2 + uSeed);
+      float th = uMix * 1.3 - 0.15;
+      float k = smoothstep(th - 0.05, th + 0.05, n);
+      col = mix(colB, col, k);
+      float edge = 1.0 - abs(k * 2.0 - 1.0);
+      col += pow(uAmber, vec3(2.2)) * edge * 1.4 * (1.0 - step(0.999, uMix));
+    }
+
+    /* grade in display space: desaturate, contrast, teal shadows, tungsten highlights */
+    vec3 g = pow(max(col, 0.0), vec3(1.0 / 2.2));
+    float L = dot(g, vec3(0.299, 0.587, 0.114));
+    g = mix(vec3(L), g, 0.76);
+    g = (g - 0.5) * 1.2 + 0.5;
+    g *= 0.8;
+    float sh = 1.0 - smoothstep(0.0, 0.55, L);
+    float hi = smoothstep(0.42, 1.0, L);
+    g = mix(g, g * 0.62 + uTeal * 0.62, sh * 0.6);
+    g = mix(g, g * uAmber * 1.12 + 0.015, hi * 0.42);
+    g = g * 0.95 + 0.012;
+
+    /* vignette */
+    float vig = smoothstep(0.92, 0.22, length(c * vec2(1.0, 1.25)));
+    g *= mix(0.38, 1.0, vig);
+
+    /* light leak, slow, from the upper right */
+    vec2 lp = vec2(1.06 + 0.05 * sin(uTime * 0.21 + uSeed), 0.86 + 0.09 * sin(uTime * 0.15 + uSeed * 1.7));
+    float leak = exp(-length((vUv - lp) * vec2(aspect * 0.55, 1.0)) * 2.8);
+    g += uAmber * vec3(1.0, 0.72, 0.5) * leak * (0.2 + 0.07 * sin(uTime * 0.55 + uSeed));
+
+    /* grain, re-seeded per frame, heavier with scroll velocity */
+    vec2 px = floor(gl_FragCoord.xy / max(uDpr, 1.0));
+    float gr = hash(px + fract(uTime * 7.13) * vec2(97.1, 41.7)) - 0.5;
+    g += gr * (0.075 + uVel * 0.09);
+
+    /* reveal: the image burns in through noise */
+    /* reveal: the image burns in through noise. Unburnt areas are transparent, so whatever sits under the
+       canvas (black on a normal load, the graded still on a slow one) shows until the burn passes. */
+    float alpha = 1.0;
+    if (uReveal < 0.999) {
+      float n2 = fbm(vec2(vUv.x * aspect, vUv.y) * 1.6 + 3.7) * 0.7 + (1.0 - vUv.y) * 0.3;
+      float th2 = uReveal * 1.35 - 0.2;
+      float vis = 1.0 - smoothstep(th2 - 0.12, th2, n2);
+      float edge = vis * (1.0 - vis) * 4.0;
+      vec3 pm = g * vis + uAmber * edge * 0.4;
+      alpha = clamp(vis + edge * 0.6, 0.0, 1.0);
+      g = pm / max(alpha, 0.001);
+      alpha *= smoothstep(0.0, 0.35, uReveal);
+    }
+
+    gl_FragColor = vec4(pow(max(g, 0.0), vec3(2.2)), alpha);
+    #include <tonemapping_fragment>
+    #include <colorspace_fragment>
+    gl_FragColor.rgb *= gl_FragColor.a;
+  }
+`;
+
+async function start() {
+  /* One WebGL context renders offscreen; each frame owns a 2D canvas inside its <figure> and receives a copy.
+     The picture therefore scrolls with its frame on the compositor: no swimming against bars, subtitles or edges. */
+  const glCanvas = document.createElement('canvas');
+  const renderer = new THREE.WebGLRenderer({ canvas: glCanvas, antialias: false, alpha: true, powerPreference: 'high-performance' });
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  renderer.setPixelRatio(1);
+  renderer.setClearColor(0x000000, 0);
+  renderer.autoClear = false;
+  let glW = 0, glH = 0;
+  function ensureSize(w, h) {
+    if (w <= glW && h <= glH) return;
+    glW = Math.max(glW, w); glH = Math.max(glH, h);
+    renderer.setSize(glW, glH, false);
+  }
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(2, 2));
+  mesh.frustumCulled = false;
+  scene.add(mesh);
+
+  const teal = srgbVec('--teal'), amber = srgbVec('--tungsten');
+  const base = new THREE.ShaderMaterial({
+    vertexShader, fragmentShader, depthTest: false, depthWrite: false, blending: THREE.NoBlending,
+    uniforms: {
+      uA: { value: null }, uB: { value: null }, uPlane: { value: new THREE.Vector2(1, 1) },
+      uSizeA: { value: new THREE.Vector2(1, 1) }, uSizeB: { value: new THREE.Vector2(1, 1) },
+      uFocA: { value: new THREE.Vector2(0.5, 0.5) }, uFocB: { value: new THREE.Vector2(0.5, 0.5) },
+      uHasB: { value: 0 }, uTime: { value: 0 }, uVel: { value: 0 }, uPush: { value: 0 }, uMix: { value: 0 },
+      uReveal: { value: 1 }, uSeed: { value: 0 }, uDpr: { value: dpr }, uTeal: { value: teal }, uAmber: { value: amber },
+    },
+  });
+
+  const texCache = new Map();
+  function loaded(img) {
+    if (img.complete && img.naturalWidth) return Promise.resolve(img);
+    return new Promise((res, rej) => { img.addEventListener('load', () => res(img), { once: true }); img.addEventListener('error', rej, { once: true }); });
+  }
+  async function textureFor(img) {
+    if (texCache.has(img)) return texCache.get(img);
+    const p = loaded(img).then(async (im) => {
+      /* srcset width descriptors make naturalWidth density-corrected, so upload from a plain
+         Image of the chosen file (served from the memory cache) to get its true pixel size */
+      const src = new Image();
+      src.src = im.currentSrc || im.src;
+      await src.decode();
+      const t = new THREE.Texture(src);
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.minFilter = THREE.LinearFilter;
+      t.generateMipmaps = false;
+      t.needsUpdate = true;
+      return t;
+    });
+    texCache.set(img, p);
+    return p;
+  }
+
+  const items = [];
+  const visible = new Set();
+  let running = false;
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) { if (e.isIntersecting) visible.add(e.target); else visible.delete(e.target); }
+    setRunning(visible.size > 0);
+  }, { rootMargin: '15% 0px 15% 0px' });
+
+  const timer = new THREE.Timer();
+  timer.connect(document);
+  let lastY = window.scrollY, vel = 0, now = 0;
+
+  function skip(it) { return !it.ready || it.w < 2 || it.h < 2 || (it.f.role === 'b' && FILM.pinMode); }
+  function draw(it) {
+    const w = it.w, h = it.h;
+    ensureSize(w, h);
+    const u = it.mat.uniforms;
+    u.uTime.value = now;
+    u.uVel.value = vel;
+    u.uPush.value = it.f.state.push;
+    u.uMix.value = FILM.pinMode ? it.f.state.mix : 0;
+    u.uReveal.value = it.f.state.reveal;
+    u.uPlane.value.set(w, h);
+    renderer.setViewport(0, 0, w, h);
+    renderer.setScissor(0, 0, w, h);
+    renderer.setScissorTest(true);
+    mesh.material = it.mat;
+    renderer.render(scene, camera);
+    if (it.hero) it.ctx.globalCompositeOperation = 'copy';   /* replace, so a half-burnt frame never stacks on the last */
+    it.ctx.drawImage(glCanvas, 0, glH - h, w, h, 0, 0, w, h);
+    if (it.hero) FILM.heroStarted = true;
+    /* the graded <img> hides only once its canvas holds a full picture: no blank frame, no flash */
+    if (!it.shown && it.f.state.reveal >= 1) {
+      it.shown = true;
+      it.f.el.classList.add('gl-ready');
+      it.f.el.classList.remove('await-gl');
+    }
+  }
+
+  const ro = new ResizeObserver((entries) => {
+    for (const e of entries) {
+      const it = items.find((x) => x.f.el === e.target);
+      if (!it) continue;
+      const w = Math.round(e.contentRect.width * dpr), h = Math.round(e.contentRect.height * dpr);
+      if (w === it.w && h === it.h) continue;
+      it.w = w; it.h = h; it.cv.width = Math.max(w, 1); it.cv.height = Math.max(h, 1);
+      if (!skip(it)) draw(it);   /* resizing clears a canvas: repaint now, not on the next scroll */
+    }
+  });
+
+  FILM.frames.forEach((f, i) => {
+    const imgA = f.el.querySelector('img');
+    const bId = f.el.getAttribute('data-b');
+    const imgB = bId ? document.getElementById(bId) : null;
+    const mat = base.clone();
+    const u = mat.uniforms;
+    u.uSeed.value = 1.7 + i * 3.1;
+    u.uFocA.value.set(parseFloat(f.el.dataset.fx || 0.5), 1 - parseFloat(f.el.dataset.fy || 0.5));
+    if (imgB) {
+      const bEl = imgB.closest('.frame');
+      u.uFocB.value.set(parseFloat(bEl.dataset.fx || 0.5), 1 - parseFloat(bEl.dataset.fy || 0.5));
+    }
+    const cv = document.createElement('canvas');
+    cv.className = 'glc';
+    cv.setAttribute('aria-hidden', 'true');
+    (imgA.closest('picture') || imgA).after(cv);
+    const hero = f.role === 'hero';
+    const item = { f, mat, ready: false, shown: false, cv, ctx: cv.getContext('2d', { alpha: hero }), hero, w: 0, h: 0 };
+    items.push(item);
+    ro.observe(f.el);
+    Promise.all([textureFor(imgA), imgB ? textureFor(imgB) : null]).then(([ta, tb]) => {
+      u.uA.value = ta; u.uSizeA.value.set(ta.image.naturalWidth, ta.image.naturalHeight);
+      if (tb) { u.uB.value = tb; u.uSizeB.value.set(tb.image.naturalWidth, tb.image.naturalHeight); u.uHasB.value = 1; }
+      else { u.uB.value = ta; }
+      item.ready = true;
+      if (tb) f.el.parentElement.classList.add('gl-mix');
+      if (f.role === 'hero') window.gsap.to(f.state, { reveal: 1, duration: 1.6, ease: 'power2.out' });
+      io.observe(f.el);
+    }).catch(() => { /* the graded <img> stays visible for this frame */ });
+  });
+
+  function frame() {
+    timer.update();
+    now = timer.getElapsed();
+    const dt = Math.max(timer.getDelta(), 1 / 240);
+    const y = window.scrollY;
+    const v = Math.min(Math.abs(y - lastY) / dt / 2600, 1);
+    lastY = y;
+    vel += (v - vel) * 0.12;
+    for (const it of items) {
+      if (skip(it) || !visible.has(it.f.el)) continue;
+      draw(it);
+    }
+  }
+
+  function setRunning(on) {
+    if (on === running) return;
+    running = on;
+    if (on) { lastY = window.scrollY; renderer.setAnimationLoop(frame); }
+    else renderer.setAnimationLoop(null);
+  }
+}
+
+if (FILM && FILM.cine) start().catch(() => { document.documentElement.classList.add('gl-failed'); });
+</script>

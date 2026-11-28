@@ -1,0 +1,973 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Training Lab Journal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&amp;family=Libre+Franklin:wght@400;500;600;700;800;900&amp;family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&amp;display=swap" rel="stylesheet">
+<style>
+/* metric-matched local fallbacks: text keeps its place when the web fonts swap in */
+@font-face{font-family:"Caslon Fallback";src:local("Georgia");size-adjust:85.75%;ascent-override:113.1%;descent-override:31.5%;line-gap-override:0%}
+@font-face{font-family:"Newsreader Fallback";src:local("Georgia");font-style:normal;font-weight:400 500;size-adjust:101.7%;ascent-override:72.7%;descent-override:25.6%;line-gap-override:0%}
+@font-face{font-family:"Newsreader Fallback";src:local("Georgia Italic"),local("Georgia-Italic");font-style:italic;font-weight:400;size-adjust:93%;ascent-override:79.6%;descent-override:28%;line-gap-override:0%}
+@font-face{font-family:"Franklin Fallback";src:local("Arial"),local("ArialMT");font-weight:400 500;size-adjust:102.5%;ascent-override:94.6%;descent-override:24.4%;line-gap-override:0%}
+@font-face{font-family:"Franklin Fallback";src:local("Arial Bold"),local("Arial-BoldMT");font-weight:600 900;size-adjust:100%;ascent-override:97%;descent-override:25%;line-gap-override:0%}
+:root{
+  color-scheme: light;
+  /* paper and ink */
+  --paper:#EEF0EC;
+  --paper-deep:#E1E5E0;
+  --card:#F8F9F6;
+  --ink:#14171C;
+  --ink-soft:#2B3139;
+  --blue:#1D3A8A;
+  --blue-deep:#142C6E;
+  --grey:#5A6068;
+  --rule:#C3C9C3;
+  --perf:#8E959C;
+  --on-blue:#EEF0EC;
+  --on-blue-soft:#C9D2EA;
+  --error:#9B1C2C;
+  --veil:rgb(238 240 236 / .9);
+  --veil-0:rgb(238 240 236 / 0);
+  --shade:rgb(20 23 28 / .16);
+  --shade-soft:rgb(20 23 28 / .08);
+  --select:#C9D2EA;
+  --scrim:rgb(20 23 28 / .84);
+
+  --f-display:"Libre Caslon Display","Caslon Fallback","Libre Caslon Text",Georgia,"Times New Roman",serif;
+  --f-sans:"Libre Franklin","Franklin Fallback","Franklin Gothic Medium","Helvetica Neue",Arial,sans-serif;
+  --f-text:"Newsreader","Newsreader Fallback",Georgia,"Times New Roman",serif;
+
+  /* outer gutter: 16px floor, 5vw at desktop, centred 1440 measure on very wide screens */
+  --g: max(5vw, calc((100vw - 1440px) / 2));
+  --gl: max(16px, var(--g), env(safe-area-inset-left, 0px));
+  --gr: max(16px, var(--g), env(safe-area-inset-right, 0px));
+  --col-gap: clamp(16px, 2vw, 32px);
+  --ease-out: cubic-bezier(.16,1,.3,1);
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--f-text);font-size:1.125rem;line-height:1.6;font-kerning:normal;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased;caret-color:var(--blue)}
+::selection{background:var(--select);color:var(--ink)}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+html{scrollbar-color:var(--grey) var(--paper-deep)}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+ul,ol{padding:0;list-style:none}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:var(--gl);top:8px;z-index:10;background:var(--ink);color:var(--paper);padding:12px 16px;font:600 .875rem/1 var(--f-sans);transform:translateY(-200%)}
+.skip:focus{transform:none}
+
+.spread{padding-left:var(--gl);padding-right:var(--gr);overflow-x:clip;position:relative}
+.grid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap)}
+.grid > *{min-width:0}
+
+/* shared type roles */
+.display{font-family:var(--f-display);font-weight:400;line-height:.92;letter-spacing:-.012em;text-wrap:balance;font-feature-settings:"kern","liga","lnum"}
+.label{font-family:var(--f-sans);font-weight:800;font-size:.8125rem;letter-spacing:.12em;text-transform:uppercase;line-height:1.3}
+.deck{font-family:var(--f-sans);font-weight:600;font-size:clamp(1.125rem,1.4vw,1.375rem);line-height:1.4;letter-spacing:-.005em;color:var(--ink);text-wrap:balance}
+.body{font-family:var(--f-text);font-size:1.125rem;line-height:1.62;max-width:34em;text-wrap:pretty;color:var(--ink-soft)}
+.num{font-variant-numeric:lining-nums tabular-nums}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;gap:.75em;min-height:52px;padding:0 24px;background:var(--blue);color:var(--on-blue);text-decoration:none;font:700 1rem/1 var(--f-sans);letter-spacing:.01em;border:2px solid var(--blue);border-radius:2px;transition:background-color .2s var(--ease-out),border-color .2s var(--ease-out),gap .3s var(--ease-out);cursor:pointer}
+.btn svg{width:18px;height:18px;flex:none;transition:transform .3s var(--ease-out)}
+.btn:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.btn:hover svg{transform:translateX(4px)}
+.btn--paper{background:var(--on-blue);color:var(--blue);border-color:var(--on-blue)}
+.btn--paper:hover{background:var(--card);border-color:var(--card)}
+.btn--paper:focus-visible{outline-color:var(--on-blue)}
+
+/* folio: page number at the foot of each spread */
+.folio{display:flex;gap:16px;align-items:baseline;font:600 .75rem/1.4 var(--f-sans);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);padding:40px 0 28px}
+.folio b{font-weight:800;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.folio--right{justify-content:flex-end}
+
+/* ============ COVER ============ */
+.cover{padding-top:max(16px, env(safe-area-inset-top, 0px))}
+.issue-text{text-wrap:balance}
+.issue{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:44px;font:600 .8125rem/1.3 var(--f-sans);letter-spacing:.1em;text-transform:uppercase;color:var(--grey)}
+.issue a{color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+.issue a:hover{color:var(--blue)}
+.issue-right{display:flex;gap:28px;align-items:center}
+
+.masthead{grid-column:1/-1;position:relative;z-index:2;pointer-events:none;font-family:var(--f-display);font-weight:400;color:var(--ink);white-space:nowrap;line-height:.78;padding-top:.06em;overflow-x:clip;
+  /* fit THE + TRAINING LAB to the measure */
+  font-size:calc((100vw - var(--gl) - var(--gr)) / 7.15);
+  --mh-track:-.018em;letter-spacing:var(--mh-track);font-feature-settings:"kern","liga";text-transform:uppercase}
+.mh-line{display:block}
+.mh-the{font-size:.25em;letter-spacing:.06em;vertical-align:top;display:inline-block;margin-right:.18em;line-height:1;transform:translateY(.2em)}
+.mh-l2{display:inline}
+
+.cover-fig{grid-column:5/-1;grid-row:3;margin-right:calc(-1 * var(--gr));margin-top:clamp(16px,1.6vw,28px);position:relative;overflow:hidden;height:clamp(460px, calc(100svh - 252px), 760px);background:var(--paper-deep)}
+/* crop: frame the bar, shoulders and upper back; hips sit at the bottom edge */
+.cover-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 0;scale:1.45;transform-origin:51% 0;filter:saturate(.82) contrast(1.04)}
+.cover-fig::after{content:"";position:absolute;inset:0;background:linear-gradient(270deg,var(--veil) 0%,var(--veil) 30%,var(--veil-0) 50%);pointer-events:none}
+.cover-lead{grid-column:1/5;grid-row:3;align-self:end;padding:32px 8px 8px 0;position:relative;z-index:1}
+.cover-lead h2{font-size:clamp(2.5rem,4.6vw,4.25rem);line-height:.94}
+.cover-lead h2 a{text-decoration:none;background:linear-gradient(var(--blue),var(--blue)) 0 100%/0 3px no-repeat;transition:background-size .5s var(--ease-out),color .2s}
+.cover-lead h2 a:hover{background-size:100% 3px;color:var(--blue)}
+.cover-lead .lead-deck{margin-top:20px;font-family:var(--f-text);font-size:1.25rem;line-height:1.45;color:var(--ink-soft);max-width:22em;text-wrap:pretty}
+.pref{display:inline-flex;align-items:baseline;gap:8px;margin-top:16px;font:800 .8125rem/1 var(--f-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);text-decoration:none;min-height:44px;align-items:center}
+.pref .num{font-size:1rem}
+.cover-cta{margin-top:20px}
+
+.coverlines{grid-column:10/-1;grid-row:3;align-self:end;margin-bottom:40px;position:relative;z-index:2;display:grid;gap:28px}
+.cl{display:grid;align-content:start;grid-template-columns:auto 1fr;column-gap:16px;text-decoration:none;color:var(--ink);padding:8px 0}
+.cl-n{font-family:var(--f-display);font-size:2.75rem;line-height:.8;color:var(--blue);font-variant-numeric:lining-nums tabular-nums;transition:transform .35s var(--ease-out)}
+.cl-t{font-family:var(--f-sans);font-weight:900;font-size:clamp(1.25rem,1.75vw,1.625rem);line-height:1.05;letter-spacing:-.01em;text-transform:uppercase;text-wrap:balance}
+.cl-t span{background:linear-gradient(var(--ink),var(--ink)) 0 100%/0 3px no-repeat;transition:background-size .45s var(--ease-out)}
+.cl-d{grid-column:2;margin-top:8px;font-family:var(--f-text);font-size:1.0625rem;line-height:1.45;color:var(--ink-soft)}
+.cl:hover .cl-t span{background-size:100% 3px}
+.cl:hover .cl-n{transform:translateX(-6px)}
+
+/* ============ CONTENTS ============ */
+.contents{padding-top:clamp(72px,10vw,160px)}
+.contents h2{grid-column:1/8;font-size:clamp(4rem,10vw,9rem);color:var(--ink)}
+.toc{grid-column:1/8;margin-top:48px;counter-reset:none}
+.toc a{display:grid;grid-template-columns:clamp(64px,7vw,104px) minmax(0,1fr);column-gap:24px;align-items:baseline;padding:20px 16px 22px 0;text-decoration:none;color:var(--ink);border-top:2px solid var(--ink);transition:background-color .25s var(--ease-out)}
+.toc a > span{transition:transform .35s var(--ease-out)}
+.toc li:last-child a{border-bottom:2px solid var(--ink)}
+.toc-n{font-family:var(--f-display);font-size:clamp(2.5rem,4vw,3.5rem);line-height:.9;color:var(--blue);font-variant-numeric:lining-nums tabular-nums}
+.toc-t{font-family:var(--f-sans);font-weight:800;font-size:clamp(1.25rem,1.9vw,1.75rem);line-height:1.1;letter-spacing:-.01em}
+.toc-d{display:block;margin-top:6px;font-family:var(--f-text);font-weight:400;font-size:1.0625rem;line-height:1.45;color:var(--grey);letter-spacing:0}
+.toc a:hover{background:var(--paper-deep)}
+.toc a:hover > span{transform:translateX(16px)}
+.toc a:hover .toc-t{color:var(--blue)}
+.contents-fig{grid-column:9/-1;grid-row:1/3;margin-right:calc(-1 * var(--gr));align-self:stretch;min-height:560px;position:relative}
+.contents-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:40% 50%;filter:saturate(.85) contrast(1.03)}
+
+/* ============ FEATURE: THE WAY BACK ============ */
+.feature{padding-top:clamp(96px,12vw,200px)}
+.feat-fig{grid-column:1/7;grid-row:1/3;margin-left:calc(-1 * var(--gl));position:relative;min-height:640px}
+.feat-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 50%;filter:saturate(.8) contrast(1.05)}
+.feat-head{grid-column:7/-1;grid-row:1;padding-top:8px}
+.feat-head h2{font-size:clamp(4rem,10.5vw,10rem);line-height:.84;margin-left:calc(-1 * (100% / 6) - var(--col-gap));position:relative;z-index:1;letter-spacing:-.02em}
+.feat-head .deck{margin-top:32px;max-width:26em}
+.feat-intro{grid-column:7/-1;grid-row:2;align-self:start;margin-top:40px}
+.dropcap{font-family:var(--f-text);font-size:1.25rem;line-height:1.6;color:var(--ink-soft);max-width:30em;text-wrap:pretty}
+.dropcap::first-letter{initial-letter:3;-webkit-initial-letter:3;font-family:var(--f-display);color:var(--blue);margin-right:.12em}
+.feat-row2{margin-top:clamp(64px,8vw,128px);align-items:start}
+.pullout{grid-column:1/6;font-family:var(--f-display);font-size:clamp(2.25rem,3.8vw,3.75rem);line-height:1.04;color:var(--blue);letter-spacing:-.01em;text-wrap:balance;padding-top:24px;border-top:6px solid var(--blue)}
+.stages{grid-column:7/-1;display:grid;gap:40px}
+.stage{display:grid;grid-template-columns:clamp(64px,7vw,104px) minmax(0,1fr);column-gap:24px}
+.stage-n{font-family:var(--f-display);font-size:clamp(4rem,7vw,6rem);line-height:.78;color:var(--blue);font-variant-numeric:lining-nums tabular-nums}
+.stage h3{font-family:var(--f-sans);font-weight:900;font-size:clamp(1.375rem,2vw,1.75rem);line-height:1.05;letter-spacing:-.01em;text-transform:uppercase}
+.stage p{margin-top:10px}
+.feat-cta{grid-column:7/-1;margin-top:56px;display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px}
+.feat-cta p{font-family:var(--f-sans);font-weight:500;font-size:1rem;color:var(--grey);max-width:30em}
+
+/* ============ DEPARTMENT: WHAT WE COACH ============ */
+.dept{padding-top:clamp(96px,12vw,200px)}
+.dept-head{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end;padding-bottom:clamp(40px,5vw,72px)}
+.dept-head h2{grid-column:1/9;font-size:clamp(3.5rem,9vw,8.5rem)}
+.dept-head p{grid-column:9/-1;padding-bottom:12px}
+.svc{display:flex;flex-direction:column;gap:0}
+.svc figure{position:relative;background:var(--paper-deep);overflow:hidden}
+.svc img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.03);transition:transform .9s var(--ease-out)}
+.svc:hover img{transform:scale(1.025)}
+.svc h3{margin-top:24px;font-family:var(--f-sans);font-weight:900;font-size:clamp(1.5rem,2.4vw,2.25rem);line-height:1;letter-spacing:-.015em;text-transform:uppercase;text-wrap:balance}
+.svc .svc-deck{margin-top:12px;font-family:var(--f-text);font-style:italic;font-size:1.3125rem;line-height:1.4;color:var(--ink);max-width:24em;text-wrap:pretty}
+.svc .body{margin-top:12px;font-size:1.0625rem}
+.svc-link{margin-top:12px;display:inline-flex;align-items:center;gap:10px;min-height:44px;font:800 .8125rem/1 var(--f-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--blue);text-decoration:none;align-self:flex-start}
+.svc-link svg{width:16px;height:16px;transition:transform .3s var(--ease-out)}
+.svc-link:hover svg{transform:translateX(4px)}
+.svc-link:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
+.dept-l{grid-column:1/8;display:flex;flex-direction:column;gap:clamp(72px,8vw,128px)}
+.dept-r{grid-column:9/-1;display:flex;flex-direction:column;gap:clamp(72px,8vw,128px);padding-top:clamp(64px,8vw,120px)}
+.svc--a figure{aspect-ratio:3/2}
+.svc--b figure{aspect-ratio:4/5}
+.svc--c{margin-left:calc((100% + var(--col-gap)) / 7);width:calc((100% + var(--col-gap)) / 7 * 5 - var(--col-gap))}
+.svc--c figure{aspect-ratio:5/4}
+.svc--d figure{aspect-ratio:1/1}
+
+/* ============ APPROACH (full-bleed type spread) ============ */
+.approach{background:var(--blue);color:var(--on-blue);margin-top:clamp(96px,12vw,200px);padding-top:clamp(72px,9vw,140px)}
+.approach h2{grid-column:1/-1;font-size:clamp(4.25rem,12.4vw,13rem);line-height:.82;letter-spacing:-.025em;color:var(--on-blue)}
+.approach h2 span{white-space:nowrap}
+.approach h2 .a2{display:block;padding-left:calc((100% + var(--col-gap)) / 12 * 3)}
+.ap-cols{margin-top:clamp(56px,7vw,112px)}
+.ap-item{border-top:3px solid var(--on-blue);padding-top:16px}
+.ap-item:nth-child(1){grid-column:4/7}
+.ap-item:nth-child(2){grid-column:7/10}
+.ap-item:nth-child(3){grid-column:10/13}
+.ap-item h3{font-family:var(--f-sans);font-weight:900;font-size:clamp(1.25rem,1.8vw,1.625rem);line-height:1.05;text-transform:uppercase;letter-spacing:-.005em}
+.ap-item p{text-wrap:pretty;margin-top:10px;font-size:1.0625rem;line-height:1.55;color:var(--on-blue-soft)}
+.ap-close{grid-column:4/-1;margin-top:clamp(48px,6vw,88px);display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center}
+.ap-close p{font-family:var(--f-text);font-size:1.375rem;line-height:1.45;max-width:26em;color:var(--on-blue);text-wrap:pretty}
+.approach .folio{color:var(--on-blue-soft);padding-top:clamp(56px,7vw,96px)}
+.approach .folio b{color:var(--on-blue)}
+
+/* ============ COACH PROFILE ============ */
+.coach{padding-top:clamp(96px,12vw,200px)}
+.coach-fig{grid-column:1/6;grid-row:1/4;margin-left:calc(-1 * var(--gl));aspect-ratio:4/5;position:relative;align-self:start}
+.coach-fig img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:34% 50%;filter:saturate(.8) contrast(1.04)}
+.coach-head{grid-column:6/-1;padding-top:clamp(0px,3vw,48px)}
+.coach-head h2{font-size:clamp(3.25rem,7.4vw,7rem);line-height:.88}
+.coach-head .deck{margin-top:28px;max-width:24em}
+.coach-body{grid-column:6/10;margin-top:40px}
+.coach-body p + p{margin-top:16px}
+.sidebar{grid-column:10/-1;margin-top:40px;border:2px solid var(--ink);padding:24px 22px 26px;align-self:start;background:var(--card)}
+.sidebar h3{font:900 .875rem/1.3 var(--f-sans);letter-spacing:.12em;text-transform:uppercase}
+.sidebar .sb-intro{margin-top:10px;font-size:1rem;line-height:1.5;color:var(--ink-soft)}
+.sidebar ul{margin-top:18px;display:grid;gap:14px}
+.sidebar li{display:grid;gap:2px;padding-top:14px;border-top:1px solid var(--rule)}
+.sidebar li b{font:800 1.0625rem/1.25 var(--f-sans);letter-spacing:-.005em}
+.sidebar li span{font:500 .875rem/1.3 var(--f-sans);color:var(--grey);letter-spacing:.04em}
+.coach-cta{grid-column:6/-1;margin-top:48px}
+
+/* ============ REPLY CARD ============ */
+.reply{padding-top:clamp(96px,12vw,200px)}
+.reply-head{grid-column:1/6}
+.reply-head h2{font-size:clamp(3.25rem,6.8vw,6.5rem);line-height:.88}
+.reply-head .deck{margin-top:24px;max-width:20em}
+.steps{margin-top:40px;display:grid;gap:22px}
+.steps li{display:grid;grid-template-columns:56px minmax(0,1fr);column-gap:16px;align-items:baseline}
+.steps .num{font-family:var(--f-display);font-size:2.75rem;line-height:.8;color:var(--blue)}
+.steps p{font:600 1.0625rem/1.4 var(--f-sans);color:var(--ink)}
+.card-wrap{grid-column:6/-1;position:relative;padding:8px 0 24px}
+.card{position:relative;background:var(--card);padding:clamp(28px,3.4vw,48px) clamp(24px,3.4vw,48px) clamp(28px,3.4vw,44px) clamp(44px,5vw,72px);transform:rotate(-.6deg);box-shadow:0 2px 3px var(--shade-soft),0 18px 40px -12px var(--shade);
+  /* perforated tear edge on the left: punched holes */
+  -webkit-mask:radial-gradient(circle at 0 9px, transparent 5px, var(--ink) 5.5px) 0 0/14px 18px repeat-y, linear-gradient(var(--ink),var(--ink)) 14px 0/calc(100% - 14px) 100% no-repeat;
+          mask:radial-gradient(circle at 0 9px, transparent 5px, var(--ink) 5.5px) 0 0/14px 18px repeat-y, linear-gradient(var(--ink),var(--ink)) 14px 0/calc(100% - 14px) 100% no-repeat}
+.card::before{content:"";position:absolute;top:0;bottom:0;left:clamp(26px,3vw,40px);border-left:2px dashed var(--perf)}
+.card-top{display:flex;justify-content:space-between;align-items:flex-start;gap:24px;padding-bottom:22px;border-bottom:3px solid var(--blue)}
+.card-title{font-family:var(--f-display);font-size:clamp(2.25rem,3.4vw,3rem);line-height:.9;color:var(--blue)}
+.card-sub{margin-top:10px;font:700 .8125rem/1.3 var(--f-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+.indicia{flex:none;width:132px;border:2px solid var(--blue);color:var(--blue);padding:10px 10px 12px;text-align:center;display:grid;justify-items:center;gap:6px}
+.indicia svg{width:34px;height:34px}
+.indicia p{font:800 .6875rem/1.3 var(--f-sans);letter-spacing:.1em;text-transform:uppercase}
+.form{margin-top:28px;display:grid;gap:26px}
+.field{display:grid;gap:6px}
+.field label,.field legend{font:800 .8125rem/1.3 var(--f-sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink)}
+.field .opt{font-weight:500;letter-spacing:.06em;color:var(--grey);text-transform:none;font-size:.875rem}
+.field input[type=text],.field input[type=email],.field textarea{width:100%;font:400 1.1875rem/1.4 var(--f-text);color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--blue);border-radius:0;padding:10px 2px 8px;min-height:48px;transition:border-color .2s,background-color .2s}
+.field textarea{resize:vertical;min-height:96px;background-image:repeating-linear-gradient(transparent 0, transparent 31px, var(--rule) 31px, var(--rule) 32px);background-position:0 8px;line-height:32px;padding-top:4px}
+.field input:focus,.field textarea:focus{outline:none;background-color:var(--paper)}
+.field input:focus-visible,.field textarea:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.field input::placeholder,.field textarea::placeholder{color:var(--grey);opacity:1}
+fieldset.field{border:0;padding:0;margin:0;min-width:0}
+fieldset.field legend{padding:0;margin-bottom:10px}
+.choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 20px}
+.field .choice{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;cursor:pointer;font:600 1.0625rem/1.25 var(--f-sans);letter-spacing:0;text-transform:none;color:var(--ink)}
+.choice input{position:absolute;opacity:0;width:22px;height:22px;margin:0;left:0}
+.choice .box{flex:none;width:24px;height:24px;border:2px solid var(--blue);border-radius:50%;display:grid;place-items:center;background:var(--card);transition:background-color .15s,box-shadow .15s}
+.choice .box svg{width:14px;height:14px;opacity:0;color:var(--on-blue);transition:opacity .15s}
+.choice input:checked + .box{background:var(--blue);box-shadow:inset 0 0 0 4px var(--card)}
+.choice input:checked + .box svg{opacity:0}
+.choice input:focus-visible + .box{outline:2px solid var(--blue);outline-offset:3px}
+.choice:hover .box{background:var(--paper-deep)}
+.choice:hover input:checked + .box{background:var(--blue-deep)}
+.err{font:600 .9375rem/1.35 var(--f-sans);color:var(--error);min-height:0}
+.err:empty{display:none}
+.field.invalid input,.field.invalid textarea{border-bottom-color:var(--error)}
+.field.invalid .box{border-color:var(--error)}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px 24px;padding-top:6px}
+.form-foot p{font:600 .9375rem/1.4 var(--f-sans);color:var(--grey)}
+.confirm{margin-top:28px}
+.confirm[hidden],.form[hidden]{display:none}
+.confirm h3{font-family:var(--f-display);font-size:clamp(2.5rem,4vw,3.5rem);line-height:.92;color:var(--ink)}
+.confirm p{margin-top:16px;font-size:1.25rem;line-height:1.5;color:var(--ink-soft);max-width:28em}
+.confirm .stamp{display:inline-flex;align-items:center;gap:12px;margin-top:24px;padding:10px 14px;border:2px solid var(--blue);color:var(--blue);font:800 .8125rem/1.2 var(--f-sans);letter-spacing:.12em;text-transform:uppercase;transform:rotate(-2deg)}
+.confirm .stamp svg{width:26px;height:26px}
+.confirm .mock-note{margin-top:12px;font:500 .875rem/1.4 var(--f-sans);color:var(--grey)}
+.linkbtn{background:none;border:0;padding:0;min-height:44px;margin-top:20px;font:700 1rem/1 var(--f-sans);color:var(--blue);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;cursor:pointer}
+
+/* ============ GALLERY: PHOTO ESSAY ============ */
+.gallery{padding-top:clamp(96px,12vw,200px)}
+.gal-head{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end;padding-bottom:clamp(40px,5vw,72px)}
+.gal-head h2{grid-column:1/9;font-size:clamp(3.5rem,9vw,8.5rem)}
+.gal-head .deck{grid-column:9/-1;padding-bottom:12px}
+.essay{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--col-gap);row-gap:clamp(40px,4vw,64px);align-items:start}
+.essay > *{min-width:0}
+.plate-img{display:block;position:relative;overflow:hidden;background:var(--paper-deep)}
+.plate-img img{width:100%;height:100%;object-fit:cover;filter:saturate(.85) contrast(1.03)}
+.plate figcaption{margin-top:12px;font-family:var(--f-text);font-style:italic;font-size:1.0625rem;line-height:1.45;color:var(--ink-soft);max-width:30em;text-wrap:pretty}
+.cap-k{display:block;margin-bottom:4px;font:800 .75rem/1.3 var(--f-sans);font-style:normal;letter-spacing:.12em;text-transform:uppercase;color:var(--blue)}
+.plate--1{grid-column:1/6;grid-row:1/3}
+.plate--1 .plate-img{aspect-ratio:3/5}
+.plate--1 img{object-position:40% 50%}
+.plate--2{grid-column:7/-1;grid-row:1}
+.plate--2 .plate-img{aspect-ratio:3/2}
+.plate--3{grid-column:7/10;grid-row:2}
+.plate--3 .plate-img{aspect-ratio:4/5}
+.plate--3 img{object-position:48% 60%}
+.plate--4{grid-column:10/-1;grid-row:2}
+.plate--4 .plate-img{aspect-ratio:4/5}
+.plate--4 img{object-position:38% 50%}
+.plate--5{grid-column:1/8;grid-row:3;margin-left:calc(-1 * var(--gl))}
+.plate--5 .plate-img{aspect-ratio:3/2}
+.plate--5 img{object-position:62% 50%}
+.plate--5 figcaption{margin-left:var(--gl)}
+.plate--6{grid-column:9/-1;grid-row:3;margin-top:clamp(48px,8vw,140px)}
+.plate--6 .plate-img{aspect-ratio:4/5}
+.plate--6 img{object-position:40% 50%}
+.gal-more{grid-column:9/-1;grid-row:4;margin-top:-12px}
+@media (hover:hover){
+  .plate-img img{transition:transform .9s var(--ease-out)}
+  .plate-img:hover img{transform:scale(1.025)}
+}
+
+/* lightbox: a page laid over the spread */
+.lb{width:min(1240px, calc(100% - 48px));height:calc(100% - 48px);max-width:none;max-height:none;margin:auto;padding:16px clamp(16px,2.4vw,32px) clamp(16px,2.4vw,28px);border:0;background:var(--paper);color:var(--ink);overflow:hidden}
+.lb[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;gap:16px}
+.lb::backdrop{background:var(--scrim)}
+.lb-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.lb-count{color:var(--grey);font-variant-numeric:lining-nums tabular-nums}
+.lb-count b{color:var(--ink);font-weight:800}
+.lb-fig{min-height:0;display:grid;grid-template-rows:minmax(0,1fr) auto;gap:14px}
+.lb-fig img{width:100%;height:100%;min-height:0;object-fit:contain;filter:saturate(.85) contrast(1.03)}
+.lb-fig figcaption{font-family:var(--f-text);font-style:italic;font-size:1.125rem;line-height:1.45;color:var(--ink-soft);max-width:40em}
+.lb-nav{display:flex;justify-content:space-between;gap:16px}
+.lb-btn{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px;background:transparent;color:var(--ink);border:2px solid var(--ink);border-radius:2px;font:800 .8125rem/1 var(--f-sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}
+.lb-btn svg{width:16px;height:16px;flex:none}
+.lb-btn .flip{transform:scaleX(-1)}
+.lb-btn:hover{background:var(--ink);color:var(--paper)}
+html.lb-lock{overflow:hidden}
+@media (prefers-reduced-motion: no-preference){
+  .lb[open]{animation:lb-in .24s var(--ease-out)}
+  .lb[open]::backdrop{animation:lb-fade .24s var(--ease-out)}
+  @keyframes lb-in{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  @keyframes lb-fade{from{opacity:0}to{opacity:1}}
+}
+
+/* ============ FOOTER ============ */
+.foot{margin-top:clamp(80px,10vw,160px);background:var(--paper-deep);padding-top:56px;padding-bottom:max(32px, env(safe-area-inset-bottom, 0px))}
+.foot-mark{grid-column:1/6;display:flex;align-items:center;gap:16px;color:var(--ink)}
+.foot-mark svg{width:52px;height:52px;flex:none;color:var(--blue)}
+.foot-mark p{font-family:var(--f-display);font-size:2.25rem;line-height:1;text-transform:uppercase;letter-spacing:-.01em}
+.foot-info{grid-column:6/-1;display:flex;flex-wrap:wrap;justify-content:flex-end;gap:12px 32px;align-items:center;font:600 1rem/1.4 var(--f-sans)}
+.foot-info a{display:inline-flex;align-items:center;min-height:44px;color:var(--ink);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;text-decoration-color:var(--blue)}
+.foot-info a:hover{color:var(--blue)}
+.credits{grid-column:1/-1;margin-top:40px;padding-top:20px;border-top:1px solid var(--rule);font:400 .875rem/1.6 var(--f-sans);color:var(--grey)}
+.credits a{color:var(--ink-soft);text-underline-offset:3px}
+.credits a:hover{color:var(--blue)}
+
+/* ============ LOAD SEQUENCE (CSS only, ends at rest; skipped under reduced motion) ============ */
+@media (prefers-reduced-motion: no-preference){
+  .mh-line{animation:mh-set 1200ms var(--ease-out) both}
+  .mh-l2{animation:mh-set 1200ms var(--ease-out) 60ms both}
+  .mh-the{animation:fade-in 700ms var(--ease-out) 350ms both}
+  .cover-fig img{animation:img-in 1400ms var(--ease-out) both}
+  .cover-lead{animation:slide-in 900ms var(--ease-out) 300ms both}
+  .coverlines .cl{animation:slide-in 800ms var(--ease-out) both}
+  .coverlines .cl:nth-child(1){animation-delay:480ms}
+  .coverlines .cl:nth-child(2){animation-delay:600ms}
+  @keyframes mh-set{from{letter-spacing:.16em;opacity:.25}to{letter-spacing:var(--mh-track);opacity:1}}
+  @keyframes fade-in{from{opacity:0}to{opacity:1}}
+  @keyframes img-in{from{clip-path:inset(0 0 0 18%);transform:scale(1.04)}to{clip-path:inset(0);transform:none}}
+  @keyframes slide-in{from{transform:translateX(32px);opacity:.15}to{transform:none;opacity:1}}
+}
+
+@media (min-width:1081px){.cover-fig img{transform-origin:68% 0}}
+
+/* ============ TABLET ============ */
+@media (max-width:1080px){
+  .coverlines{grid-column:1/-1;grid-row:4;align-self:start;margin:48px 0 0;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:var(--col-gap)}
+  .cl{border-top:2px solid var(--ink);padding-top:16px}
+  .cover-fig::after{display:none}
+  .cover-lead{grid-column:1/6}
+  .cover-fig{grid-column:6/-1}
+  .stage{grid-template-columns:64px minmax(0,1fr)}
+}
+
+/* ============ MOBILE: single-column magazine read ============ */
+@media (max-width:760px){
+  body{font-size:1.0625rem}
+  .grid{grid-template-columns:minmax(0,1fr);column-gap:0}
+  .grid > *{grid-column:1/-1 !important;grid-row:auto !important}
+  .issue{font-size:.75rem;letter-spacing:.08em}
+  .issue-right{display:none}
+  .masthead{font-size:calc((100vw - var(--gl) - var(--gr)) / 4.7);line-height:.8;padding-top:.04em}
+  .mh-line{display:block}
+  .mh-the{display:block;font-size:.3em;transform:none;margin:0 0 .12em;letter-spacing:.14em}
+  .mh-l2{display:block}
+  .cover-fig{margin-left:calc(-1 * var(--gl));margin-top:16px;height:auto;aspect-ratio:4/5}
+  .cover-fig img{object-position:50% 0;scale:1.4}
+  .cover-fig::after{display:none}
+  .cover-lead{padding:28px 0 0}
+  .cover-lead h2{font-size:2.75rem}
+  .coverlines{margin:32px 0 0;gap:0;grid-template-columns:minmax(0,1fr)}
+  .cl{padding:16px 0;border-top:2px solid var(--ink)}
+  .cl-n{font-size:2.25rem}
+  .contents h2{font-size:4.5rem}
+  .toc{margin-top:24px}
+  .toc a{grid-template-columns:56px minmax(0,1fr);column-gap:16px;padding:18px 0 20px}
+  .toc a:hover > span{transform:translateX(8px)}
+  .contents-fig{margin:40px calc(-1 * var(--gr)) 0 calc(-1 * var(--gl));min-height:0;aspect-ratio:4/5}
+  .feat-fig{margin-right:calc(-1 * var(--gr));min-height:0;aspect-ratio:4/3}
+  .feat-head{padding-top:0;margin-top:28px;font-size:clamp(4rem,22vw,6rem)}
+  .feat-head h2{margin-left:0;font-size:inherit}
+  .feat-head .deck{margin-top:24px}
+  .feat-intro{margin-top:24px}
+  .dropcap{font-size:1.125rem}
+  .feat-row2{margin-top:48px}
+  .pullout{order:-1;margin-bottom:48px;font-size:2.25rem}
+  .stages{gap:32px}
+  .stage{grid-template-columns:56px minmax(0,1fr);column-gap:16px}
+  .stage-n{font-size:4rem}
+  .feat-cta{margin-top:40px}
+  .dept-head{display:block}
+  .dept-head p{margin-top:16px}
+  .dept-l,.dept-r{gap:56px;padding-top:0}
+  .dept-r{margin-top:56px}
+  .svc--c{margin-left:0;width:auto}
+  .svc figure{aspect-ratio:4/3 !important;margin-left:calc(-1 * var(--gl));margin-right:calc(-1 * var(--gr))}
+  .approach h2{font-size:clamp(3.5rem,19vw,5.5rem)}
+  .approach h2 .a2{padding-left:0}
+  .approach h2 span{white-space:normal}
+  .ap-item{margin-top:28px}
+  .coach-fig{margin-right:calc(-1 * var(--gr))}
+  .coach-head{padding-top:32px}
+  .coach-body,.sidebar{margin-top:28px}
+  .reply-head .deck{max-width:none}
+  .card-wrap{margin-top:40px;margin-left:-6px;margin-right:-6px}
+  .card{transform:none;padding-left:44px}
+  .card::before{left:26px}
+  .card-top{flex-direction:column;gap:18px}
+  .indicia{width:auto;grid-auto-flow:column;justify-content:start;text-align:left;gap:12px;align-items:center}
+  .choices{grid-template-columns:minmax(0,1fr)}
+  .foot-info{justify-content:flex-start;margin-top:24px}
+  .gal-head{display:block}
+  .gal-head .deck{margin-top:16px}
+  .essay{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px;row-gap:32px}
+  .essay > *{grid-column:auto;grid-row:auto;margin-top:0}
+  .plate--1,.plate--2,.plate--5,.plate--6,.gal-more{grid-column:1/-1}
+  .plate--1 .plate-img{aspect-ratio:4/5}
+  .plate--5{margin-left:0}
+  .plate--5 figcaption{margin-left:0}
+  .plate--6 .plate-img{aspect-ratio:4/3}
+  .plate figcaption{font-size:1rem}
+  .plate--3 figcaption,.plate--4 figcaption{font-size:.9375rem}
+  .lb{width:100%;height:100%;padding:max(12px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px))}
+  .lb-btn{padding:0 14px}
+  .lb-fig{grid-template-rows:auto auto;align-content:center}
+  .lb-fig img{height:auto;max-height:calc(100dvh - 280px)}
+}
+</style>
+
+<a class="skip" href="#reply">Skip to the booking card</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- TL monogram: the T's crossbar is a loaded barbell, the stem drops into the L. -->
+    <symbol id="tl-mark" viewBox="0 0 48 48">
+      <rect x="4" y="9" width="40" height="3.5" fill="currentColor"/>
+      <rect x="2" y="4.5" width="5" height="12.5" rx="1" fill="currentColor"/>
+      <rect x="41" y="4.5" width="5" height="12.5" rx="1" fill="currentColor"/>
+      <rect x="8.5" y="6.5" width="2.5" height="8.5" fill="currentColor"/>
+      <rect x="37" y="6.5" width="2.5" height="8.5" fill="currentColor"/>
+      <rect x="20" y="12" width="5" height="32" fill="currentColor"/>
+      <rect x="20" y="39" width="19" height="5" fill="currentColor"/>
+    </symbol>
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="M3 10h13M11 4.5 16.5 10 11 15.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="close" viewBox="0 0 20 20"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"/></symbol>
+    <symbol id="tick" viewBox="0 0 14 14"><path d="M2 7.5 5.5 11 12 3.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></symbol>
+  </defs>
+</svg>
+
+<main>
+<!-- ================= COVER ================= -->
+<header class="spread cover" id="cover">
+  <div class="grid">
+    <div class="issue">
+      <p class="issue-text">Chennai · Strength &amp; conditioning · ACL rehab</p>
+      <div class="issue-right">
+        <a class="ig" href="https://www.instagram.com/thetraininglab.in/">@thetraininglab.in</a>
+        <a href="#reply">Book a free assessment</a>
+      </div>
+    </div>
+
+    <h1 class="masthead">
+      <span class="sr-only">The Training Lab</span>
+      <span class="mh-line" aria-hidden="true"><span class="mh-the">The</span>Training <span class="mh-l2">Lab</span></span>
+    </h1>
+
+    <figure class="cover-fig">
+      <img src="assets/photo-f141590465.jpg" srcset="assets/photo-f141590465-960.jpg 960w, assets/photo-f141590465.jpg 1280w" sizes="(max-width:760px) 100vw, 66vw" width="1280" height="854" alt="Woman doing a barbell back squat in a gym, seen from behind" fetchpriority="high">
+    </figure>
+
+    <div class="cover-lead">
+      <h2 class="display"><a href="#the-way-back">Back to sport after ACL surgery</a></h2>
+      <p class="lead-deck">Three stages and one coach, from the first look at your knee to your sport’s own drills.</p>
+      <a class="pref" href="#the-way-back">The way back <span class="num">p.&nbsp;02</span></a>
+      <div class="cover-cta"><a class="btn" href="#reply">Book a free assessment <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+    </div>
+
+    <nav class="coverlines" aria-label="Cover lines">
+      <a class="cl" href="#approach">
+        <span class="cl-n">04</span>
+        <span class="cl-t"><span>Why every session is 1-on-1</span></span>
+        <span class="cl-d">One athlete, one coach. No group classes, no shared gym floor.</span>
+      </a>
+      <a class="cl" href="#reply">
+        <span class="cl-n">07</span>
+        <span class="cl-t"><span>Your first session is free</span></span>
+        <span class="cl-d">It is an assessment. No payment. We reply by email.</span>
+      </a>
+    </nav>
+  </div>
+</header>
+
+<!-- ================= CONTENTS ================= -->
+<section class="spread contents" id="contents" aria-labelledby="contents-h">
+  <div class="grid">
+    <h2 class="display" id="contents-h">Contents</h2>
+    <ol class="toc">
+      <li><a href="#the-way-back"><span class="toc-n">02</span><span class="toc-t">The way back<span class="toc-d">Rehab after ACL surgery, in three stages.</span></span></a></li>
+      <li><a href="#what-we-coach"><span class="toc-n">03</span><span class="toc-t">What we coach<span class="toc-d">Four kinds of coaching, all of them 1-on-1.</span></span></a></li>
+      <li><a href="#approach"><span class="toc-n">04</span><span class="toc-t">One athlete. One coach.<span class="toc-d">No group classes, no shared gym floor, a plan set for you.</span></span></a></li>
+      <li><a href="#gallery"><span class="toc-n">05</span><span class="toc-t">In the gym<span class="toc-d">A photo essay: assessment, rehab and strength work.</span></span></a></li>
+      <li><a href="#coach"><span class="toc-n">06</span><span class="toc-t">One coach, every session<span class="toc-d">The coach who assesses you is the coach who trains you.</span></span></a></li>
+      <li><a href="#reply"><span class="toc-n">07</span><span class="toc-t">Reply card<span class="toc-d">Book a free assessment. No payment.</span></span></a></li>
+    </ol>
+    <figure class="contents-fig">
+      <img src="assets/photo-f116285194-phone.jpg" width="780" height="975" loading="lazy" alt="Man setting up a barbell deadlift, hands on the bar, seen from the side">
+    </figure>
+  </div>
+  <p class="folio"><b>01</b> The Training Lab · Contents</p>
+</section>
+
+<!-- ================= FEATURE ================= -->
+<article class="spread feature" id="the-way-back" aria-labelledby="way-h">
+  <div class="grid">
+    <figure class="feat-fig">
+      <img src="assets/photo-f160466935.jpg" srcset="assets/photo-f160466935-960.jpg 960w, assets/photo-f160466935.jpg 1280w" sizes="(max-width:760px) 100vw, 50vw" width="1280" height="853" loading="lazy" alt="A clinician’s hands testing an athlete’s knee on a treatment bench">
+    </figure>
+    <div class="feat-head">
+      <h2 class="display" id="way-h">The way back</h2>
+      <p class="deck">Rehab after ACL surgery is strength work after a reconstruction, carried on until the knee is ready for your sport again.</p>
+    </div>
+    <div class="feat-intro">
+      <p class="dropcap">After a reconstruction, the knee needs a plan built around what it can do this week. Every session is 1-on-1, so the work moves at the pace of your knee. The coach who assesses you is the coach who trains you, from the first session to the last drill.</p>
+    </div>
+  </div>
+
+  <div class="grid feat-row2">
+    <p class="pullout" aria-hidden="true">Loading rises week by week, as far as the knee allows.</p>
+    <ol class="stages" aria-label="The three stages of ACL rehab">
+      <li class="stage">
+        <span class="stage-n" aria-hidden="true">1</span>
+        <div><h3>Assess the knee</h3><p class="body">How it moves, what it tolerates, and what your surgeon has cleared.</p></div>
+      </li>
+      <li class="stage">
+        <span class="stage-n" aria-hidden="true">2</span>
+        <div><h3>Rebuild leg strength</h3><p class="body">Loading rises week by week, as far as the knee allows.</p></div>
+      </li>
+      <li class="stage">
+        <span class="stage-n" aria-hidden="true">3</span>
+        <div><h3>Return to running and sport</h3><p class="body">Running, jumping and changing direction come back in order, ending with your sport’s drills.</p></div>
+      </li>
+    </ol>
+    <div class="feat-cta">
+      <a class="btn" href="#reply" data-service="acl">Book a free assessment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      <p>Stage one starts at your first session, which is free.</p>
+    </div>
+  </div>
+  <p class="folio"><b>02</b> The Training Lab · The way back</p>
+</article>
+
+<!-- ================= DEPARTMENT ================= -->
+<section class="spread dept" id="what-we-coach" aria-labelledby="dept-h">
+  <div class="grid">
+    <div class="dept-head">
+      <h2 class="display" id="dept-h">What we coach</h2>
+      <p class="deck">Four kinds of coaching. Every one of them is 1-on-1, with a plan set for you.</p>
+    </div>
+
+    <div class="dept-l">
+    <div class="svc svc--a">
+      <figure><img src="assets/photo-f42538742-960.jpg" width="960" height="688" loading="lazy" alt="Sprint starting block on a red running track"></figure>
+      <h3>Strength &amp; conditioning</h3>
+      <p class="svc-deck">Speed, power and strength, planned around your season and match days.</p>
+      <p class="body">For athletes who need the work to fit their fixtures. One coach plans it and coaches every session of it.</p>
+      <a class="svc-link" href="#reply" data-service="sc">Ask about strength &amp; conditioning <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+
+    <div class="svc svc--c">
+      <figure><img src="assets/photo-f196497377-960.jpg" width="960" height="641" loading="lazy" alt="Athlete lying on a clinic bench with electrodes on the knee during a rehab session" style="object-position:62% 50%"></figure>
+      <h3>Rehab after ACL surgery</h3>
+      <p class="svc-deck">Strength work after a reconstruction, until the knee is ready for your sport again.</p>
+      <p class="body">Three stages: assess, rebuild, return. The full feature is on page 02.</p>
+      <a class="svc-link" href="#reply" data-service="acl">Ask about ACL rehab <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+
+    </div>
+    <div class="dept-r">
+    <div class="svc svc--b">
+      <figure><img src="assets/photo-f193413095-960.jpg" width="960" height="639" loading="lazy" alt="Close-up of a gloved hand gripping a gym machine handle" style="object-position:30% 50%"></figure>
+      <h3>Injury rehab</h3>
+      <p class="svc-deck">The same 1-on-1 sessions after other sports injuries and operations.</p>
+      <p class="body">Tell us about the injury or the operation on the reply card. The first session starts with an assessment.</p>
+      <a class="svc-link" href="#reply" data-service="injury">Ask about injury rehab <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+
+    <div class="svc svc--d">
+      <figure><img src="assets/photo-f196605076-960.jpg" width="960" height="639" loading="lazy" alt="Woman on a mat pressing a dumbbell, seen from above"></figure>
+      <h3>1-on-1 personal training</h3>
+      <p class="svc-deck">For anyone who wants a coach’s full attention, athlete or not.</p>
+      <p class="body">You get a plan set for you and a coach who stays with you for the whole session.</p>
+      <a class="svc-link" href="#reply" data-service="pt">Ask about personal training <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    </div>
+  </div>
+  <p class="folio folio--right">The Training Lab · What we coach <b>03</b></p>
+</section>
+
+<!-- ================= APPROACH ================= -->
+<section class="spread approach" id="approach" aria-labelledby="ap-h">
+  <div class="grid">
+    <h2 class="display" id="ap-h"><span class="a1">One athlete.</span> <span class="a2">One coach.</span></h2>
+  </div>
+  <div class="grid ap-cols">
+    <div class="ap-item"><h3>No group classes</h3><p>Every session is booked for one&nbsp;athlete.</p></div>
+    <div class="ap-item"><h3>No shared gym floor</h3><p>Your coach watches your work, and only yours.</p></div>
+    <div class="ap-item"><h3>A plan set for you</h3><p>Written for your body, your sport and your goals.</p></div>
+    <div class="ap-close">
+      <p>The coach who assesses you is the coach who trains you. Your first session is a free assessment.</p>
+      <a class="btn btn--paper" href="#reply">Book a free assessment <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </div>
+  <p class="folio"><b>04</b> The Training Lab · How we coach</p>
+</section>
+
+<!-- ================= GALLERY: PHOTO ESSAY ================= -->
+<section class="spread gallery" id="gallery" aria-labelledby="gal-h">
+  <div class="grid">
+    <div class="gal-head">
+      <h2 class="display" id="gal-h">In the gym</h2>
+      <p class="deck">Assessment, rehab and strength work, one athlete at a time.</p>
+    </div>
+  </div>
+  <div class="essay">
+    <figure class="plate plate--1">
+      <a class="plate-img" href="assets/photo-f198930137-960.jpg" data-lb aria-haspopup="dialog"><img src="assets/photo-f198930137-960.jpg" width="960" height="1438" loading="lazy" alt="Hand writing on black chalk board in the gym. Holding small chalk"></a>
+      <figcaption><span class="cap-k">Strength &amp; conditioning</span>Sets and times chalked up on the gym board.</figcaption>
+    </figure>
+    <figure class="plate plate--2">
+      <a class="plate-img" href="assets/photo-f160466935.jpg" data-lb aria-haspopup="dialog"><img src="assets/photo-f160466935-960.jpg" width="960" height="640" loading="lazy" alt="A clinician’s hands testing an athlete’s knee on a treatment bench"></a>
+      <figcaption><span class="cap-k">Assessing the knee</span>Hands on the knee, checking how it moves on the treatment bench.</figcaption>
+    </figure>
+    <figure class="plate plate--3">
+      <a class="plate-img" href="assets/photo-f199655365-960.jpg" data-lb aria-haspopup="dialog"><img src="assets/photo-f199655365-960.jpg" width="960" height="639" loading="lazy" alt="Strength training and fitness workout in a home gym setting with dumbbells and exercise gear"></a>
+      <figcaption><span class="cap-k">1-on-1 personal training</span>A dumbbell held at the side, next to the bench.</figcaption>
+    </figure>
+    <figure class="plate plate--4">
+      <a class="plate-img" href="assets/photo-f193413095-960.jpg" data-lb aria-haspopup="dialog"><img src="assets/photo-f193413095-960.jpg" width="960" height="639" loading="lazy" alt="Fitness enthusiast prepares for strength training workout in modern gym environment closeup"></a>
+      <figcaption><span class="cap-k">Strength &amp; conditioning</span>A gloved hand on the handle of a training machine.</figcaption>
+    </figure>
+    <figure class="plate plate--5">
+      <a class="plate-img" href="assets/photo-f196497377-960.jpg" data-lb aria-haspopup="dialog"><img src="assets/photo-f196497377-960.jpg" width="960" height="641" loading="lazy" alt="Athlete undergoing knee treatment during rehabilitation session in clinic"></a>
+      <figcaption><span class="cap-k">Injury rehab</span>Electrodes on the knee during a session on the clinic bench.</figcaption>
+    </figure>
+    <figure class="plate plate--6">
+      <a class="plate-img" href="assets/photo-f196605076-960.jpg" data-lb aria-haspopup="dialog"><img src="assets/photo-f196605076-960.jpg" width="960" height="639" loading="lazy" alt="Strength training session in a gym focusing on leg workouts with dumbbells closeup"></a>
+      <figcaption><span class="cap-k">1-on-1 personal training</span>A dumbbell press, lying on the mat.</figcaption>
+    </figure>
+    <p class="gal-more"><a class="svc-link" href="https://www.instagram.com/thetraininglab.in/" rel="noopener" target="_blank">More on Instagram @thetraininglab.in <svg aria-hidden="true"><use href="#arrow"/></svg></a></p>
+  </div>
+  <p class="folio folio--right">The Training Lab · In the gym <b>05</b></p>
+</section>
+
+<!-- ================= COACH ================= -->
+<section class="spread coach" id="coach" aria-labelledby="coach-h">
+  <div class="grid">
+    <figure class="coach-fig">
+      <img src="assets/photo-f192511304.jpg" srcset="assets/photo-f192511304-960.jpg 960w, assets/photo-f192511304.jpg 1280w" sizes="(max-width:760px) 100vw, 45vw" width="1280" height="854" loading="lazy" alt="A coach writing notes on a clipboard during a training session in a busy gym">
+    </figure>
+    <div class="coach-head">
+      <h2 class="display" id="coach-h">One coach, every session</h2>
+      <p class="deck">The coach who assesses you is the coach who trains you.</p>
+    </div>
+    <div class="coach-body">
+      <p class="body">You are not passed from an assessor to a trainer to someone new for rehab. One person learns how you move, writes your plan and coaches every session of it.</p>
+      <p class="body">We write back by email to set a time.</p>
+    </div>
+    <aside class="sidebar" aria-labelledby="sb-h">
+      <h3 id="sb-h">Past work</h3>
+      <p class="sb-intro">The coach’s strength and conditioning work includes:</p>
+      <ul>
+        <li><b>Chennai Super Kings</b><span>Cricket</span></li>
+        <li><b>Indian Squash Academy</b><span>Squash</span></li>
+        <li><b>TNCA</b><span>Tamil Nadu Cricket Association</span></li>
+      </ul>
+    </aside>
+    <div class="coach-cta"><a class="btn" href="#reply">Book a free assessment <svg aria-hidden="true"><use href="#arrow"/></svg></a></div>
+  </div>
+  <p class="folio folio--right">The Training Lab · The coach <b>06</b></p>
+</section>
+
+<!-- ================= REPLY CARD ================= -->
+<section class="spread reply" id="reply" aria-labelledby="reply-h">
+  <div class="grid">
+    <div class="reply-head">
+      <h2 class="display" id="reply-h">Book a free assessment</h2>
+      <p class="deck">Fill in the card and send it. No payment. We reply by email.</p>
+      <ol class="steps" aria-label="What happens next">
+        <li><span class="num">1</span><p>Send the card.</p></li>
+        <li><span class="num">2</span><p>We write back by email to set a time.</p></li>
+        <li><span class="num">3</span><p>Your first session is the free assessment.</p></li>
+      </ol>
+    </div>
+
+    <div class="card-wrap">
+      <div class="card">
+        <div class="card-top">
+          <div>
+            <p class="card-title">Reply card</p>
+            <p class="card-sub">The Training Lab · Chennai</p>
+          </div>
+          <div class="indicia">
+            <svg aria-hidden="true"><use href="#tl-mark"/></svg>
+            <p>No payment.<br>We reply by email.</p>
+          </div>
+        </div>
+
+        <form class="form" id="reply-form" novalidate>
+          <div class="field" id="f-name">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="name-err">
+            <p class="err" id="name-err" aria-live="polite"></p>
+          </div>
+          <div class="field" id="f-email">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" inputmode="email" required aria-describedby="email-err">
+            <p class="err" id="email-err" aria-live="polite"></p>
+          </div>
+          <fieldset class="field" id="f-for" aria-describedby="for-err">
+            <legend>Coaching for</legend>
+            <div class="choices">
+              <label class="choice" for="for-sc"><input type="radio" id="for-sc" name="coaching" value="Strength & conditioning" required><span class="box" aria-hidden="true"><svg><use href="#tick"/></svg></span>Strength &amp; conditioning</label>
+              <label class="choice" for="for-acl"><input type="radio" id="for-acl" name="coaching" value="ACL rehab"><span class="box" aria-hidden="true"><svg><use href="#tick"/></svg></span>ACL rehab</label>
+              <label class="choice" for="for-injury"><input type="radio" id="for-injury" name="coaching" value="Other injury rehab"><span class="box" aria-hidden="true"><svg><use href="#tick"/></svg></span>Other injury rehab</label>
+              <label class="choice" for="for-pt"><input type="radio" id="for-pt" name="coaching" value="Personal training"><span class="box" aria-hidden="true"><svg><use href="#tick"/></svg></span>Personal training</label>
+            </div>
+            <p class="err" id="for-err" aria-live="polite"></p>
+          </fieldset>
+          <div class="field" id="f-note">
+            <label for="note">Your sport or your injury <span class="opt">(optional)</span></label>
+            <textarea id="note" name="note" rows="3"></textarea>
+          </div>
+          <div class="form-foot">
+            <button class="btn" type="submit" id="submit">Book a free assessment <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+            <p>No payment. We reply by email.</p>
+          </div>
+        </form>
+
+        <div class="confirm" id="confirm" hidden tabindex="-1" aria-live="polite">
+          <h3>Card received.</h3>
+          <p id="confirm-text">We will write back by email to set a time. Your first session is the free assessment.</p>
+          <p class="stamp"><svg aria-hidden="true"><use href="#tl-mark"/></svg>No payment needed</p>
+          <div><button class="linkbtn" type="button" id="again">Fill in another card</button></div>
+          <p class="mock-note">Mockup: no message was sent.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="folio"><b>07</b> The Training Lab · Reply card</p>
+</section>
+</main>
+
+<footer class="spread foot">
+  <div class="grid">
+    <div class="foot-mark">
+      <svg aria-hidden="true"><use href="#tl-mark"/></svg>
+      <p>The Training Lab</p>
+    </div>
+    <div class="foot-info">
+      <span>Chennai. Every session 1-on-1.</span>
+      <a href="https://www.instagram.com/thetraininglab.in/">Instagram @thetraininglab.in</a>
+      <a href="#reply">Book a free assessment</a>
+    </div>
+    <p class="credits">Photographs via Wikimedia Commons:
+      <a href="https://commons.wikimedia.org/wiki/File:Woman_doing_squat_workout_in_gym_with_barbell,_back_view.jpg">squat</a> and
+      <a href="https://commons.wikimedia.org/wiki/File:Fit_young_man_doing_deadlift_exercise_in_gym.jpg">deadlift</a> by Nenad Stojkovic, CC BY 2.0;
+      <a href="https://commons.wikimedia.org/wiki/File:Dr._Jesus_Olmo_Isokinetic_ACL_Injury.jpg">knee assessment</a> by Riccardo Pisi, CC BY-SA 4.0;
+      <a href="https://commons.wikimedia.org/wiki/File:Starting_block.JPG">starting block</a> by Santeri Viinamäki, CC BY-SA 4.0;
+      <a href="https://commons.wikimedia.org/wiki/File:Athlete_undergoing_knee_treatment_during_rehabilitation_session_in_clinic.jpg">knee rehab</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Fitness_enthusiast_prepares_for_strength_training_workout_in_modern_gym_environment_closeup.jpg">grip</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Strength_training_session_in_a_gym_focusing_on_leg_workouts_with_dumbbells_closeup.jpg">dumbbell</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:A_coach_is_focused_on_documenting_an_athlete%27s_performance_on_a_clipboard_during_a_training_session_in_a_busy_gym.jpg">clipboard</a>,
+      <a href="https://commons.wikimedia.org/wiki/File:Strength_training_and_fitness_workout_in_a_home_gym_setting_with_dumbbells_and_exercise_gear.jpg">home gym</a> and
+      <a href="https://commons.wikimedia.org/wiki/File:Hand_writing_on_black_chalk_board_in_the_gym._Holding_small_chalk.jpg">chalkboard</a> by Shixart1985, CC BY 2.0.
+    </p>
+  </div>
+</footer>
+
+<dialog class="lb" id="lb" aria-label="Photo viewer">
+  <div class="lb-bar">
+    <p class="label lb-count"><b id="lb-n">1</b> of <span id="lb-t">6</span> · In the gym</p>
+    <button class="lb-btn" type="button" id="lb-close">Close <svg aria-hidden="true"><use href="#close"/></svg></button>
+  </div>
+  <figure class="lb-fig">
+    <img id="lb-img" alt="">
+    <figcaption id="lb-cap"></figcaption>
+  </figure>
+  <div class="lb-nav">
+    <button class="lb-btn" type="button" id="lb-prev"><svg class="flip" aria-hidden="true"><use href="#arrow"/></svg>Previous</button>
+    <button class="lb-btn" type="button" id="lb-next">Next <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+  </div>
+</dialog>
+
+<script>
+// In-page links: a short eased scroll that stops the moment the reader wheels, touches or presses a key.
+// (CSS scroll-behavior:smooth kept pulling the page to the target while the reader scrolled against it.)
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var raf = 0;
+  function stop(){ if (raf){ cancelAnimationFrame(raf); raf = 0; } }
+  ['wheel','touchstart','keydown','mousedown'].forEach(function(t){ window.addEventListener(t, stop, {passive:true}); });
+  document.addEventListener('click', function(e){
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    var a = e.target.closest ? e.target.closest('a[href^="#"]') : null;
+    if (!a) return;
+    var id = a.getAttribute('href').slice(1);
+    var target = id ? document.getElementById(id) : null;
+    if (!target) return;
+    e.preventDefault();
+    stop();
+    var start = window.scrollY;
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    var end = Math.max(0, Math.min(Math.round(target.getBoundingClientRect().top + start), max));
+    var dist = end - start;
+    // finish with a real fragment navigation (history entry, :target, focus start point); the page is already there
+    function arrive(){ location.hash = id; }
+    if (reduce.matches || Math.abs(dist) < 2){ window.scrollTo(0, end); arrive(); return; }
+    var dur = Math.min(1100, 450 + Math.abs(dist) * 0.08);
+    var t0 = 0;
+    function step(now){
+      if (!t0) t0 = now;
+      var p = Math.min(1, (now - t0) / dur);
+      var k = p < .5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
+      window.scrollTo(0, start + dist * k);
+      if (p < 1) raf = requestAnimationFrame(step); else { raf = 0; arrive(); }
+    }
+    raf = requestAnimationFrame(step);
+  });
+})();
+
+// Gallery viewer: native <dialog>; without JS (or without dialog support) the thumbnails link to the image file.
+(function(){
+  var dlg = document.getElementById('lb');
+  if (!dlg || typeof dlg.showModal !== 'function') return;
+  var links = [].slice.call(document.querySelectorAll('[data-lb]'));
+  var img = document.getElementById('lb-img'), cap = document.getElementById('lb-cap'), num = document.getElementById('lb-n');
+  var idx = 0, opener = null, x0 = null, y0 = 0;
+  document.getElementById('lb-t').textContent = links.length;
+  function show(i){
+    idx = (i + links.length) % links.length;
+    var a = links[idx], thumb = a.querySelector('img'), fc = a.parentNode.querySelector('figcaption');
+    img.src = a.getAttribute('href'); img.alt = thumb.alt;
+    cap.textContent = '';
+    [].slice.call(fc.cloneNode(true).childNodes).forEach(function(n){ cap.appendChild(n); });
+    num.textContent = idx + 1;
+  }
+  links.forEach(function(a, i){
+    a.addEventListener('click', function(e){
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      opener = a; show(i);
+      // lock the page without a sideways jump: replace a classic scrollbar's width with padding
+      var root = document.documentElement, sbw = window.innerWidth - root.clientWidth;
+      root.style.paddingRight = sbw > 0 ? sbw + 'px' : '';
+      root.classList.add('lb-lock');
+      dlg.showModal();
+    });
+  });
+  dlg.addEventListener('close', function(){
+    document.documentElement.classList.remove('lb-lock');
+    document.documentElement.style.paddingRight = '';
+    if (opener) opener.focus({preventScroll:true});
+  });
+  document.getElementById('lb-close').addEventListener('click', function(){ dlg.close(); });
+  document.getElementById('lb-prev').addEventListener('click', function(){ show(idx - 1); });
+  document.getElementById('lb-next').addEventListener('click', function(){ show(idx + 1); });
+  dlg.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowRight'){ e.preventDefault(); show(idx + 1); }
+    else if (e.key === 'ArrowLeft'){ e.preventDefault(); show(idx - 1); }
+  });
+  // a click on the scrim (outside the page box) closes
+  dlg.addEventListener('click', function(e){
+    if (e.target !== dlg) return;
+    var r = dlg.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) dlg.close();
+  });
+  dlg.addEventListener('touchstart', function(e){ x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; }, {passive:true});
+  dlg.addEventListener('touchend', function(e){
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0, dy = e.changedTouches[0].clientY - y0; x0 = null;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) show(idx + (dx < 0 ? 1 : -1));
+  }, {passive:true});
+})();
+
+(function(){
+  var form = document.getElementById('reply-form');
+  var confirmBox = document.getElementById('confirm');
+  var confirmText = document.getElementById('confirm-text');
+  var nameEl = document.getElementById('name');
+  var emailEl = document.getElementById('email');
+  var ids = {sc:'for-sc', acl:'for-acl', injury:'for-injury', pt:'for-pt'};
+
+  // "Ask about ..." links preselect the matching choice on the card
+  document.querySelectorAll('[data-service]').forEach(function(a){
+    a.addEventListener('click', function(){
+      var el = document.getElementById(ids[a.getAttribute('data-service')]);
+      if (el && !form.hidden) { el.checked = true; clear('f-for','for-err'); }
+    });
+  });
+
+  function setErr(fieldId, errId, msg){
+    document.getElementById(fieldId).classList.add('invalid');
+    document.getElementById(errId).textContent = msg;
+  }
+  function clear(fieldId, errId){
+    document.getElementById(fieldId).classList.remove('invalid');
+    document.getElementById(errId).textContent = '';
+  }
+
+  form.addEventListener('input', function(e){
+    if (e.target.id === 'name') clear('f-name','name-err');
+    if (e.target.id === 'email') clear('f-email','email-err');
+    if (e.target.name === 'coaching') clear('f-for','for-err');
+  });
+  form.addEventListener('change', function(e){
+    if (e.target.name === 'coaching') clear('f-for','for-err');
+  });
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    var name = nameEl.value.trim();
+    var email = emailEl.value.trim();
+    var choice = form.querySelector('input[name="coaching"]:checked');
+    var first = null;
+    clear('f-name','name-err'); clear('f-email','email-err'); clear('f-for','for-err');
+    nameEl.removeAttribute('aria-invalid'); emailEl.removeAttribute('aria-invalid');
+
+    if (!name){ setErr('f-name','name-err','Write your name so we know who to reply to.'); nameEl.setAttribute('aria-invalid','true'); first = first || nameEl; }
+    if (!email){ setErr('f-email','email-err','Write your email. That is where we reply.'); emailEl.setAttribute('aria-invalid','true'); first = first || emailEl; }
+    else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ setErr('f-email','email-err','That email looks incomplete. Check it has an @ and a domain, like name@example.com.'); emailEl.setAttribute('aria-invalid','true'); first = first || emailEl; }
+    if (!choice){ setErr('f-for','for-err','Choose one: what should the coaching be for?'); first = first || document.getElementById('for-sc'); }
+
+    if (first){ first.focus(); return; }
+
+    confirmText.textContent = 'Thanks, ' + name + '. We will write to ' + email + ' to set a time for your ' + choice.value.toLowerCase().replace('acl','ACL') + ' assessment. Your first session is free.';
+    form.hidden = true;
+    confirmBox.hidden = false;
+    confirmBox.focus();
+  });
+
+  document.getElementById('again').addEventListener('click', function(){
+    form.reset();
+    confirmBox.hidden = true;
+    form.hidden = false;
+    nameEl.focus();
+  });
+})();
+</script>

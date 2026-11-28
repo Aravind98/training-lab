@@ -1,23 +1,44 @@
 <!doctype html>
 <html lang="en">
-<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Training Lab: Dark Bento</title>
 <meta name="robots" content="noindex">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Training Lab Dark Bento</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
 <style>
+html:root{color-scheme:dark}
+html body{font-size:16px}
 body{margin:0;background:#09090B}
 a{color:#F4F4F5;text-decoration:none}a:hover{color:#FFFFFF}
 .bn-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
 .bn-c2{grid-column:span 2}.bn-c3{grid-column:span 3}.bn-c4{grid-column:span 4}.bn-r2{grid-row:span 2}
 @media (max-width:980px){.bn-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bn-c3,.bn-c4{grid-column:span 2}}
 @media (max-width:620px){.bn-grid{grid-template-columns:minmax(0,1fr)}.bn-c2,.bn-c3,.bn-c4{grid-column:auto}.bn-r2{grid-row:auto}.bn-hide-sm{display:none !important}}
+.gl-dialog{border:0;padding:0;margin:0;width:100%;height:100%;max-width:none;max-height:none;background:transparent;overflow:hidden}
+.gl-dialog[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:24px;box-sizing:border-box}
+.gl-fig{margin:0;max-width:100%}
+.gl-fig img{display:block;max-width:100%}
+.gl-btn{display:inline-grid;place-items:center;width:44px;height:44px;padding:0;cursor:pointer;font:inherit}
+.gl-close{position:absolute;top:16px;right:16px}
+.gl-a{display:block;position:relative;overflow:hidden}
+.gl-a img{transition:transform .5s ease}
+@media (hover:hover){.gl-a:hover img{transform:scale(1.03)}}
+@media (prefers-reduced-motion:no-preference){.gl-dialog[open] .gl-fig{animation:gl-in .22s ease-out}.gl-dialog[open]::backdrop{animation:gl-fade .22s ease-out}}
+@media (prefers-reduced-motion:reduce){.gl-a img{transition:none}.gl-a:hover img{transform:none}}
+@keyframes gl-in{from{opacity:0;transform:scale(.985)}}
+@keyframes gl-fade{from{opacity:0}}
+.gl-dialog::backdrop{background:#09090B}
+.gl-a:focus-visible{outline:2px solid #FF6A2B;outline-offset:3px}
+.bn-gal{grid-auto-rows:220px;grid-auto-flow:dense}
+@media (max-width:620px){.bn-gal{grid-auto-rows:240px}}
+.fm-err{font-size:13px;font-weight:500;line-height:1.4;letter-spacing:0;text-transform:none;color:#FF8A73}
+[data-fm] [aria-invalid="true"]{border-color:#FF8A73 !important;box-shadow:0 0 0 1px #FF8A73}
+[data-fm-done]:focus{outline:none}
+[data-fm] input[type="radio"]{color-scheme:light}
 </style>
-</head>
-<body>
-<div style="font-family: Inter, system-ui, sans-serif; color: #F4F4F5; background: #09090B; min-height: 100vh; padding-bottom: 24px;">
+<div lang="en" style="font-family: Inter, system-ui, sans-serif; color: #F4F4F5; background: #09090B; min-height: 100vh; padding-bottom: 24px;">
 
   <!-- NAV -->
   <header style="position: sticky; top: 14px; z-index: 10; max-width: 1280px; margin: 14px auto 0; padding: 0 20px;">
@@ -28,6 +49,7 @@ a{color:#F4F4F5;text-decoration:none}a:hover{color:#FFFFFF}
       <nav class="bn-hide-sm" aria-label="Main" style="display: flex; gap: 6px; font-size: 14px; color: #A1A1AA;">
         <a href="#services" style="padding: 8px 14px; border-radius: 10px; color: #A1A1AA;">Training</a>
         <a href="#acl" style="padding: 8px 14px; border-radius: 10px; color: #A1A1AA;">ACL rehab</a>
+        <a href="#gallery" style="padding: 8px 14px; border-radius: 10px; color: #A1A1AA;">Gallery</a>
         <a href="#coach" style="padding: 8px 14px; border-radius: 10px; color: #A1A1AA;">Coach</a>
       </nav>
       <a href="#book" style="display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 11px; background: #FF6A2B; color: #0A0A0B; font-weight: 600; font-size: 14px;">Book free assessment</a>
@@ -153,6 +175,68 @@ a{color:#F4F4F5;text-decoration:none}a:hover{color:#FFFFFF}
       </div>
     </section>
 
+    <!-- GALLERY BENTO -->
+    <section id="gallery" style="padding-top: 96px; padding-left: max(0px, calc(env(safe-area-inset-left, 0px) - 20px)); padding-right: max(0px, calc(env(safe-area-inset-right, 0px) - 20px)); display: flex; flex-direction: column; gap: 28px;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; padding: 0 4px;">
+        <h2 style="margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: clamp(36px, 4.4vw, 60px); letter-spacing: -0.04em; line-height: 1;">Inside the sessions</h2>
+        <p style="margin: 0; max-width: 380px; color: #A1A1AA; font-size: 16px; line-height: 1.55;">Assessment, strength work and rehab, one athlete at a time.</p>
+      </div>
+      <div class="bn-grid bn-gal">
+        <a class="gl-a bn-r2" href="assets/photo-f198930137-960.jpg" data-gl data-w="960" data-h="1438" data-tag="Strength &amp; conditioning" data-cap="Numbers on the gym chalkboard" style="border-radius: 24px; background: #1A1A1F;">
+          <img src="assets/photo-f198930137-500.jpg" srcset="assets/photo-f198930137-500.jpg 500w, assets/photo-f198930137-960.jpg 960w" sizes="(max-width: 620px) 100vw, (max-width: 980px) 50vw, 640px" width="500" height="749" loading="lazy" decoding="async" alt="Hand writing on black chalk board in the gym. Holding small chalk" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block;">
+          <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,9,11,0) 30%, rgba(9,9,11,0.55) 62%, rgba(9,9,11,0.92) 100%);" aria-hidden="true"></span>
+          <span style="position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 13px; color: #FF6A2B; font-weight: 600;">Strength &amp; conditioning</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: #F4F4F5;">Numbers on the gym chalkboard</span>
+          </span>
+        </a>
+        <a class="gl-a bn-c2" href="assets/5642c0de75da11cabb4180307ddce962.jpg" data-gl data-w="960" data-h="641" data-tag="Injury rehab" data-cap="Knee treatment on the table" style="border-radius: 24px; background: #1A1A1F;">
+          <img src="assets/photo-f196497377-500.jpg" srcset="assets/photo-f196497377-500.jpg 500w, assets/5642c0de75da11cabb4180307ddce962.jpg 960w" sizes="(max-width: 620px) 100vw, (max-width: 980px) 50vw, 640px" width="500" height="334" loading="lazy" decoding="async" alt="Athlete undergoing knee treatment during rehabilitation session in clinic" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; display: block;">
+          <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,9,11,0) 30%, rgba(9,9,11,0.55) 62%, rgba(9,9,11,0.92) 100%);" aria-hidden="true"></span>
+          <span style="position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 13px; color: #FF6A2B; font-weight: 600;">Injury rehab</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: #F4F4F5;">Knee treatment on the table</span>
+          </span>
+        </a>
+        <a class="gl-a" href="assets/ecaed66ed38258743c7ee7ef714f3599.jpg" data-gl data-w="960" data-h="640" data-tag="Assessing the knee" data-cap="Hands checking the knee" style="border-radius: 24px; background: #1A1A1F;">
+          <img src="assets/photo-f160466935-500.jpg" srcset="assets/photo-f160466935-500.jpg 500w, assets/ecaed66ed38258743c7ee7ef714f3599.jpg 960w" sizes="(max-width: 620px) 100vw, (max-width: 980px) 50vw, 640px" width="500" height="333" loading="lazy" decoding="async" alt="A clinician holds an athlete's knee during an isokinetic knee test" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 55% 50%; display: block;">
+          <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,9,11,0) 30%, rgba(9,9,11,0.55) 62%, rgba(9,9,11,0.92) 100%);" aria-hidden="true"></span>
+          <span style="position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 13px; color: #FF6A2B; font-weight: 600;">Assessing the knee</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: #F4F4F5;">Hands checking the knee</span>
+          </span>
+        </a>
+        <a class="gl-a" href="assets/photo-f193413095-960.jpg" data-gl data-w="960" data-h="639" data-tag="Strength &amp; conditioning" data-cap="A gloved grip on the handle" style="border-radius: 24px; background: #1A1A1F;">
+          <img src="assets/photo-f193413095-500.jpg" srcset="assets/photo-f193413095-500.jpg 500w, assets/photo-f193413095-960.jpg 960w" sizes="(max-width: 620px) 100vw, (max-width: 980px) 50vw, 640px" width="500" height="333" loading="lazy" decoding="async" alt="Fitness enthusiast prepares for strength training workout in modern gym environment closeup" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 30% 55%; display: block;">
+          <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,9,11,0) 30%, rgba(9,9,11,0.55) 62%, rgba(9,9,11,0.92) 100%);" aria-hidden="true"></span>
+          <span style="position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 13px; color: #FF6A2B; font-weight: 600;">Strength &amp; conditioning</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: #F4F4F5;">A gloved grip on the handle</span>
+          </span>
+        </a>
+        <a class="gl-a bn-c2" href="assets/photo-f196605076-960.jpg" data-gl data-w="960" data-h="639" data-tag="Strength &amp; conditioning" data-cap="Leg work with a dumbbell" style="border-radius: 24px; background: #1A1A1F;">
+          <img src="assets/photo-f196605076-500.jpg" srcset="assets/photo-f196605076-500.jpg 500w, assets/photo-f196605076-960.jpg 960w" sizes="(max-width: 620px) 100vw, (max-width: 980px) 50vw, 640px" width="500" height="333" loading="lazy" decoding="async" alt="Strength training session in a gym focusing on leg workouts with dumbbells closeup" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 60% 40%; display: block;">
+          <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,9,11,0) 30%, rgba(9,9,11,0.55) 62%, rgba(9,9,11,0.92) 100%);" aria-hidden="true"></span>
+          <span style="position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 13px; color: #FF6A2B; font-weight: 600;">Strength &amp; conditioning</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: #F4F4F5;">Leg work with a dumbbell</span>
+          </span>
+        </a>
+        <a class="gl-a bn-c2" href="assets/e5271d5827b00baa15a091b33fa32828.jpg" data-gl data-w="960" data-h="688" data-tag="Return to running and sport" data-cap="Starting blocks on the track" style="border-radius: 24px; background: #1A1A1F;">
+          <img src="assets/photo-f42538742-500.jpg" srcset="assets/photo-f42538742-500.jpg 500w, assets/e5271d5827b00baa15a091b33fa32828.jpg 960w" sizes="(max-width: 620px) 100vw, (max-width: 980px) 50vw, 640px" width="500" height="359" loading="lazy" decoding="async" alt="Starting block" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; display: block;">
+          <span style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,9,11,0) 30%, rgba(9,9,11,0.55) 62%, rgba(9,9,11,0.92) 100%);" aria-hidden="true"></span>
+          <span style="position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; flex-direction: column; gap: 4px;">
+            <span style="font-size: 13px; color: #FF6A2B; font-weight: 600;">Return to running and sport</span>
+            <span style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; letter-spacing: -0.02em; color: #F4F4F5;">Starting blocks on the track</span>
+          </span>
+        </a>
+        <a class="bn-c2" href="https://www.instagram.com/thetraininglab.in/" target="_blank" rel="noopener" style="background: #FF6A2B; color: #0A0A0B; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px;">
+          <span style="font-size: 13px; font-weight: 600;">Instagram</span>
+          <span style="display: flex; justify-content: space-between; align-items: flex-end; gap: 16px;"><span style="display: flex; flex-direction: column; gap: 4px;"><span style="font-family: 'Space Grotesk', sans-serif; font-size: clamp(28px, 2.6vw, 40px); font-weight: 700; letter-spacing: -0.04em; line-height: 1;">More on Instagram</span><span style="font-size: 15px; font-weight: 500;">@thetraininglab.in</span></span><span style="width: 44px; height: 44px; flex: none; border-radius: 12px; background: #0A0A0B; color: #FF6A2B; display: grid; place-items: center;"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span>
+        </a>
+      </div>
+    </section>
+
     <!-- COACH + APPROACH BENTO -->
     <section id="coach" class="bn-grid" style="padding-top: 96px;">
       <div class="bn-c2 bn-r2" style="border-radius: 24px; overflow: hidden; min-height: 420px; background: #1A1A1F;">
@@ -183,10 +267,10 @@ a{color:#F4F4F5;text-decoration:none}a:hover{color:#FFFFFF}
           <span>3. Your first session is the assessment</span>
         </div>
       </div>
-      <form class="bn-c2" style="background: #141418; border: 1px solid #24242B; border-radius: 24px; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 14px;">
-        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A1A1AA;">Name<input type="text" name="name" style="height: 50px; border-radius: 12px; border: 1px solid #2E2E36; background: #0E0E11; color: #F4F4F5; padding: 0 14px; font: inherit; font-size: 15px;"></label>
-        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A1A1AA;">Email<input type="email" name="email" style="height: 50px; border-radius: 12px; border: 1px solid #2E2E36; background: #0E0E11; color: #F4F4F5; padding: 0 14px; font: inherit; font-size: 15px;"></label>
-        <fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px;">
+      <form data-fm novalidate class="bn-c2" style="background: #141418; border: 1px solid #24242B; border-radius: 24px; padding: clamp(24px, 3vw, 40px); display: flex; flex-direction: column; gap: 14px;">
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A1A1AA;">Name<input type="text" name="name" required autocomplete="name" aria-describedby="fm-err-name" style="height: 50px; border-radius: 12px; border: 1px solid #2E2E36; background: #0E0E11; color: #F4F4F5; padding: 0 14px; font: inherit; font-size: 15px;"><span id="fm-err-name" class="fm-err" hidden>Please enter your name.</span></label>
+        <label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #A1A1AA;">Email<input type="email" name="email" required autocomplete="email" aria-describedby="fm-err-email" style="height: 50px; border-radius: 12px; border: 1px solid #2E2E36; background: #0E0E11; color: #F4F4F5; padding: 0 14px; font: inherit; font-size: 15px;"><span id="fm-err-email" class="fm-err" hidden>Please enter your email.</span></label>
+        <fieldset aria-describedby="fm-err-need" style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 8px;">
           <legend style="font-size: 13px; color: #A1A1AA; margin-bottom: 8px;">Coaching for</legend>
           <div style="display: flex; flex-wrap: wrap; gap: 8px;">
             <label style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #FF6A2B; background: #1E1E24; font-size: 14px;"><input type="radio" name="need" checked style="accent-color: #FF6A2B;">Strength &amp; conditioning</label>
@@ -194,8 +278,9 @@ a{color:#F4F4F5;text-decoration:none}a:hover{color:#FFFFFF}
             <label style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #2E2E36; font-size: 14px;"><input type="radio" name="need" style="accent-color: #FF6A2B;">Injury rehab</label>
             <label style="display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; border-radius: 12px; border: 1px solid #2E2E36; font-size: 14px;"><input type="radio" name="need" style="accent-color: #FF6A2B;">Personal training</label>
           </div>
+          <span id="fm-err-need" class="fm-err" hidden>Please choose what you want coaching for.</span>
         </fieldset>
-        <button type="button" style="margin-top: 6px; height: 54px; border: 0; border-radius: 14px; background: #F4F4F5; color: #0A0A0B; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer;">Book my free assessment</button>
+        <button type="submit" style="margin-top: 6px; height: 54px; border: 0; border-radius: 14px; background: #F4F4F5; color: #0A0A0B; font: inherit; font-weight: 600; font-size: 16px; cursor: pointer;">Book my free assessment</button>
       </form>
     </section>
 
@@ -203,8 +288,111 @@ a{color:#F4F4F5;text-decoration:none}a:hover{color:#FFFFFF}
     <footer style="margin-top: 14px; background: #141418; border: 1px solid #24242B; border-radius: 24px; padding: 24px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px; font-size: 14px; color: #A1A1AA;">
       <span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; color: #F4F4F5;">training lab <span style="color: #71717A; font-weight: 500;">· Chennai</span></span>
       <div style="display: flex; gap: 22px;"><a href="#services" style="color: #A1A1AA;">Training</a><a href="#acl" style="color: #A1A1AA;">ACL rehab</a><a href="https://www.instagram.com/thetraininglab.in/" style="color: #A1A1AA;">@thetraininglab.in</a></div>
+      <p style="margin: 0; flex-basis: 100%; font-size: 12px; line-height: 1.6; color: #71717A;">Gallery photos via Wikimedia Commons: <a href="https://commons.wikimedia.org/wiki/File:Hand_writing_on_black_chalk_board_in_the_gym._Holding_small_chalk.jpg" target="_blank" rel="noopener" style="color: #A1A1AA;">Shixart1985</a> (CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Dr._Jesus_Olmo_Isokinetic_ACL_Injury.jpg" target="_blank" rel="noopener" style="color: #A1A1AA;">Riccardo Pisi</a> (CC BY-SA 4.0) · <a href="https://commons.wikimedia.org/wiki/File:Fitness_enthusiast_prepares_for_strength_training_workout_in_modern_gym_environment_closeup.jpg" target="_blank" rel="noopener" style="color: #A1A1AA;">Shixart1985</a> (CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Strength_training_session_in_a_gym_focusing_on_leg_workouts_with_dumbbells_closeup.jpg" target="_blank" rel="noopener" style="color: #A1A1AA;">Shixart1985</a> (CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Athlete_undergoing_knee_treatment_during_rehabilitation_session_in_clinic.jpg" target="_blank" rel="noopener" style="color: #A1A1AA;">Shixart1985</a> (CC BY 2.0) · <a href="https://commons.wikimedia.org/wiki/File:Starting_block.JPG" target="_blank" rel="noopener" style="color: #A1A1AA;">Santeri Viinamäki</a> (CC BY-SA 4.0)</p>
     </footer>
+
+  <!-- GALLERY VIEWER -->
+  <dialog id="gl-dialog" class="gl-dialog" aria-label="Gallery photo viewer">
+    <button type="button" class="gl-btn gl-close" data-gl-close aria-label="Close viewer" style="border: 1px solid #2E2E36; border-radius: 12px; background: #1E1E24; color: #F4F4F5;"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3.5 3.5l9 9M12.5 3.5l-9 9"/></svg></button>
+    <figure class="gl-fig" style="background: #141418; border: 1px solid #24242B; border-radius: 24px; padding: 8px 8px 16px; display: flex; flex-direction: column; gap: 14px;">
+      <img data-gl-img alt="" style="border-radius: 18px; background: #1A1A1F;">
+      <figcaption style="padding: 0 10px; display: flex; flex-direction: column; gap: 4px;"><span data-gl-tag style="font-size: 13px; color: #FF6A2B; font-weight: 600;"></span><span data-gl-cap style="font-family: 'Space Grotesk', sans-serif; font-size: 19px; font-weight: 600; color: #F4F4F5;"></span></figcaption>
+    </figure>
+    <div class="gl-ctrl" style="display: flex; align-items: center; gap: 16px;">
+      <button type="button" class="gl-btn" data-gl-prev aria-label="Previous photo" style="border: 1px solid #2E2E36; border-radius: 12px; background: #1E1E24; color: #F4F4F5;"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4"/></svg></button>
+      <span data-gl-num aria-live="polite" style="font-size: 14px; color: #A1A1AA; min-width: 56px; text-align: center;"></span>
+      <button type="button" class="gl-btn" data-gl-next aria-label="Next photo" style="border: 1px solid #2E2E36; border-radius: 12px; background: #1E1E24; color: #F4F4F5;"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></button>
+    </div>
+  </dialog>
   </main>
 </div>
-</body>
-</html>
+<script>document.querySelectorAll('form').forEach(function(f){f.addEventListener('submit',function(e){e.preventDefault()})})</script>
+<script>
+(function () {
+  var d = document.getElementById('gl-dialog');
+  if (!d || typeof d.showModal !== 'function') return;
+  var thumbs = [].slice.call(document.querySelectorAll('[data-gl]'));
+  var img = d.querySelector('[data-gl-img]'), tag = d.querySelector('[data-gl-tag]'),
+      cap = d.querySelector('[data-gl-cap]'), num = d.querySelector('[data-gl-num]');
+  var i = 0, opener = null, x0 = null;
+  function fit() {
+    var t = thumbs[i], w = +t.dataset.w, h = +t.dataset.h;
+    var cs = getComputedStyle(img.parentNode);
+    var px = parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + parseFloat(cs.borderLeftWidth) + parseFloat(cs.borderRightWidth);
+    var py = parseFloat(cs.paddingTop) + parseFloat(cs.paddingBottom) + parseFloat(cs.borderTopWidth) + parseFloat(cs.borderBottomWidth);
+    var mw = Math.min(960, window.innerWidth - 48 - px), mh = window.innerHeight - (window.innerWidth < 640 ? 190 : 210) - py;
+    var s = Math.min(mw / w, mh / h, 1);
+    img.style.width = Math.round(w * s) + 'px'; img.style.height = Math.round(h * s) + 'px';
+  }
+  function show(n) {
+    i = (n + thumbs.length) % thumbs.length;
+    var t = thumbs[i];
+    img.src = t.getAttribute('href'); img.alt = t.querySelector('img').alt;
+    tag.textContent = t.dataset.tag; cap.textContent = t.dataset.cap;
+    num.textContent = (i + 1) + ' / ' + thumbs.length;
+    fit();
+  }
+  thumbs.forEach(function (t, n) {
+    t.addEventListener('click', function (e) {
+      e.preventDefault(); opener = t; show(n);
+      var sw = window.innerWidth - document.documentElement.clientWidth;
+      document.documentElement.style.overflow = 'hidden';
+      if (sw > 0) document.body.style.paddingRight = sw + 'px';
+      d.showModal(); d.querySelector('[data-gl-close]').focus();
+    });
+  });
+  d.addEventListener('close', function () {
+    document.documentElement.style.overflow = ''; document.body.style.paddingRight = '';
+    if (opener) opener.focus({ preventScroll: true });
+  });
+  d.querySelector('[data-gl-close]').addEventListener('click', function () { d.close(); });
+  d.querySelector('[data-gl-prev]').addEventListener('click', function () { show(i - 1); });
+  d.querySelector('[data-gl-next]').addEventListener('click', function () { show(i + 1); });
+  d.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') { e.preventDefault(); show(i - 1); }
+    else if (e.key === 'ArrowRight') { e.preventDefault(); show(i + 1); }
+  });
+  d.addEventListener('click', function (e) { if (e.target === d) d.close(); });
+  d.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  d.addEventListener('touchend', function (e) {
+    if (x0 === null) return;
+    var dx = e.changedTouches[0].clientX - x0; x0 = null;
+    if (Math.abs(dx) > 40) show(i + (dx < 0 ? 1 : -1));
+  });
+  window.addEventListener('resize', function () { if (d.open) fit(); });
+})();
+</script>
+<script>
+(function () {
+  var f = document.querySelector('[data-fm]');
+  if (!f) return;
+  var C = {wrap: 'display: flex; flex-direction: column; justify-content: center; gap: 14px; flex: 1;', icon: '<span style="width: 44px; height: 44px; border-radius: 12px; background: #FF6A2B; display: grid; place-items: center;" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="#0A0A0B" stroke-width="2"><path d="M3 8.5l3.2 3L13 4.5"/></svg></span>', h: "margin: 0; font-family: 'Space Grotesk', sans-serif; font-weight: 600; font-size: 32px; letter-spacing: -0.035em; line-height: 1.05; color: #F4F4F5;", b: 'margin: 0; font-size: 16px; line-height: 1.55; color: #A1A1AA;', q: 'margin: 0; font-size: 13px; color: #71717A;', needMsg: 'Please choose what you want coaching for.'};
+  var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  function field(k) { return k === 'need' ? (f.querySelector('select[name="need"]') || f.querySelector('fieldset')) : f.querySelector('[name="' + k + '"]'); }
+  function set(k, msg) {
+    var el = field(k), e = document.getElementById('fm-err-' + k);
+    if (msg) { e.textContent = msg; e.hidden = false; el.setAttribute('aria-invalid', 'true'); }
+    else { e.hidden = true; el.removeAttribute('aria-invalid'); }
+    return !msg;
+  }
+  ['name', 'email'].forEach(function (k) { field(k).addEventListener('input', function () { if (field(k).getAttribute('aria-invalid')) set(k, ''); }); });
+  f.addEventListener('change', function () { if (field('need').getAttribute('aria-invalid')) set('need', ''); });
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var name = f.elements.name.value.trim(), email = f.elements.email.value.trim();
+    var sel = f.querySelector('select[name="need"]'), need = sel ? sel.value : (f.querySelector('input[name="need"]:checked') ? 'ok' : '');
+    var ok = [set('name', name ? '' : 'Please enter your name.'),
+              set('email', !email ? 'Please enter your email.' : (re.test(email) ? '' : 'Please enter a valid email address.')),
+              set('need', need ? '' : C.needMsg)];
+    if (ok.indexOf(false) !== -1) { var bad = f.querySelector('[aria-invalid="true"]'); (bad.tagName === 'FIELDSET' ? bad.querySelector('input') : bad).focus(); return; }
+    f.style.minHeight = f.offsetHeight + 'px'; f.style.boxSizing = 'border-box';
+    var d = document.createElement('div');
+    d.setAttribute('role', 'status'); d.setAttribute('tabindex', '-1'); d.setAttribute('data-fm-done', ''); d.style.cssText = C.wrap;
+    d.innerHTML = C.icon + '<p style="' + C.h + '"></p><p style="' + C.b + '"></p><p style="' + C.q + '">Mockup: no message was sent.</p>';
+    var ps = d.querySelectorAll('p');
+    ps[0].textContent = 'Thanks, ' + name.split(/\s+/)[0] + '.';
+    ps[1].textContent = 'We will write to ' + email + ' to set a time for your free assessment.';
+    f.replaceChildren(d); d.focus({ preventScroll: true });
+  });
+})();
+</script>

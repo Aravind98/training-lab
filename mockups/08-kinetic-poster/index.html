@@ -1,0 +1,1278 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px/1.4 system-ui,-apple-system,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Training Lab Kinetic</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Schibsted+Grotesk:wght@400..900&display=swap">
+<style>
+/* metric-matched fallbacks: if the web fonts land late, lines keep their breaks and the page does not jump */
+@font-face { font-family: "Schibsted Fallback"; src: local("Arial"), local("ArialMT"); font-weight: 100 550; size-adjust: 104.8%; }
+@font-face { font-family: "Schibsted Fallback"; src: local("Arial Bold"), local("Arial-BoldMT"); font-weight: 551 900; size-adjust: 99.6%; }
+@font-face { font-family: "Anton Fallback"; src: local("Impact"); size-adjust: 94.5%; }
+:root {
+  color-scheme: light;
+  --paper: #F2F3F0;
+  --paper-2: #E2E4E0;
+  --ink: #0A0A0B;
+  --ink-2: #393A3D;
+  --ink-3: #5F6165;
+  --red: #FF2A1F;
+  --red-track: #B5180F;
+  --on-red: #0A0A0B;
+  --on-ink: #F2F3F0;
+  --on-ink-2: #A8AAA6;
+  --rule-ink: #3A3B3E;
+  --err-on-ink: #FF8076;
+  --display: "Anton", "Anton Fallback", "Arial Narrow", sans-serif;
+  --sans: "Schibsted Grotesk", "Schibsted Fallback", "Helvetica Neue", Arial, sans-serif;
+  --gut-l: max(16px, 4vw, env(safe-area-inset-left, 0px));
+  --gut-r: max(16px, 4vw, env(safe-area-inset-right, 0px));
+  --hdr: 64px;
+  --avail: calc(100vw - var(--gut-l) - var(--gut-r));
+  --ease-out: cubic-bezier(.16, 1, .3, 1);
+  --hero-img: url("assets/photo-f116285194-1920.jpg");
+}
+@media (max-width: 699px) {
+  :root { --hdr: 58px; --hero-img: url("assets/photo-f116285194-phone.jpg"); }
+}
+
+html { scrollbar-color: var(--ink) var(--paper-2); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+main { overflow-x: clip; }
+::selection { background: var(--red); color: var(--on-red); }
+img { display: block; max-width: 100%; }
+a { color: inherit; text-underline-offset: .22em; text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.on-ink :focus-visible { outline-color: var(--on-ink); }
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+p, li { text-wrap: pretty; }
+h2, h3 { text-wrap: balance; }
+ul, ol { padding: 0; list-style: none; }
+[hidden] { display: none !important; }
+.sr { position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: fixed; left: 12px; top: 12px; z-index: 100; padding: 12px 16px; background: var(--ink); color: var(--on-ink); font-weight: 700; transform: translateY(-200%); }
+.skip:focus { transform: none; }
+.nw { white-space: nowrap; }
+.display { font-family: var(--display); font-weight: 400; text-transform: uppercase; }
+
+/* ---------- buttons ---------- */
+.btn {
+  position: relative; display: inline-flex; min-height: 56px;
+  text-decoration: none; border: 0; padding: 0; background: none; cursor: pointer;
+  font: 800 15px/1 var(--sans); letter-spacing: .05em; text-transform: uppercase;
+  color: var(--on-red); -webkit-tap-highlight-color: transparent;
+}
+.btn-face {
+  display: inline-flex; align-items: center; justify-content: center; gap: .75em;
+  width: 100%; min-height: inherit; padding: 0 26px;
+  background: var(--red); color: var(--on-red);
+  transition: background-color .18s ease, color .18s ease;
+}
+.btn-label { display: inline-flex; align-items: center; gap: .75em; white-space: nowrap; }
+.btn svg { width: 1.15em; height: 1.15em; flex: none; }
+.btn:hover .btn-face { background: var(--ink); color: var(--on-ink); }
+.on-ink .btn:hover .btn-face { background: var(--on-ink); color: var(--ink); }
+.btn-sm { min-height: 44px; font-size: 13px; }
+.btn-sm .btn-face { padding: 0 16px; }
+.btn-xl { min-height: 76px; font-size: 18px; }
+.link-arrow {
+  display: inline-flex; align-items: center; gap: .5em; min-height: 44px;
+  font-weight: 700; font-size: 15px; letter-spacing: .05em; text-transform: uppercase;
+  text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px;
+}
+.link-arrow:hover { text-decoration-color: var(--ink); }
+
+/* ---------- header ---------- */
+.hdr {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 50;
+  background: var(--paper); border-bottom: 2px solid var(--ink);
+}
+.hdr-in {
+  display: flex; align-items: center; gap: 20px; height: var(--hdr);
+  padding-left: var(--gut-l); padding-right: var(--gut-r);
+}
+.mark {
+  display: inline-flex; align-items: center; min-height: 44px;
+  font-family: var(--display); font-size: 24px; line-height: 1; text-transform: uppercase;
+  letter-spacing: .01em; text-decoration: none; white-space: nowrap;
+}
+.hdr nav { margin-left: auto; display: flex; gap: 2px; }
+.hdr nav a {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px;
+  font-weight: 650; font-size: 14px; letter-spacing: .02em; text-decoration: none; white-space: nowrap;
+}
+.hdr nav a:hover { text-decoration: underline; text-decoration-color: var(--red); text-decoration-thickness: 3px; }
+/* five links: tighten between 900 and 1099 so they stay on one line */
+@media (min-width: 900px) and (max-width: 1099px) {
+  .hdr-in { gap: 12px; }
+  .mark { font-size: 20px; }
+  .hdr nav a { padding: 0 7px; font-size: 13px; }
+}
+@media (max-width: 899px) {
+  .hdr nav { display: none; }
+  .hdr .btn { margin-left: auto; }
+  .mark { font-size: 20px; }
+}
+@media (max-width: 480px) {
+  .hdr-in { gap: 12px; }
+  .mark { font-size: 18px; }
+  .hdr .btn-sm { font-size: 12px; letter-spacing: .03em; }
+  .hdr .btn-sm .btn-face { padding: 0 12px; }
+  .btn-xl { font-size: 16px; }
+  .btn-xl .btn-face { padding: 0 18px; }
+}
+@media (max-width: 360px) { .mark { font-size: 16px; } .hdr .btn-sm { font-size: 11px; } }
+
+/* ---------- hero ---------- */
+.hero {
+  position: relative; overflow: hidden;
+  min-height: calc(100svh - var(--hdr) - 54px);
+  display: flex; flex-direction: column;
+  padding: clamp(14px, 2.6vh, 36px) var(--gut-r) 18px var(--gut-l);
+  box-sizing: border-box;
+}
+.hero-title {
+  position: relative;
+  display: flex; flex-direction: column; align-items: flex-start;
+  font-family: var(--display); font-weight: 400; text-transform: uppercase;
+  font-size: var(--fs, min(calc(var(--avail) / 5.05), 264px));
+  line-height: .89; letter-spacing: -.004em;
+  padding-top: .06em;
+  font-kerning: none;
+  color: var(--ink);
+}
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+  .hero-title {
+    color: transparent;
+    background: var(--hero-img) 50% 62% / cover no-repeat;
+    -webkit-background-clip: text; background-clip: text;
+    filter: grayscale(1) contrast(1.45) brightness(.56);
+  }
+  .hero-title.is-split { background: none; }
+  .hero-title.is-split .ch {
+    background-image: var(--hero-img); background-repeat: no-repeat;
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+    padding-top: .08em; margin-top: -.08em;
+  }
+}
+.hl { display: inline-block; white-space: nowrap; }
+/* the lines drift on scroll: give each its own layer so the drift composites instead of repainting every clipped letter */
+@media (prefers-reduced-motion: no-preference) { .hero-title.is-split .hl { will-change: transform; } }
+.hero-side { display: flex; flex-direction: column; gap: 22px; margin-top: 26px; max-width: 34rem; }
+.hero-lede { font-size: clamp(18px, 1.35vw, 20px); line-height: 1.45; font-weight: 500; color: var(--ink-2); max-width: 36ch; }
+.hero-lede strong { color: var(--ink); font-weight: 750; }
+.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.hero-foot {
+  margin-top: auto; padding-top: 12px; border-top: 2px solid var(--ink);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 24px;
+  font-size: 12px; font-weight: 750; letter-spacing: .12em; text-transform: uppercase;
+}
+.hero-foot a { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; margin: -10px 0; }
+.hero-foot a:hover { text-decoration: underline; }
+.hero-spacer { flex: 1 1 auto; min-height: 28px; }
+@media (min-width: 1200px) {
+  .hero-side {
+    position: absolute; top: clamp(14px, 2.6vh, 36px); right: var(--gut-r);
+    width: min(36vw, 500px); margin: 0;
+    height: calc(var(--fs, 236px) * .95); justify-content: flex-end;
+  }
+}
+@media (max-width: 699px) {
+  .hl-3 .hw { display: block; }
+  .hero-title { font-size: var(--fs, calc(var(--avail) / 3.64)); }
+  .hero-title { filter: grayscale(1) contrast(1.7) brightness(.46); }
+  .hero-side { margin-top: 22px; gap: 18px; }
+  .hero-cta .btn { width: 100%; }
+}
+.js:not(.ready) .hero-title, .js:not(.ready) .hero-side { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .js:not(.ready) .hero-title, .js:not(.ready) .hero-side { visibility: visible; }
+}
+
+/* ---------- marquee band ---------- */
+.band { position: relative; overflow: hidden; background: var(--ink); }
+.band-row { overflow: hidden; }
+.band-red { background: var(--red); color: var(--on-red); }
+.band-ink { background: var(--ink); color: var(--on-ink); }
+.band-track { display: flex; flex-wrap: wrap; padding: 6px var(--gut-r) 6px var(--gut-l); }
+.band-list {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0 .35em;
+  font-family: var(--display); text-transform: uppercase; line-height: 1.12;
+  font-size: clamp(30px, 5vw, 76px); white-space: nowrap; padding-right: .35em;
+}
+.band-ink .band-list { font-size: clamp(22px, 2.6vw, 38px); line-height: 1.5; }
+.band-list[aria-hidden="true"] { display: none; }
+.band-list svg { width: .42em; height: .62em; fill: currentColor; flex: none; }
+.band-ink svg { fill: var(--red); }
+/* loop layout is set by CSS from the first paint (JS + motion), so the band never changes height when GSAP starts */
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.nogs) .band-track { flex-wrap: nowrap; width: max-content; padding: 6px 0; will-change: transform; }
+  .js:not(.nogs) .band-list { flex-wrap: nowrap; }
+  .js:not(.nogs) .band-list[aria-hidden="true"] { display: flex; }
+}
+
+/* ---------- services ---------- */
+.svc { position: relative; overflow: hidden; background: var(--paper); }
+.svc-track { display: block; }
+.panel {
+  position: relative; overflow: hidden; box-sizing: border-box;
+  padding: 56px var(--gut-r) 60px var(--gut-l);
+  border-top: 2px solid var(--ink);
+  isolation: isolate;
+}
+.svc-intro { background: var(--paper); }
+.svc-h { display: flex; flex-direction: column; align-items: flex-start; font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: var(--fs, min(calc(var(--avail) / 3.48), 220px)); line-height: .86; }
+.svc-h span { display: inline-block; white-space: nowrap; }
+.svc-intro p { margin-top: 22px; font-size: 20px; font-weight: 600; max-width: 24ch; }
+.svc-hint { display: none; }
+.p-paper { background: var(--paper); color: var(--ink); }
+.p-ink { background: var(--ink); color: var(--on-ink); }
+.p-red { background: var(--red); color: var(--on-red); }
+.p-photo {
+  position: relative; overflow: hidden;
+  margin: 0 calc(-1 * var(--gut-r)) 0 calc(-1 * var(--gut-l));
+  aspect-ratio: 4 / 3; background: inherit; isolation: isolate;
+}
+.p-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.12); }
+.p-ink .p-photo img { filter: grayscale(1) contrast(1.15) brightness(.8); }
+.p-red .p-photo img { mix-blend-mode: multiply; filter: grayscale(1) contrast(1.3) brightness(1.05); }
+.p-word {
+  position: relative; z-index: 2;
+  font-family: var(--display); text-transform: uppercase; line-height: .8;
+  font-size: var(--fs, min(calc(var(--avail) / var(--em, 3.7)), 300px));
+  margin-top: -.36em;
+}
+.p-word span { display: inline-block; white-space: nowrap; }
+.p-paper .p-word, .p-ink .p-word { color: var(--paper); mix-blend-mode: difference; }
+.p-copy { position: relative; z-index: 2; margin-top: 22px; }
+.p-copy h3 { font-size: clamp(24px, 2.5vw, 40px); line-height: 1.1; font-weight: 800; letter-spacing: -.01em; }
+.p-copy p { margin-top: 12px; font-size: clamp(18px, 1.55vw, 23px); line-height: 1.45; max-width: 32ch; font-weight: 500; }
+.p-paper .p-copy p { color: var(--ink-2); }
+.p-ink .p-copy p { color: var(--on-ink-2); }
+@media (min-width: 900px) {
+  .panel { min-height: 100svh; padding-top: calc(var(--hdr) + 40px); }
+  .svc-intro { display: flex; flex-direction: column; justify-content: center; }
+  .p-photo { position: absolute; inset: 0 0 0 auto; width: 52%; margin: 0; aspect-ratio: auto; z-index: 0; }
+  .p-photo img { position: absolute; inset: 0 -6%; width: 112%; max-width: none; }
+  .p-copy { margin-top: 0; max-width: 40%; }
+  .p-word { position: absolute; left: var(--gut-l); right: var(--gut-r); bottom: 6vh; margin: 0; font-size: var(--fs, min(calc(var(--avail) / var(--em, 3.7)), 50svh)); }
+  .svc-hint svg { width: 46px; height: 16px; }
+}
+/* horizontal scroller (JS + motion, desktop): a CSS sticky stage inside a tall section.
+   No ScrollTrigger pin, so nothing toggles to position:fixed mid-scroll. The run is 0.6 x the
+   horizontal travel (track 456vw - 100vw viewport = 356vw; x 0.6 = 213.6vw). */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .js:not(.nogs) .svc { height: calc(100svh + 213.6vw); overflow: hidden; overflow: clip; }
+  .js:not(.nogs) .svc-track { position: sticky; top: 0; display: flex; width: max-content; height: 100svh; will-change: transform; }
+  .js:not(.nogs) .svc .panel { flex: none; width: 100vw; height: 100svh; min-height: 0; border-top: 0; border-left: 2px solid var(--ink); }
+  .js:not(.nogs) .svc .svc-intro { width: 56vw; border-left: 0; }
+  .js:not(.nogs) .svc .p-word span, .js:not(.nogs) .svc .p-photo img { will-change: transform; }
+  .js:not(.nogs) .svc .svc-hint {
+    display: inline-flex; align-items: center; gap: 12px; margin-top: 36px;
+    font-size: 13px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase;
+  }
+}
+
+/* ---------- ACL ---------- */
+.acl { position: relative; overflow: hidden; background: var(--red); color: var(--on-red); }
+.acl-pin {
+  box-sizing: border-box; min-height: 100svh;
+  padding: clamp(56px, 9vh, 110px) var(--gut-r) clamp(48px, 7vh, 80px) var(--gut-l);
+  display: flex; flex-direction: column; gap: clamp(28px, 4vh, 48px);
+}
+.acl-head { display: grid; gap: 14px 48px; align-items: end; }
+.acl-head h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(48px, 6.4vw, 108px); line-height: .88; }
+.acl-head p { font-size: clamp(18px, 1.4vw, 21px); font-weight: 600; max-width: 40ch; line-height: 1.4; }
+.acl-num { display: none; }
+.acl-stages { display: grid; gap: 0; border-top: 2px solid var(--on-red); }
+.stage { padding: 22px 0 26px; border-bottom: 2px solid var(--on-red); display: grid; gap: 8px; }
+.stage-n { font-family: var(--display); font-size: clamp(64px, 8vw, 120px); line-height: .82; font-variant-numeric: tabular-nums; }
+.stage h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 3.4vw, 56px); line-height: .95; }
+.stage p { font-size: clamp(18px, 1.4vw, 21px); line-height: 1.45; font-weight: 500; max-width: 34ch; }
+.acl-bar { display: none; }
+@media (min-width: 900px) {
+  .acl-head { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+  .acl-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); border-bottom: 2px solid var(--on-red); }
+  .stage { border-bottom: 0; padding-right: 28px; }
+  .stage + .stage { border-left: 2px solid var(--on-red); padding-left: 28px; }
+}
+/* sequence mode (JS + motion only): a CSS sticky pane inside a 280svh section (1.8 screens of travel), set from the first paint */
+@media (prefers-reduced-motion: no-preference) {
+  .js:not(.nogs) .acl { height: 280svh; overflow: hidden; overflow: clip; }
+  .js:not(.nogs) .acl .acl-pin { position: sticky; top: 0; height: 100svh; min-height: 0; }
+  .js:not(.nogs) .acl .stage + .stage { visibility: hidden; }
+  .js:not(.nogs) .acl .seg-track i { transform: scaleX(0); }
+  .js:not(.nogs) .acl .acl-body { flex: 1 1 auto; min-height: 0; display: grid; align-items: center; gap: 0 clamp(24px, 4vw, 64px); }
+  .js:not(.nogs) .acl .acl-num {
+    display: flex; align-items: flex-start;
+    font-family: var(--display); line-height: 1; font-variant-numeric: tabular-nums;
+    font-size: clamp(150px, min(46svh, 32vw), 480px);
+  }
+  .n-zero { color: transparent; -webkit-text-stroke: max(2px, .01em) var(--on-red); }
+  .n-win { display: block; height: 1em; overflow: hidden; }
+  .n-col { display: flex; flex-direction: column; }
+  .n-col span { display: block; height: 1em; }
+  .js:not(.nogs) .acl .acl-stages { display: grid; border: 0; grid-template-columns: none; }
+  .js:not(.nogs) .acl .stage { grid-area: 1 / 1; border: 0; padding: 0; }
+  .js:not(.nogs) .acl .stage-n { display: none; }
+  .js:not(.nogs) .acl .stage h3 { font-size: clamp(40px, 4.6vw, 80px); }
+  .js:not(.nogs) .acl .stage p { font-size: clamp(19px, 1.6vw, 24px); margin-top: 8px; }
+  .js:not(.nogs) .acl .acl-bar { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+}
+.seg { display: grid; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.seg b { font-weight: 800; opacity: .72; transition: opacity .2s ease; }
+.seg.is-on b { opacity: 1; }
+.seg-track { display: block; height: 10px; background: var(--red-track); overflow: hidden; }
+.seg-track i { display: block; height: 100%; background: var(--on-red); transform-origin: 0 50%; }
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .js:not(.nogs) .acl .acl-body { grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .js:not(.nogs) .acl .acl-head p { display: none; }
+  .js:not(.nogs) .acl .acl-body { align-content: center; gap: 18px; }
+  .js:not(.nogs) .acl .acl-num { font-size: min(30svh, 58vw); }
+  .js:not(.nogs) .acl .stage h3 { font-size: clamp(34px, 9.5vw, 48px); }
+}
+
+/* ---------- gallery ---------- */
+.gal {
+  background: var(--paper); border-bottom: 2px solid var(--ink);
+  padding: clamp(80px, 12vh, 150px) var(--gut-r) clamp(64px, 10vh, 120px) var(--gut-l);
+}
+.gal-h { display: flex; flex-direction: column; align-items: flex-start; font-family: var(--display); font-weight: 400; text-transform: uppercase; line-height: .84; font-size: var(--fs, min(calc(var(--avail) / 4.3), 30svh)); }
+.gal-h span { display: inline-block; white-space: nowrap; }
+.gal-sub { margin: 22px 0 clamp(28px, 4vw, 52px); font-size: clamp(18px, 1.4vw, 21px); font-weight: 600; max-width: 40ch; }
+.gal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px; background: var(--ink); border: 2px solid var(--ink); }
+.g { position: relative; min-width: 0; aspect-ratio: 1 / 1; background: var(--paper); }
+.g-1 { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
+.g-link { position: absolute; inset: 0; display: block; overflow: hidden; background: var(--paper-2); color: var(--ink); text-decoration: none; -webkit-tap-highlight-color: transparent; }
+.g-link img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); }
+.g-link::after { content: ""; position: absolute; inset: 0; background: var(--red); mix-blend-mode: multiply; opacity: 0; transition: opacity .25s ease; pointer-events: none; }
+.g-red .g-link::after, .g-link:hover::after, .g-link:focus-visible::after { opacity: 1; }
+.g-link:focus-visible { outline: none; }
+.g-link:focus-visible::before { content: ""; position: absolute; inset: 0; z-index: 3; border: 4px solid var(--ink); box-shadow: inset 0 0 0 4px var(--paper); pointer-events: none; }
+.g-cap {
+  position: absolute; left: 0; bottom: 0; z-index: 2; box-sizing: border-box; max-width: calc(100% - 20px);
+  display: flex; flex-direction: column; gap: 6px; padding: 10px 14px 9px;
+  background: var(--paper); color: var(--ink); border-top: 2px solid var(--ink); border-right: 2px solid var(--ink);
+  transition: background-color .2s ease, color .2s ease;
+}
+.g-t { font-family: var(--display); text-transform: uppercase; font-size: clamp(20px, 2.1vw, 34px); line-height: .95; }
+.g-s { font-size: 11px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); transition: color .2s ease; }
+.g-link:hover .g-cap, .g-link:focus-visible .g-cap { background: var(--ink); color: var(--on-ink); }
+.g-link:hover .g-s, .g-link:focus-visible .g-s { color: var(--on-ink-2); }
+.g-zoom { position: absolute; top: 0; right: 0; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; background: var(--red); color: var(--on-red); opacity: 0; transition: opacity .2s ease; }
+.g-zoom svg { width: 18px; height: 18px; }
+.g-link:hover .g-zoom, .g-link:focus-visible .g-zoom { opacity: 1; }
+@media (hover: none) { .g-zoom { opacity: 1; } }
+.gal-foot { margin-top: 20px; }
+@media (max-width: 899px) {
+  .g-1 { aspect-ratio: 16 / 9; }
+  .g:not(.g-1) .g-cap { padding: 8px 10px 7px; }
+  .g:not(.g-1) .g-s { display: none; }
+  .g-zoom { width: 34px; height: 34px; }
+  .g-zoom svg { width: 14px; height: 14px; }
+}
+@media (min-width: 900px) {
+  .gal-grid { grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: clamp(240px, 27vw, 430px); }
+  .g { aspect-ratio: auto; }
+  .g-1, .g-7 { grid-column: span 7; }
+  .g-2, .g-6 { grid-column: span 5; }
+  .g-3, .g-4, .g-5 { grid-column: span 4; }
+  .gal-foot { display: flex; justify-content: flex-end; }
+}
+/* viewer */
+.lb {
+  position: fixed; inset: 0; box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0; background: var(--ink); color: var(--on-ink); overscroll-behavior: contain;
+}
+.lb::backdrop { background: var(--ink); }
+.lb[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.lb-top, .lb-bot { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-left: var(--gut-l); padding-right: var(--gut-r); }
+.lb-top { padding-top: max(12px, env(safe-area-inset-top, 0px)); padding-bottom: 12px; }
+.lb-bot { align-items: flex-end; padding-top: 16px; padding-bottom: max(18px, env(safe-area-inset-bottom, 0px)); }
+.lb-n { font-family: var(--display); font-size: 26px; line-height: 1; font-variant-numeric: tabular-nums; }
+.lb-stage { min-height: 0; display: grid; place-items: center; padding: 0 var(--gut-r) 0 var(--gut-l); overflow: hidden; touch-action: pan-y; }
+.lb-img { max-width: 100%; max-height: 100%; object-fit: contain; filter: grayscale(1) contrast(1.1); transition: opacity .2s ease; }
+.lb-cap { display: grid; gap: 8px; min-width: 0; }
+.lb-t { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(32px, 4.4vw, 72px); line-height: .9; }
+.lb-s { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--on-ink-2); }
+.lb-nav { display: flex; gap: 2px; flex: none; }
+.lb-b { display: grid; place-items: center; width: 56px; height: 56px; padding: 0; border: 0; cursor: pointer; background: var(--red); color: var(--on-red); transition: background-color .15s ease, color .15s ease; }
+.lb-b svg { width: 24px; height: 24px; }
+.lb-b:hover { background: var(--on-ink); color: var(--ink); }
+.lb-b:focus-visible { outline: 3px solid var(--on-ink); outline-offset: 3px; }
+
+/* ---------- approach ---------- */
+.appr {
+  position: relative; overflow: hidden; background: var(--paper);
+  padding: clamp(80px, 13vh, 170px) var(--gut-r) clamp(80px, 12vh, 150px) var(--gut-l);
+}
+.appr-h {
+  display: flex; flex-direction: column; align-items: flex-start;
+  font-family: var(--display); font-weight: 400; text-transform: uppercase;
+  font-size: var(--fs, min(calc(var(--avail) / 4.9), 34svh)); line-height: .88;
+  margin-bottom: clamp(44px, 7vw, 100px);
+}
+.al { display: inline-block; white-space: nowrap; }
+.al-2 { background: var(--red); color: var(--on-red); padding: .05em .05em 0; margin-top: .05em; }
+.aw { display: inline-block; }
+@media (max-width: 699px) { .al .aw { display: block; } .appr-h { font-size: var(--fs, calc(var(--avail) / 3.24)); } }
+.appr-body { display: grid; gap: 36px; }
+.appr-photo { overflow: hidden; aspect-ratio: 4 / 5; }
+.appr-photo img { width: 100%; height: 100%; object-fit: cover; filter: grayscale(1) contrast(1.15); }
+.appr-lede { font-size: clamp(22px, 2.1vw, 32px); line-height: 1.25; font-weight: 650; letter-spacing: -.01em; max-width: 26ch; }
+.appr-list { margin-top: 32px; border-top: 2px solid var(--ink); }
+.appr-list li {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px 0 12px; border-bottom: 2px solid var(--ink);
+  font-family: var(--display); text-transform: uppercase; font-size: clamp(34px, 4.2vw, 64px); line-height: 1;
+}
+.appr-list svg { width: .55em; height: .55em; flex: none; }
+.appr-body .btn { margin-top: 32px; }
+@media (min-width: 900px) {
+  .appr-body { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: end; }
+  .appr-photo { aspect-ratio: 3 / 4; }
+}
+
+/* ---------- coach ---------- */
+.coach {
+  background: var(--paper); border-top: 2px solid var(--ink);
+  padding: clamp(80px, 12vh, 160px) var(--gut-r) clamp(80px, 12vh, 150px) var(--gut-l);
+}
+.coach-grid { display: grid; gap: 32px; }
+.coach-photo { overflow: hidden; aspect-ratio: 4 / 5; background: var(--red); }
+.coach-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 0% 50%; filter: grayscale(1) contrast(1.15) brightness(1.3); mix-blend-mode: multiply; transform: scale(1.2); transform-origin: 22% 72%; }
+.coach-copy h2 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(56px, 7.4vw, 128px); line-height: .86; }
+.coach-copy p { margin-top: 24px; font-size: clamp(19px, 1.5vw, 22px); line-height: 1.45; font-weight: 500; max-width: 36ch; color: var(--ink-2); }
+.coach-copy p strong { color: var(--ink); font-weight: 750; }
+@media (max-width: 899px) { .coach-photo { aspect-ratio: 4 / 3; } }
+.past-h { margin-top: clamp(56px, 9vw, 120px); font-size: clamp(18px, 1.4vw, 21px); font-weight: 650; max-width: 40ch; }
+.past { margin-top: 20px; border-top: 2px solid var(--ink); }
+.past li {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 24px;
+  padding: 12px 0 8px; border-bottom: 2px solid var(--ink);
+}
+.past-name {
+  position: relative; display: inline-block; min-width: 0;
+  font-family: var(--display); text-transform: uppercase; line-height: .94;
+  font-size: clamp(52px, 8.4vw, 146px);
+  color: transparent; -webkit-text-stroke: max(1.5px, .011em) var(--ink);
+}
+@supports not (-webkit-text-stroke: 1px black) { .past-name { color: var(--ink); } }
+.past-fill { position: absolute; inset: 0; overflow: hidden; transform: translateX(-101%); transition: transform .5s var(--ease-out); pointer-events: none; }
+.past-fill span { display: block; color: var(--red); transform: translateX(101%); transition: transform .5s var(--ease-out); }
+.is-scrolling .past li, .is-scrolling .g-link { pointer-events: none; }
+.past li:hover .past-fill, .past li:hover .past-fill span,
+.past li.is-lit .past-fill, .past li.is-lit .past-fill span { transform: none; }
+.past-sport { font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--ink-2); padding-bottom: 6px; }
+.past-note { margin-top: 16px; font-size: 15px; color: var(--ink-3); }
+@media (min-width: 900px) {
+  .coach-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(32px, 5vw, 88px); align-items: end; }
+}
+
+/* ---------- booking ---------- */
+.book {
+  background: var(--ink); color: var(--on-ink);
+  padding: clamp(80px, 12vh, 150px) var(--gut-r) clamp(80px, 12vh, 140px) var(--gut-l);
+}
+.book-grid { display: grid; gap: 48px; }
+.book-h { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(60px, 7.6vw, 132px); line-height: .86; }
+.steps { margin-top: 36px; display: grid; gap: 14px; counter-reset: s; }
+.steps li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 16px; align-items: center; font-size: 19px; font-weight: 550; line-height: 1.35; }
+.steps li::before {
+  counter-increment: s; content: counter(s);
+  display: grid; place-items: center; width: 44px; height: 44px;
+  background: var(--red); color: var(--on-red);
+  font-family: var(--display); font-size: 24px; font-variant-numeric: tabular-nums;
+}
+.book-note { margin-top: 28px; font-weight: 750; font-size: 18px; }
+.form { display: grid; gap: 30px; align-content: start; }
+.field { display: grid; gap: 8px; min-width: 0; }
+.field label, .field legend, .lbl {
+  font-size: 13px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--on-ink);
+}
+.opt { color: var(--on-ink-2); font-weight: 650; letter-spacing: .06em; }
+fieldset.field { border: 0; margin: 0; padding: 0; min-width: 0; }
+fieldset.field legend { padding: 0; margin-bottom: 12px; }
+.field input[type="text"], .field input[type="email"], .field textarea {
+  box-sizing: border-box; width: 100%; min-height: 56px;
+  background: transparent; color: var(--on-ink); caret-color: var(--red);
+  border: 0; border-bottom: 2px solid var(--on-ink-2); border-radius: 0;
+  font: 550 22px/1.3 var(--sans); padding: 10px 0;
+  transition: border-color .15s ease;
+}
+.field textarea { min-height: 120px; resize: vertical; border: 2px solid var(--on-ink-2); padding: 14px 16px; font-size: 19px; }
+.field input:hover, .field textarea:hover { border-color: var(--on-ink); }
+.field input:focus, .field textarea:focus { border-color: var(--red); outline: none; }
+.field input:focus-visible, .field textarea:focus-visible { outline: 3px solid var(--on-ink); outline-offset: 4px; }
+.field [aria-invalid="true"] { border-color: var(--err-on-ink); }
+.field ::placeholder { color: var(--on-ink-2); opacity: 1; }
+.err { color: var(--err-on-ink); font-size: 15px; font-weight: 650; min-height: 0; }
+.err:empty { display: none; }
+.chip-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.chip-row input { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; pointer-events: none; }
+.chip-row label {
+  display: inline-flex; align-items: center; min-height: 58px; padding: 0 20px;
+  border: 2px solid var(--on-ink-2); cursor: pointer;
+  font-family: var(--display); font-size: clamp(22px, 2vw, 28px); letter-spacing: .01em; text-transform: uppercase; line-height: 1;
+  color: var(--on-ink); transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.chip-row label:hover { border-color: var(--on-ink); }
+.chip-row input:checked + label { background: var(--red); border-color: var(--red); color: var(--on-red); }
+.chip-row input:focus-visible + label { outline: 3px solid var(--on-ink); outline-offset: 3px; }
+.chips[data-invalid="true"] .chip-row label { border-color: var(--err-on-ink); }
+.form .btn { width: 100%; }
+.form-fine { font-size: 15px; color: var(--on-ink-2); font-weight: 600; }
+.done { align-self: start; border-top: 2px solid var(--on-ink); padding-top: 28px; }
+.done:focus { outline: none; }
+.done h3 { font-family: var(--display); font-weight: 400; text-transform: uppercase; font-size: clamp(48px, 5.6vw, 96px); line-height: .88; }
+.done h3 span { display: inline-block; background: var(--red); color: var(--on-red); padding: .04em .06em 0; }
+.done p { margin-top: 20px; font-size: 20px; line-height: 1.45; max-width: 36ch; color: var(--on-ink); }
+.done p + p { color: var(--on-ink-2); font-size: 17px; }
+.done .done-mock { margin-top: 12px; font-size: 14px; color: var(--on-ink-2); }
+.done strong { font-weight: 750; overflow-wrap: anywhere; }
+@media (min-width: 900px) {
+  .book-grid { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(40px, 6vw, 110px); }
+}
+
+/* ---------- footer ---------- */
+.foot {
+  background: var(--paper); border-top: 2px solid var(--ink);
+  padding: clamp(40px, 6vh, 72px) var(--gut-r) calc(28px + env(safe-area-inset-bottom, 0px)) var(--gut-l);
+}
+.foot-mark { font-family: var(--display); text-transform: uppercase; line-height: .84; font-size: var(--fs, calc(var(--avail) / 6.5)); }
+.foot-mark span { display: inline-block; white-space: nowrap; }
+.foot-row {
+  margin-top: 24px; padding: 18px 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink);
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;
+  font-weight: 650; font-size: 16px;
+}
+.foot-row a:not(.btn) { display: inline-flex; align-items: center; min-height: 44px; }
+.credits { margin-top: 18px; font-size: 13px; line-height: 1.6; color: var(--ink-3); max-width: 64ch; }
+.credits a { text-decoration-thickness: 1px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-face, .past-fill, .past-fill span, .chip-row label, .seg b,
+  .g-link::after, .g-cap, .g-s, .g-zoom, .lb-img, .lb-b { transition: none; }
+}
+</style>
+<script>document.documentElement.classList.add("js");</script>
+
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hdr">
+  <div class="hdr-in">
+    <a class="mark" href="#top">The Training Lab</a>
+    <nav aria-label="Sections">
+      <a href="#services">What we coach</a>
+      <a href="#acl">ACL rehab</a>
+      <a href="#gallery">In the gym</a>
+      <a href="#approach">Approach</a>
+      <a href="#coach">Coach</a>
+    </nav>
+    <a class="btn btn-sm magnetic" href="#book"><span class="btn-face"><span class="btn-label">Book a free assessment</span></span></a>
+  </div>
+</header>
+
+<main id="main">
+
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <h1 class="hero-title" id="hero-title" data-fit="hero" data-fit-w="501 360">
+      <span class="hl hl-1" data-fit-item>1-on-1</span>
+      <span class="hl hl-2" data-fit-item>Coaching</span>
+      <span class="hl hl-3" data-fit-item><span class="hw">For</span> <span class="hw">Athletes</span></span>
+    </h1>
+    <div class="hero-side">
+      <p class="hero-lede">Strength, speed and rehab coaching in Chennai. <strong>One athlete, one coach, every session.</strong> Your first session is a free assessment.</p>
+      <div class="hero-cta">
+        <a class="btn magnetic" href="#book"><span class="btn-face"><span class="btn-label">Book a free assessment
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span></span></a>
+        <a class="link-arrow" href="#services">What we coach</a>
+      </div>
+    </div>
+    <div class="hero-spacer" aria-hidden="true"></div>
+    <div class="hero-foot">
+      <span>Chennai, India</span>
+      <span>No group classes</span>
+      <a href="https://www.instagram.com/thetraininglab.in/" rel="noopener" target="_blank">Instagram @thetraininglab.in</a>
+    </div>
+  </section>
+
+  <section class="band" aria-label="Services and how we work">
+    <div class="band-row band-red">
+      <div class="band-track">
+        <ul class="band-list">
+          <li>Strength &amp; conditioning</li><li aria-hidden="true"><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+          <li>Rehab after ACL surgery</li><li aria-hidden="true"><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+          <li>Injury rehab</li><li aria-hidden="true"><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+          <li>1-on-1 personal training</li><li aria-hidden="true"><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+        </ul>
+        <ul class="band-list" aria-hidden="true">
+          <li>Strength &amp; conditioning</li><li><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+          <li>Rehab after ACL surgery</li><li><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+          <li>Injury rehab</li><li><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+          <li>1-on-1 personal training</li><li><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+        </ul>
+      </div>
+    </div>
+    <div class="band-row band-ink">
+      <div class="band-track">
+        <ul class="band-list">
+          <li>One athlete</li><li aria-hidden="true"><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+          <li>One coach</li><li aria-hidden="true"><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+          <li>First session is a free assessment</li><li aria-hidden="true"><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+          <li>Chennai</li><li aria-hidden="true"><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+        </ul>
+        <ul class="band-list" aria-hidden="true">
+          <li>One athlete</li><li><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+          <li>One coach</li><li><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+          <li>First session is a free assessment</li><li><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+          <li>Chennai</li><li><svg viewBox="0 0 10 14"><path d="M4 0h6L6 14H0z"/></svg></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="svc" id="services" aria-labelledby="svc-title">
+    <div class="svc-track">
+      <div class="panel svc-intro">
+        <h2 class="svc-h" id="svc-title" data-fit="intro" data-fit-w="344"><span data-fit-item>What we</span> <span data-fit-item>coach</span></h2>
+        <p>Four services, all coached <span class="nw">1-on-1</span>.</p>
+        <p class="svc-hint" aria-hidden="true">Keep scrolling
+          <svg viewBox="0 0 46 16"><path d="M0 8h43M36 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square"/></svg></p>
+      </div>
+
+      <article class="panel p-paper" aria-labelledby="svc-1">
+        <figure class="p-photo">
+          <img src="assets/photo-f42538742-960.jpg" srcset="assets/photo-f42538742-960.jpg 960w, assets/photo-f42538742.jpg 1280w" sizes="(min-width: 900px) 52vw, 100vw" width="960" height="688" loading="lazy" alt="Starting blocks set on a red running track">
+        </figure>
+        <p class="p-word" data-fit="panel" data-fit-w="362" aria-hidden="true" style="--em: 3.66"><span data-fit-item>Strength</span></p>
+        <div class="p-copy">
+          <h3 id="svc-1">Strength &amp; conditioning</h3>
+          <p>Speed, power and strength, planned around your season and match days.</p>
+        </div>
+      </article>
+
+      <article class="panel p-ink on-ink" aria-labelledby="svc-2">
+        <figure class="p-photo">
+          <img src="assets/photo-f160466935-960.jpg" srcset="assets/photo-f160466935-960.jpg 960w, assets/photo-f160466935.jpg 1280w" sizes="(min-width: 900px) 52vw, 100vw" width="960" height="640" loading="lazy" alt="Doctor testing an athlete's knee on an isokinetic machine">
+        </figure>
+        <p class="p-word" data-fit="panel" data-fit-w="136" aria-hidden="true" style="--em: 1.4"><span data-fit-item>ACL</span></p>
+        <div class="p-copy">
+          <h3 id="svc-2">Rehab after ACL surgery</h3>
+          <p>Strength work after a reconstruction, until the knee is ready for your sport again.</p>
+        </div>
+      </article>
+
+      <article class="panel p-red" aria-labelledby="svc-3">
+        <figure class="p-photo">
+          <img src="assets/photo-f196497377-960.jpg" srcset="assets/photo-f196497377-960.jpg 960w, assets/photo-f196497377.jpg 1280w" sizes="(min-width: 900px) 52vw, 100vw" width="960" height="641" loading="lazy" alt="Athlete undergoing knee treatment during a rehabilitation session in a clinic">
+        </figure>
+        <p class="p-word" data-fit="panel" data-fit-w="259" aria-hidden="true" style="--em: 2.63"><span data-fit-item>Injury</span></p>
+        <div class="p-copy">
+          <h3 id="svc-3">Injury rehab</h3>
+          <p>The same <span class="nw">1-on-1</span> sessions after other sports injuries and operations.</p>
+        </div>
+      </article>
+
+      <article class="panel p-paper" aria-labelledby="svc-4">
+        <figure class="p-photo">
+          <img src="assets/photo-f141590465-960.jpg" srcset="assets/photo-f141590465-960.jpg 960w, assets/photo-f141590465.jpg 1280w" sizes="(min-width: 900px) 52vw, 100vw" width="960" height="641" loading="lazy" alt="Woman doing a barbell squat in a gym, seen from behind">
+        </figure>
+        <p class="p-word" data-fit="panel" data-fit-w="369" aria-hidden="true" style="--em: 3.73"><span data-fit-item>Personal</span></p>
+        <div class="p-copy">
+          <h3 id="svc-4">1-on-1 personal training</h3>
+          <p>For anyone who wants a coach's full attention, athlete or not.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="acl" id="acl" aria-labelledby="acl-title">
+    <div class="acl-pin">
+      <div class="acl-head">
+        <h2 id="acl-title">Rehab after<br>ACL surgery</h2>
+        <p>Three stages, in order. Strength work after the reconstruction until the knee is ready for your sport again.</p>
+      </div>
+      <div class="acl-body">
+        <div class="acl-num" aria-hidden="true">
+          <span class="n-zero">0</span><span class="n-win"><span class="n-col"><span>1</span><span>2</span><span>3</span></span></span>
+        </div>
+        <ol class="acl-stages">
+          <li class="stage">
+            <span class="stage-n" aria-hidden="true">01</span>
+            <h3><span class="sr">Stage 1: </span>Assess the knee</h3>
+            <p>How it moves, what it tolerates, what your surgeon has cleared.</p>
+          </li>
+          <li class="stage">
+            <span class="stage-n" aria-hidden="true">02</span>
+            <h3><span class="sr">Stage 2: </span>Rebuild leg strength</h3>
+            <p>Loading rises week by week, as far as the knee allows.</p>
+          </li>
+          <li class="stage">
+            <span class="stage-n" aria-hidden="true">03</span>
+            <h3><span class="sr">Stage 3: </span>Return to running and sport</h3>
+            <p>Running, jumping and changing direction come back in order, ending with your sport's drills.</p>
+          </li>
+        </ol>
+      </div>
+      <div class="acl-bar" aria-hidden="true">
+        <span class="seg is-on"><b>01 Assess</b><span class="seg-track"><i></i></span></span>
+        <span class="seg"><b>02 Rebuild</b><span class="seg-track"><i></i></span></span>
+        <span class="seg"><b>03 Return</b><span class="seg-track"><i></i></span></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="gal" id="gallery" aria-labelledby="gal-title">
+    <h2 class="gal-h" id="gal-title" data-fit="gal" data-fit-w="418"><span data-fit-item>In the gym</span></h2>
+    <p class="gal-sub">Lifting, testing and rehab, one athlete at a time.</p>
+    <ul class="gal-grid">
+      <li class="g g-1"><a class="g-link" href="assets/photo-f116285194-low.jpg" data-cap="Deadlift" data-tag="Strength &amp; conditioning">
+        <img src="assets/photo-f116285194-low.jpg" width="870" height="580" loading="lazy" style="object-position: 50% 35%" alt="Fit young man doing deadlift exercise in gym">
+        <span class="g-cap"><span class="g-t">Deadlift</span><span class="g-s">Strength &amp; conditioning</span></span><span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 1v16M1 9h16" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span></a></li>
+      <li class="g g-2"><a class="g-link" href="assets/photo-f193413095.jpg" data-cap="Before the lift" data-tag="Strength &amp; conditioning">
+        <img src="assets/photo-f193413095-960.jpg" srcset="assets/photo-f193413095-500.jpg 500w, assets/photo-f193413095-960.jpg 960w" sizes="(min-width: 900px) 40vw, 50vw" width="960" height="639" loading="lazy" style="object-position: 22% 50%" alt="Fitness enthusiast prepares for strength training workout in modern gym environment, close-up">
+        <span class="g-cap"><span class="g-t">Before the lift</span><span class="g-s">Strength &amp; conditioning</span></span><span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 1v16M1 9h16" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span></a></li>
+      <li class="g g-3"><a class="g-link" href="assets/photo-f196605076.jpg" data-cap="Dumbbell floor work" data-tag="1-on-1 personal training">
+        <img src="assets/photo-f196605076-960.jpg" srcset="assets/photo-f196605076-500.jpg 500w, assets/photo-f196605076-960.jpg 960w" sizes="(min-width: 900px) 32vw, 50vw" width="960" height="639" loading="lazy" style="object-position: 62% 45%" alt="Strength training session in a gym focusing on leg workouts with dumbbells, close-up">
+        <span class="g-cap"><span class="g-t">Dumbbell floor work</span><span class="g-s">1-on-1 personal training</span></span><span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 1v16M1 9h16" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span></a></li>
+      <li class="g g-4 g-red"><a class="g-link" href="assets/photo-f160466935.jpg" data-cap="Testing the knee" data-tag="Rehab after ACL surgery">
+        <img src="assets/photo-f160466935-960.jpg" srcset="assets/photo-f160466935-500.jpg 500w, assets/photo-f160466935-960.jpg 960w" sizes="(min-width: 900px) 32vw, 50vw" width="960" height="640" loading="lazy" style="object-position: 50% 50%" alt="Doctor testing an athlete's knee on an isokinetic machine">
+        <span class="g-cap"><span class="g-t">Testing the knee</span><span class="g-s">Rehab after ACL surgery</span></span><span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 1v16M1 9h16" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span></a></li>
+      <li class="g g-5"><a class="g-link" href="assets/photo-f199655365.jpg" data-cap="Dumbbell work" data-tag="1-on-1 personal training">
+        <img src="assets/photo-f199655365-960.jpg" srcset="assets/photo-f199655365-500.jpg 500w, assets/photo-f199655365-960.jpg 960w" sizes="(min-width: 900px) 32vw, 50vw" width="960" height="639" loading="lazy" style="object-position: 78% 40%" alt="Strength training and fitness workout in a home gym setting with dumbbells and exercise gear">
+        <span class="g-cap"><span class="g-t">Dumbbell work</span><span class="g-s">1-on-1 personal training</span></span><span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 1v16M1 9h16" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span></a></li>
+      <li class="g g-6"><a class="g-link" href="assets/photo-f42538742.jpg" data-cap="Starting blocks" data-tag="Strength &amp; conditioning">
+        <img src="assets/photo-f42538742-960.jpg" srcset="assets/photo-f42538742-500.jpg 500w, assets/photo-f42538742-960.jpg 960w" sizes="(min-width: 900px) 40vw, 50vw" width="960" height="688" loading="lazy" style="object-position: 50% 55%" alt="Starting blocks set on a red running track">
+        <span class="g-cap"><span class="g-t">Starting blocks</span><span class="g-s">Strength &amp; conditioning</span></span><span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 1v16M1 9h16" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span></a></li>
+      <li class="g g-7"><a class="g-link" href="assets/photo-f196497377.jpg" data-cap="Knee treatment" data-tag="Injury rehab">
+        <img src="assets/photo-f196497377-960.jpg" srcset="assets/photo-f196497377-500.jpg 500w, assets/photo-f196497377-960.jpg 960w" sizes="(min-width: 900px) 55vw, 50vw" width="960" height="641" loading="lazy" style="object-position: 50% 40%" alt="Athlete undergoing knee treatment during a rehabilitation session in a clinic">
+        <span class="g-cap"><span class="g-t">Knee treatment</span><span class="g-s">Injury rehab</span></span><span class="g-zoom" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M9 1v16M1 9h16" fill="none" stroke="currentColor" stroke-width="2.6"/></svg></span></a></li>
+    </ul>
+    <p class="gal-foot"><a class="link-arrow" href="https://www.instagram.com/thetraininglab.in/" rel="noopener" target="_blank">More on Instagram @thetraininglab.in</a></p>
+    <dialog class="lb" id="lb" aria-label="Photo viewer">
+      <div class="lb-top">
+        <span class="lb-n" aria-live="polite"></span>
+        <button class="lb-b lb-close" type="button" aria-label="Close viewer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
+      </div>
+      <div class="lb-stage"><img class="lb-img" alt=""></div>
+      <div class="lb-bot">
+        <p class="lb-cap"><span class="lb-t"></span><span class="lb-s"></span></p>
+        <div class="lb-nav">
+          <button class="lb-b lb-prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12H5M11 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
+          <button class="lb-b lb-next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></button>
+        </div>
+      </div>
+    </dialog>
+  </section>
+
+  <section class="appr" id="approach" aria-labelledby="appr-title">
+    <h2 class="appr-h" id="appr-title" data-fit="appr" data-fit-w="484 321">
+      <span class="al al-1" data-fit-item><span class="aw">One</span> <span class="aw">athlete.</span></span>
+      <span class="al al-2" data-fit-item><span class="aw">One</span> <span class="aw">coach.</span></span>
+    </h2>
+    <div class="appr-body">
+      <figure class="appr-photo">
+        <img src="assets/photo-f198930137-960.jpg" width="960" height="1438" loading="lazy" alt="Hand writing training numbers on a chalkboard in a gym">
+      </figure>
+      <div>
+        <p class="appr-lede">Every session is <span class="nw">1-on-1</span>. The coach who writes your plan is the coach next to you while you work through it.</p>
+        <ul class="appr-list">
+          <li>No group classes<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg></li>
+          <li>No shared gym floor<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 3l14 14M17 3L3 17" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="square"/></svg></li>
+          <li>A plan set for you<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1" y="1" width="18" height="18" fill="var(--red)"/><path d="M5 10.5l3.2 3.2L15 6.8" fill="none" stroke="var(--on-red)" stroke-width="2.8" stroke-linecap="square"/></svg></li>
+        </ul>
+        <a class="btn magnetic" href="#book"><span class="btn-face"><span class="btn-label">Book a free assessment
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span></span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="coach" id="coach" aria-labelledby="coach-title">
+    <div class="coach-grid">
+      <figure class="coach-photo">
+        <img src="assets/photo-f192511304-960.jpg" width="960" height="641" loading="lazy" alt="Coach writing notes on a clipboard during a training session">
+      </figure>
+      <div class="coach-copy">
+        <h2 id="coach-title">One coach, every session</h2>
+        <p><strong>The coach who assesses you is the coach who trains you.</strong> You will not be handed to someone new halfway through a rehab or a season.</p>
+      </div>
+    </div>
+    <h3 class="past-h">The coach's past strength and conditioning work includes:</h3>
+    <ul class="past">
+      <li><span class="past-name">Chennai Super Kings<span class="past-fill" aria-hidden="true"><span>Chennai Super Kings</span></span></span><span class="past-sport">Cricket</span></li>
+      <li><span class="past-name">Indian Squash Academy<span class="past-fill" aria-hidden="true"><span>Indian Squash Academy</span></span></span><span class="past-sport">Squash</span></li>
+      <li><span class="past-name">TNCA<span class="past-fill" aria-hidden="true"><span>TNCA</span></span></span><span class="past-sport">Tamil Nadu Cricket Association</span></li>
+    </ul>
+  </section>
+
+  <section class="book on-ink" id="book" aria-labelledby="book-title">
+    <div class="book-grid">
+      <div>
+        <h2 class="book-h" id="book-title">Book a free assessment</h2>
+        <ol class="steps">
+          <li>Send the form.</li>
+          <li>We write back by email to set a time.</li>
+          <li>Your first session is the free assessment.</li>
+        </ol>
+        <p class="book-note">No payment. We reply by email.</p>
+      </div>
+
+      <form class="form" id="book-form" novalidate>
+        <div class="field">
+          <label for="f-name">Name</label>
+          <input type="text" id="f-name" name="name" autocomplete="name" required aria-describedby="e-name">
+          <p class="err" id="e-name"></p>
+        </div>
+        <div class="field">
+          <label for="f-email">Email</label>
+          <input type="email" id="f-email" name="email" autocomplete="email" inputmode="email" required aria-describedby="e-email">
+          <p class="err" id="e-email"></p>
+        </div>
+        <fieldset class="field chips" id="f-for" aria-describedby="e-for">
+          <legend>Coaching for</legend>
+          <div class="chip-row">
+            <input type="radio" id="f-for-sc" name="for" value="Strength & conditioning" required><label for="f-for-sc">Strength &amp; conditioning</label>
+            <input type="radio" id="f-for-acl" name="for" value="ACL rehab"><label for="f-for-acl">ACL rehab</label>
+            <input type="radio" id="f-for-inj" name="for" value="Other injury rehab"><label for="f-for-inj">Other injury rehab</label>
+            <input type="radio" id="f-for-pt" name="for" value="Personal training"><label for="f-for-pt">Personal training</label>
+          </div>
+          <p class="err" id="e-for"></p>
+        </fieldset>
+        <div class="field">
+          <label for="f-note">Your sport or your injury <span class="opt">(optional)</span></label>
+          <textarea id="f-note" name="note" rows="4"></textarea>
+        </div>
+        <button class="btn btn-xl magnetic" type="submit" id="f-submit"><span class="btn-face"><span class="btn-label">Book a free assessment
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="square"/></svg></span></span></button>
+        <p class="form-fine">No payment. We reply by email.</p>
+      </form>
+
+      <div class="done" id="book-done" tabindex="-1" role="status" hidden>
+        <h3>Got it. <span>Thanks, <span id="done-name">there</span>.</span></h3>
+        <p>We will write to <strong id="done-email"></strong> to set a time for your free assessment. Coaching for: <strong id="done-for"></strong>.</p>
+        <p>No payment. Look out for our email.</p>
+        <p class="done-mock">Mockup: no message was sent.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <p class="foot-mark" data-fit="foot" data-fit-w="643" aria-hidden="true"><span data-fit-item>The Training Lab</span></p>
+  <div class="foot-row">
+    <span>1-on-1 coaching in Chennai, India.</span>
+    <a href="https://www.instagram.com/thetraininglab.in/" rel="noopener" target="_blank">Instagram @thetraininglab.in</a>
+    <a class="btn btn-sm" href="#book"><span class="btn-face"><span class="btn-label">Book a free assessment</span></span></a>
+  </div>
+  <p class="credits">Photographs via Wikimedia Commons:
+    Nenad Stojkovic (<a href="https://commons.wikimedia.org/wiki/File:Fit_young_man_doing_deadlift_exercise_in_gym.jpg" rel="noopener" target="_blank">deadlift</a>, <a href="https://commons.wikimedia.org/wiki/File:Woman_doing_squat_workout_in_gym_with_barbell,_back_view.jpg" rel="noopener" target="_blank">squat</a>), CC BY 2.0;
+    Santeri Viinamäki (<a href="https://commons.wikimedia.org/wiki/File:Starting_block.JPG" rel="noopener" target="_blank">starting block</a>), CC BY-SA 4.0;
+    Riccardo Pisi (<a href="https://commons.wikimedia.org/wiki/File:Dr._Jesus_Olmo_Isokinetic_ACL_Injury.jpg" rel="noopener" target="_blank">isokinetic knee test</a>), CC BY-SA 4.0;
+    Shixart1985 (<a href="https://commons.wikimedia.org/wiki/File:Athlete_undergoing_knee_treatment_during_rehabilitation_session_in_clinic.jpg" rel="noopener" target="_blank">knee treatment</a>, <a href="https://commons.wikimedia.org/wiki/File:A_coach_is_focused_on_documenting_an_athlete%27s_performance_on_a_clipboard_during_a_training_session_in_a_busy_gym.jpg" rel="noopener" target="_blank">coach with clipboard</a>, <a href="https://commons.wikimedia.org/wiki/File:Hand_writing_on_black_chalk_board_in_the_gym._Holding_small_chalk.jpg" rel="noopener" target="_blank">chalkboard</a>, <a href="https://commons.wikimedia.org/wiki/File:Fitness_enthusiast_prepares_for_strength_training_workout_in_modern_gym_environment_closeup.jpg" rel="noopener" target="_blank">grip before a lift</a>, <a href="https://commons.wikimedia.org/wiki/File:Strength_training_session_in_a_gym_focusing_on_leg_workouts_with_dumbbells_closeup.jpg" rel="noopener" target="_blank">dumbbell floor work</a>, <a href="https://commons.wikimedia.org/wiki/File:Strength_training_and_fitness_workout_in_a_home_gym_setting_with_dumbbells_and_exercise_gear.jpg" rel="noopener" target="_blank">dumbbell work</a>), CC BY 2.0.
+  </p>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+<script>
+(() => {
+  const root = document.documentElement;
+  const $ = (s, c = document) => c.querySelector(s);
+  const $$ = (s, c = document) => Array.from(c.querySelectorAll(s));
+  const reveal = () => root.classList.add("ready");
+  const failsafe = setTimeout(reveal, 1500);
+
+  /* ---------- fit giant type to its box ---------- */
+  const hdrH = () => ($(".hdr") || {}).offsetHeight || 64;
+  function maxFor(c) {
+    const vh = innerHeight, vw = innerWidth;
+    switch (c.dataset.fit) {
+      case "hero": {
+        const lines = vw < 700 ? 4 : 3;
+        const reserve = vw >= 1200 ? 150 : vw < 700 ? 320 : 290;
+        return Math.max(52, (vh - hdrH() - reserve) / (lines * 0.86));
+      }
+      case "panel": return vw >= 900 ? vh * 0.5 : 300;
+      case "appr": return vw >= 900 ? vh * 0.34 : 1e4;
+      case "intro": return vw >= 900 ? vh * 0.3 : 1e4;
+      case "gal": return vw >= 900 ? vh * 0.3 : 1e4;
+      default: return 1e4;
+    }
+  }
+  /* widest line of each block at 100px in Anton (data-fit-w, "wide narrow" with the narrow value below 700px) */
+  const antonPending = () => !!document.fonts && !document.fonts.check('16px "Anton"') && document.fonts.status !== "loaded";
+  function fit(c) {
+    const items = $$("[data-fit-item]", c);
+    if (!items.length) return;
+    c.style.minHeight = "";
+    c.style.setProperty("--fs", "100px");
+    const cs = getComputedStyle(c);
+    const avail = c.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+    let w = 0;
+    items.forEach((i) => { w = Math.max(w, i.offsetWidth); });
+    if (!w || !avail) { c.style.removeProperty("--fs"); return; }
+    let size = Math.min((avail / w) * 100 * 0.992, maxFor(c));
+    /* while Anton is still loading, size the fallback no larger than the Anton fit and reserve the height
+       the Anton-fitted type will take, so the font swap does not push the page */
+    const aw = (c.dataset.fitW || "").split(" ").map(Number);
+    const pending = aw[0] && antonPending() && cs.position !== "absolute";
+    const sizeA = pending ? Math.min((avail / (innerWidth < 700 && aw[1] ? aw[1] : aw[0])) * 100 * 0.992, maxFor(c)) : 0;
+    if (pending) size = Math.min(size, sizeA);
+    c.style.setProperty("--fs", size.toFixed(2) + "px");
+    if (pending && sizeA > size) {
+      const content = c.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      c.style.minHeight = (content * sizeA / size).toFixed(1) + "px";
+    }
+  }
+  const fitAll = () => $$("[data-fit]").forEach(fit);
+  const debounce = (fn, ms) => { let t; return () => { clearTimeout(t); t = setTimeout(fn, ms); }; };
+
+  /* ---------- booking form (no GSAP needed) ---------- */
+  function initForm() {
+    const f = $("#book-form");
+    if (!f) return;
+    const done = $("#book-done");
+    const radios = $$('input[name="for"]', f);
+    const setErr = (key, msg, ctl) => {
+      $("#e-" + key).textContent = msg || "";
+      if (key === "for") {
+        $("#f-for").dataset.invalid = msg ? "true" : "false";
+        radios.forEach((r) => r.setAttribute("aria-invalid", msg ? "true" : "false"));
+      } else ctl.setAttribute("aria-invalid", msg ? "true" : "false");
+    };
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = f.elements.name.value.trim();
+      const email = f.elements.email.value.trim();
+      const pick = radios.find((r) => r.checked);
+      let first = null;
+      if (!name) { setErr("name", "Add your name so we know who to write to.", f.elements.name); first = first || f.elements.name; }
+      else setErr("name", "", f.elements.name);
+      if (!email) { setErr("email", "Add your email. That is where we reply.", f.elements.email); first = first || f.elements.email; }
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { setErr("email", "That email looks incomplete. Check it and try again.", f.elements.email); first = first || f.elements.email; }
+      else setErr("email", "", f.elements.email);
+      if (!pick) { setErr("for", "Pick what you want coaching for."); first = first || radios[0]; }
+      else setErr("for", "");
+      if (first) { first.focus(); return; }
+      $("#done-name").textContent = name.split(/\s+/)[0];
+      $("#done-email").textContent = email;
+      $("#done-for").textContent = pick.value;
+      f.hidden = true;
+      done.hidden = false;
+      done.focus({ preventScroll: true });
+      if (window.ScrollTrigger) ScrollTrigger.refresh();
+    });
+    f.elements.name.addEventListener("input", () => setErr("name", "", f.elements.name));
+    f.elements.email.addEventListener("input", () => setErr("email", "", f.elements.email));
+    radios.forEach((r) => r.addEventListener("change", () => setErr("for", "")));
+  }
+
+  /* ---------- gallery viewer (no GSAP needed; without JS or <dialog> the thumbnails link to the image file) ---------- */
+  function initGallery() {
+    const links = $$(".g-link"), dlg = $("#lb");
+    if (!links.length || !dlg || typeof dlg.showModal !== "function") return;
+    const img = $(".lb-img", dlg), title = $(".lb-t", dlg), tag = $(".lb-s", dlg), count = $(".lb-n", dlg);
+    let at = 0, opener = null, x0 = null;
+    const show = (k) => {
+      at = (k + links.length) % links.length;
+      const a = links[at];
+      img.style.opacity = "0";
+      img.onload = () => { img.style.opacity = ""; };
+      img.src = a.getAttribute("href");
+      img.alt = $("img", a).alt;
+      title.textContent = a.dataset.cap;
+      tag.textContent = a.dataset.tag;
+      count.textContent = at + 1 + " / " + links.length;
+    };
+    /* lock page scroll while open; pad by the scrollbar width so nothing jumps sideways */
+    const lock = (on) => {
+      const de = document.documentElement;
+      if (on) {
+        const bar = innerWidth - de.clientWidth;
+        de.style.overflow = "hidden";
+        if (bar > 0) de.style.paddingRight = bar + "px";
+      } else { de.style.overflow = ""; de.style.paddingRight = ""; }
+    };
+    links.forEach((a, k) => a.addEventListener("click", (e) => {
+      e.preventDefault();
+      opener = a;
+      show(k);
+      lock(true);
+      dlg.showModal();
+      $(".lb-close", dlg).focus();
+    }));
+    dlg.addEventListener("close", () => {
+      lock(false);
+      if (opener) opener.focus({ preventScroll: true });
+    });
+    $(".lb-close", dlg).addEventListener("click", () => dlg.close());
+    $(".lb-prev", dlg).addEventListener("click", () => show(at - 1));
+    $(".lb-next", dlg).addEventListener("click", () => show(at + 1));
+    dlg.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft") { e.preventDefault(); show(at - 1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); show(at + 1); }
+    });
+    /* the empty area around the photo acts as the backdrop */
+    let swiped = false;
+    dlg.addEventListener("click", (e) => {
+      if (swiped) { swiped = false; return; }
+      if (e.target === dlg || e.target.classList.contains("lb-stage")) dlg.close();
+    });
+    const stage = $(".lb-stage", dlg);
+    stage.addEventListener("pointerdown", (e) => { x0 = e.clientX; swiped = false; });
+    stage.addEventListener("pointerup", (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) { swiped = true; show(at + (dx < 0 ? 1 : -1)); }
+    });
+  }
+
+  fitAll();
+  initForm();
+  initGallery();
+
+  const g = window.gsap, ST = window.ScrollTrigger, Split = window.SplitText;
+  const fontsReady = Promise.race([
+    document.fonts ? document.fonts.ready : Promise.resolve(),
+    new Promise((r) => setTimeout(r, 1100)),
+  ]);
+
+  if (!g || !ST || !Split) {
+    root.classList.add("nogs"); /* drop the sticky scroller / sequence layouts that need GSAP to move */
+    fontsReady.then(() => { fitAll(); reveal(); clearTimeout(failsafe); });
+    if (document.fonts) document.fonts.ready.then(fitAll);
+    addEventListener("resize", debounce(fitAll, 150));
+    return;
+  }
+  g.registerPlugin(ST, Split);
+  ST.config({ ignoreMobileResize: true });
+
+  const reduceAtStart = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let chars = null, introDone = false;
+
+  /* paint each split char with its own slice of the photo, so the
+     letters carry the image with them as they move */
+  function paintHero() {
+    if (!chars || !introDone && chars[0].style.backgroundSize) return;
+    const h1 = $(".hero-title");
+    const W = h1.clientWidth, H = h1.clientHeight;
+    const phone = innerWidth < 700;
+    const ir = phone ? 780 / 975 : 1920 / 1282;
+    const fy = phone ? 0.55 : 0.62;
+    let bw, bh;
+    if (W / H > ir) { bw = W; bh = W / ir; } else { bh = H; bw = H * ir; }
+    const ox = (W - bw) * 0.5, oy = (H - bh) * fy;
+    const lines = $$(".hl", h1).map((l) => ({ l, r: l.getBoundingClientRect(), x: l.offsetLeft, y: l.offsetTop }));
+    chars.forEach((c) => {
+      const L = lines.find((o) => o.l.contains(c));
+      const r = c.getBoundingClientRect();
+      const cx = r.left - L.r.left + L.x;
+      const cy = r.top - L.r.top + L.y;
+      c.style.backgroundSize = bw + "px " + bh + "px";
+      c.style.backgroundPosition = (ox - cx) + "px " + (oy - cy) + "px";
+    });
+  }
+
+  function heroIntro() {
+    const h1 = $(".hero-title");
+    const split = Split.create(h1, { type: "words,chars", tag: "span", charsClass: "ch", wordsClass: "wd" });
+    chars = split.chars;
+    h1.classList.add("is-split");
+    paintHero();
+    const side = $$(".hero-side > *");
+    const tl = g.timeline({
+      defaults: { ease: "power4.out" },
+      onComplete() {
+        g.set(chars, { clearProps: "transform,opacity,visibility" });
+        introDone = true;
+        paintHero();
+      },
+    });
+    tl.fromTo(chars, { yPercent: -125, scaleY: 1.9, autoAlpha: 0 },
+        { yPercent: 0, scaleY: 1, autoAlpha: 1, duration: 0.55, stagger: 0.03, transformOrigin: "50% 100%" }, 0.05)
+      .fromTo(h1, { y: 0 }, { y: 7, duration: 0.05, ease: "power1.in", yoyo: true, repeat: 1 }, ">-0.1")
+      .fromTo(side, { y: 28, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.7, ease: "expo.out", stagger: 0.08 }, 0.3);
+    reveal();
+    clearTimeout(failsafe);
+  }
+
+  function magnetic(cleanups) {
+    $$(".magnetic").forEach((btn) => {
+      const face = $(".btn-face", btn), label = $(".btn-label", btn);
+      const q = (el, p) => g.quickTo(el, p, { duration: 0.6, ease: "power3.out" });
+      const fx = q(face, "x"), fy = q(face, "y"), lx = q(label, "x"), ly = q(label, "y");
+      const move = (e) => {
+        const r = btn.getBoundingClientRect();
+        const dx = (e.clientX - r.left - r.width / 2) / (r.width / 2);
+        const dy = (e.clientY - r.top - r.height / 2) / (r.height / 2);
+        fx(dx * 14); fy(dy * 10); lx(dx * 7); ly(dy * 5);
+      };
+      const leave = () => { fx(0); fy(0); lx(0); ly(0); };
+      btn.addEventListener("pointermove", move);
+      btn.addEventListener("pointerleave", leave);
+      cleanups.push(() => {
+        btn.removeEventListener("pointermove", move);
+        btn.removeEventListener("pointerleave", leave);
+        g.set([face, label], { clearProps: "transform" });
+      });
+    });
+  }
+
+  function start() {
+    fitAll();
+    ST.addEventListener("refreshInit", fitAll);
+    ST.addEventListener("refresh", () => { if (introDone) paintHero(); });
+
+    if (!reduceAtStart) heroIntro(); else { reveal(); clearTimeout(failsafe); }
+
+    const mm = g.matchMedia();
+    mm.add({
+      motion: "(prefers-reduced-motion: no-preference)",
+      desk: "(min-width: 900px)",
+      fine: "(hover: hover) and (pointer: fine)",
+      touch: "(hover: none)",
+    }, (ctx) => {
+      const { motion, desk, fine, touch } = ctx.conditions;
+      const cleanups = [];
+
+      if (touch) {
+        $$(".past li").forEach((li) => ST.create({ trigger: li, start: "top 68%", end: "bottom 32%", toggleClass: "is-lit" }));
+      }
+      /* a resting mouse should not light up every photo and name that scrolls under it */
+      if (fine) {
+        const busy = () => root.classList.add("is-scrolling"), idle = () => root.classList.remove("is-scrolling");
+        ST.addEventListener("scrollStart", busy);
+        ST.addEventListener("scrollEnd", idle);
+        cleanups.push(() => { ST.removeEventListener("scrollStart", busy); ST.removeEventListener("scrollEnd", idle); idle(); });
+      }
+      if (!motion) return () => cleanups.forEach((f) => f());
+
+      /* hero: lines drift apart as you scroll away */
+      const drift = [[".hl-1", -0.07], [".hl-2", 0.09], [".hl-3", -0.05]];
+      drift.forEach(([sel, k]) => g.to(sel, {
+        x: () => innerWidth * k, ease: "none",
+        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.4, invalidateOnRefresh: true },
+      }));
+
+      /* header hides on the way down, returns on the way up */
+      const hdr = $(".hdr");
+      const hdrTo = g.quickTo(hdr, "yPercent", { duration: 0.35, ease: "power3.out" });
+      ST.create({ start: 0, end: "max", onUpdate: (self) => hdrTo(self.scroll() < 140 || self.direction < 0 ? 0 : -110) });
+      const showHdr = () => hdrTo(0);
+      hdr.addEventListener("focusin", showHdr);
+      cleanups.push(() => { hdr.removeEventListener("focusin", showHdr); g.set(hdr, { clearProps: "transform" }); });
+
+      /* marquee: constant loop, scroll velocity adds speed and skew */
+      const band = $(".band");
+      band.classList.add("is-loop");
+      const tracks = $$(".band-track", band);
+      const loops = [
+        g.fromTo(tracks[0], { xPercent: 0 }, { xPercent: -50, ease: "none", duration: 34, repeat: -1 }),
+        g.fromTo(tracks[1], { xPercent: -50 }, { xPercent: 0, ease: "none", duration: 40, repeat: -1 }),
+      ];
+      const skewTo = tracks.map((t) => g.quickTo(t, "skewX", { duration: 0.45, ease: "power3.out" }));
+      const clampSkew = g.utils.clamp(-16, 16);
+      let settle;
+      ST.create({
+        trigger: band, start: "top bottom", end: "bottom top",
+        onToggle: (self) => loops.forEach((l) => (self.isActive ? l.play() : l.pause())),
+        onUpdate: (self) => {
+          const v = self.getVelocity();
+          const sk = clampSkew(v / -220);
+          skewTo.forEach((f) => f(sk));
+          const boost = 1 + Math.min(Math.abs(v) / 300, 7);
+          loops.forEach((l) => g.to(l, { timeScale: boost * self.direction, duration: 0.2, overwrite: true }));
+          settle && settle.kill();
+          settle = g.delayedCall(0.14, () => {
+            skewTo.forEach((f) => f(0));
+            loops.forEach((l) => g.to(l, { timeScale: self.direction, duration: 0.9, ease: "power2.out", overwrite: true }));
+          });
+        },
+      });
+      cleanups.push(() => { band.classList.remove("is-loop"); settle && settle.kill(); });
+
+      /* what we coach: horizontal pin on desktop only */
+      if (desk) {
+        const svc = $(".svc"), track = $(".svc-track", svc);
+        svc.classList.add("is-h");
+        fitAll();
+        const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+        /* the track is position:sticky inside a tall section (CSS), so no pin: the scrub runs exactly while it sticks */
+        const hTween = g.to(track, {
+          x: () => -dist(), ease: "none",
+          scrollTrigger: { trigger: svc, start: "top top", end: () => "+=" + Math.max(1, svc.offsetHeight - track.offsetHeight), scrub: 0.6, invalidateOnRefresh: true },
+        });
+        $$(".svc .panel:not(.svc-intro)").forEach((p) => {
+          const st = { trigger: p, containerAnimation: hTween, start: "left right", end: "right left", scrub: true };
+          g.fromTo($(".p-word span", p), { xPercent: 16 }, { xPercent: -16, ease: "none", scrollTrigger: st });
+          g.fromTo($(".p-photo img", p), { xPercent: -5 }, { xPercent: 5, ease: "none", scrollTrigger: { ...st } });
+        });
+        cleanups.push(() => { svc.classList.remove("is-h"); });
+      }
+
+      /* ACL: pinned, scrubbed three-stage sequence */
+      const acl = $(".acl"), aclPane = $(".acl-pin", acl);
+      acl.classList.add("is-seq");
+      const stages = $$(".stage", acl), fills = $$(".seg-track i", acl), segs = $$(".seg", acl), col = $(".n-col", acl);
+      g.set(stages.slice(1), { autoAlpha: 0, yPercent: 40 });
+      g.set(fills, { scaleX: 0 });
+      const swap = (tl, from, to, label) => {
+        tl.addLabel(label)
+          .to(col, { yPercent: (-100 / 3) * to, duration: 0.32, ease: "power3.inOut" }, label)
+          .to(stages[from], { autoAlpha: 0, yPercent: -40, duration: 0.2, ease: "power2.in" }, label)
+          .to(stages[to], { autoAlpha: 1, yPercent: 0, duration: 0.22, ease: "power2.out" }, label + "+=0.12");
+      };
+      const aclTl = g.timeline({
+        defaults: { ease: "none" },
+        scrollTrigger: {
+          trigger: acl, start: "top top", end: () => "+=" + Math.max(1, acl.offsetHeight - aclPane.offsetHeight), scrub: 0.6, invalidateOnRefresh: true,
+          onUpdate: () => {
+            const t = aclTl.time(), i = t < aclTl.labels.s2 ? 0 : t < aclTl.labels.s3 ? 1 : 2;
+            segs.forEach((s, n) => s.classList.toggle("is-on", n <= i));
+          },
+        },
+      });
+      aclTl.to(fills[0], { scaleX: 1, duration: 1 });
+      swap(aclTl, 0, 1, "s2");
+      aclTl.to(fills[1], { scaleX: 1, duration: 1 }, ">-0.05");
+      swap(aclTl, 1, 2, "s3");
+      aclTl.to(fills[2], { scaleX: 1, duration: 1 }, ">-0.05").to({}, { duration: 0.25 });
+      cleanups.push(() => { acl.classList.remove("is-seq"); segs.forEach((s, n) => s.classList.toggle("is-on", n === 0)); });
+
+      /* approach: the four words fly in from the edges and stack */
+      $$(".aw").forEach((w, i) => {
+        const left = i % 2 === 0;
+        g.fromTo(w, { xPercent: left ? -70 : 70, scale: 1.45, transformOrigin: left ? "0% 50%" : "100% 50%" },
+          { xPercent: 0, scale: 1, ease: "power2.out",
+            scrollTrigger: { trigger: ".appr-h", start: "top " + (96 - i * 5) + "%", end: "top " + (40 - i * 4) + "%", scrub: 0.5 } });
+      });
+
+      if (fine) magnetic(cleanups);
+
+      return () => cleanups.forEach((f) => f());
+    });
+
+    /* ScrollTrigger already refreshes on window load; fonts that land after start() change the fitted type, so refresh once more then */
+    if (document.fonts && document.fonts.status !== "loaded") document.fonts.ready.then(() => ST.refresh());
+  }
+
+  fontsReady.then(start);
+})();
+</script>
